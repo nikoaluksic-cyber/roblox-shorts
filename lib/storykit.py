@@ -15,7 +15,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from faces import FACES
 
 Y, R, C = "#FFD93B", "#FF4B4B", "#5CE1FF"
-POSES = ["idle", "walk", "talk", "proud", "speech", "handsHips", "holdTray", "slideSit", "climb", "climbDown", "wave", "waveHigh",
+POSES = ["idle", "raiseRight", "walk", "talk", "proud", "speech", "handsHips", "holdTray", "slideSit", "climb", "climbDown", "wave", "waveHigh",
          "laugh", "holdPaper", "pointLeft", "stumble", "shockedPose", "lookUp", "tired"]
 
 
@@ -112,8 +112,11 @@ def person(name, skin="a", shirt=(200, 60, 60), arms=None, pants=(50, 60, 90), s
 
 
 # ------------------------------------------------------------------ tracks: K(t, (x,z) or (x,y,z), yaw, pose, face, cut, look)
-def K(t, p, yaw, a=None, f=None, cut=False, look=None):
+def K(t, p, yaw, a=None, f=None, cut=False, look=None, frz=False):
+    """frz=True: hold this pose perfectly still (frozen people, statues) until the next key - no cycling, no blinking"""
     d = {"t": t, "p": [round(v, 3) for v in p], "yaw": round(yaw, 2)}
+    if frz:
+        d["frz"] = True
     if a:
         d["a"] = a
     if f:

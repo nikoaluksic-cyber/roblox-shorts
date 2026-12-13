@@ -70,7 +70,7 @@ def park(t):
 
 def freeze_walk(cid, a, b, yaw, face_walk, pose, face):
     """walk from a to b, then freeze on the spot at F"""
-    return [K(0, a, yaw, "walk", face_walk), K(F, b, yaw, "walk", face_walk), K(F + 0.01, b, yaw, pose, face)]
+    return [K(0, a, yaw, "walk", face_walk), K(F, b, yaw, "walk", face_walk), K(F, b, yaw, pose, face, frz=True)]
 
 
 # ------------------------------------------------------------------ tracks (everything south of the tower; lanes never cross)
@@ -78,24 +78,27 @@ AVA_FROZEN = (2.0, 2.0)
 TRACKS = {
     "bob": freeze_walk("bob", (-7.0, 0.7), (-7.0, 4.0), 180, "happy", "holdTray", "hungry"),
     "lily": freeze_walk("lily", (7.0, 0.7), (7.0, 5.0), 180, "smile", "stumble", "sneeze"),
-    "n1": freeze_walk("n1", (12.0, -3.0), (12.0, 3.0), 180, "smile", "walk", "gasp"),
-    "n2": freeze_walk("n2", (-12.5, -4.0), (-12.5, 1.0), 180, "smile", "walk", "worried"),
-    "gramps": [K(0, (-12.0, 13.0), 160, "wave", "happy"), K(F, (-12.0, 13.0), 160, "waveHigh", "laugh")],
+    "n1": freeze_walk("n1", (13.6, -3.0), (13.6, 3.0), 180, "smile", "walk", "gasp"),
+    "n2": freeze_walk("n2", (-14.0, -4.0), (-14.0, 1.0), 180, "smile", "walk", "worried"),
+    "gramps": [K(0, (-12.0, 13.0), 160, "wave", "happy"), K(F, (-12.0, 13.0), 160, "waveHigh", "laugh", frz=True)],
     "kid": [K(0, (-4.0, 0, 6.6), 180, "walk", "happy"), K(F - 0.45, (-4.0, 0, 8.6), 180, "walk", "happy"),
             K(F - 0.2, (-4.0, 1.0, 9.4), 180, "waveHigh", "amazed"), K(F, (-4.0, 1.8, 10.0), 180, "waveHigh", "amazed"),
-            K(F + 0.01, (-4.0, 1.8, 10.0), 180, "waveHigh", "amazed")],
-    "tom": [K(0, (12.6, 0.9, 15.2), 165, "stumble", "shocked")],
+            K(F, (-4.0, 1.8, 10.0), 180, "waveHigh", "amazed", frz=True)],
+    "tom": [K(0, (12.6, 0.9, 15.2), 165, "stumble", "shocked"), K(F, (12.6, 0.9, 15.2), 165, "stumble", "shocked", frz=True)],
     "ava": [K(0, (AVA_FROZEN[0], -4.0), 180, "walk", "smile"), K(F, AVA_FROZEN, 180, "walk", "smile"),
-            K(F + 0.01, AVA_FROZEN, 180, "idle", "annoyed"),
-            K(T_BUT + 0.6, AVA_FROZEN, 180, "idle", "annoyed", look="right"),
-            K(st.t("hated"), AVA_FROZEN, 180, "idle", "angry"),
+            K(F, AVA_FROZEN, 180, "walk", "annoyed", frz=True),                       # frozen mid-step like everyone; only her face moves
+            K(T_BUT + 0.6, AVA_FROZEN, 180, "walk", "annoyed", look="right", frz=True),
+            K(st.t("hated"), AVA_FROZEN, 180, "walk", "angry", frz=True),
             # noon: she sneaks to the ladder (east side of the tower) between the frozen people
-            K(T_SO, AVA_FROZEN, 0, "walk", "mischievous", cut=True),
-            K(T_SHE - 0.55, (3.8, -4.0), 0, "walk", "mischievous"),
-            K(T_SHE - 0.01, (5.5, -9.0), 0, "walk", "mischievous"),
-            K(T_SHE, (5.45, 0.0, -12.0), -90, "climb", "determined", cut=True),
-            K(T_TOOK - 0.02, (5.45, 23.0, -12.0), -90, "climb", "determined"),
-            K(T_TOOK, (0.0, 30.5, -9.6), 180, "waveHigh", "evil", cut=True),
+            # noon: she sneaks AROUND the tower (never through it) to the ladder on the east face
+            K(T_SO, (2.6, -5.6), -90, "walk", "mischievous", cut=True),
+            K(T_SO + (T_SHE - T_SO) * 0.38, (6.6, -5.6), -90, "walk", "mischievous"),
+            K(T_SO + (T_SHE - T_SO) * 0.46, (6.6, -6.2), 0, "walk", "mischievous"),
+            K(T_SHE - 0.01, (6.6, -11.4), 0, "walk", "mischievous"),
+            # climbing FACING the ladder (yaw 90 faces -X, the tower wall)
+            K(T_SHE, (5.45, 0.0, -12.0), 90, "climb", "determined", cut=True),
+            K(T_TOOK - 0.02, (5.45, 23.0, -12.0), 90, "climb", "determined"),
+            K(T_TOOK, (0.0, 30.5, -9.6), 180, "raiseRight", "evil", cut=True),
             K(T_NOW, (0.0, 30.5, -9.2), 180, "proud", "smug", cut=True),
             K(T_DAY1, (STAND[0], STAND[1] + 3.4), 180, "holdTray", "hungry", cut=True),
             K(T_ICE, (STAND[0], STAND[1] + 3.4), 180, "holdTray", "love"),
@@ -105,9 +108,9 @@ TRACKS = {
             K(T_WEEKS_S + 0.01, (0.2, -5.4), 180, "tired", "bored", cut=True),
             K(T_AVA_END, (0.0, 3.0), 180, "tired", "bored", cut=True),
             K(T_BORED, (0.0, 3.0), 180, "tired", "sleepy")],
-    "r1": [park(0), K(T_DAY2, (61.0, TRACK_Z + 3), -90, "walk", "determined", cut=True), park(T_WEEKS_S)],
-    "r2": [park(0), K(T_DAY2, (64.5, TRACK_Z), -90, "walk", "tired", cut=True), park(T_WEEKS_S)],
-    "r3": [park(0), K(T_DAY2, (59.0, TRACK_Z - 3), -90, "walk", "gasp", cut=True), park(T_WEEKS_S)],
+    "r1": [park(0), K(T_DAY2, (61.0, TRACK_Z + 3), -90, "walk", "determined", cut=True, frz=True), park(T_WEEKS_S)],
+    "r2": [park(0), K(T_DAY2, (64.5, TRACK_Z), -90, "walk", "tired", cut=True, frz=True), park(T_WEEKS_S)],
+    "r3": [park(0), K(T_DAY2, (59.0, TRACK_Z - 3), -90, "walk", "gasp", cut=True, frz=True), park(T_WEEKS_S)],
 }
 
 # ------------------------------------------------------------------ shots   (cameras look north = -Z; screen-right is +X)
@@ -163,6 +166,10 @@ SHOTS = [
       note="Ava, alone and BORED, in the frozen town"),
 ]
 
+# a frozen world must look still: almost no handheld shake once everybody froze
+for sh in SHOTS:
+    if sh["t0"] >= F - 0.5:
+        sh["shake"] = min(sh["shake"], 0.004)
 cuts = [s["t0"] for s in SHOTS[1:]]
 SFX = {
     "whoosh": cuts,

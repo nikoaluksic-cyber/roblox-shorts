@@ -171,11 +171,25 @@ def treehouse(x, z, H, d=None, w=None, yaw=None, ladder=None, wall=None, roof=No
 
 
 def plain_tree(x, z, s=1.0):
+    """a full, rounded Roblox-style tree: flared trunk, two forked branches, a canopy of 8 overlapping leaf balls in
+    three shades (darker underneath, lighter on top).  Uses its own RNG (seeded by position) so adding detail here
+    never shifts the global random layout of a map."""
+    rng = random.Random(round(x * 7.31 + z * 3.17, 2))
+    g = rng.choice(LEAF)
+    dark, light = tuple(int(v * 0.78) for v in g), tuple(min(255, int(v * 1.14)) for v in g)
     vcyl(x, 0, z, 6 * s, 1.2 * s, BARK, "Wood")
-    g = random.choice(LEAF)
+    vcyl(x, 0, z, 0.8 * s, 1.7 * s, BARK, "Wood")                                           # root flare
+    for sx, rz in ((1, -32), (-1, 30)):                                                     # forked branches
+        part("Cylinder", (x + sx * 0.9 * s, 6.1 * s, z), (2.6 * s, 0.6 * s, 0.6 * s), BARK, "Wood", (0, 0, 90 + rz))
     ball((x, 7.5 * s, z), 6.5 * s, g, "Grass")
-    ball((x + 1.8 * s, 6.4 * s, z + 0.8 * s), 4.5 * s, g, "Grass")
-    ball((x - 1.6 * s, 6.8 * s, z - 0.9 * s), 4.6 * s, g, "Grass")
+    ball((x + 1.8 * s, 6.4 * s, z + 0.8 * s), 4.5 * s, dark, "Grass")
+    ball((x - 1.6 * s, 6.8 * s, z - 0.9 * s), 4.6 * s, dark, "Grass")
+    for i in range(5):                                                                     # lumpy outline + light top
+        a = 2 * math.pi * i / 5 + rng.uniform(-0.3, 0.3)
+        r = rng.uniform(1.9, 2.5) * s
+        ball((x + math.cos(a) * r, rng.uniform(7.6, 8.8) * s, z + math.sin(a) * r), rng.uniform(3.2, 4.0) * s,
+             light if i % 2 == 0 else g, "Grass")
+    ball((x + 0.3 * s, 9.6 * s, z - 0.2 * s), 3.6 * s, light, "Grass")
 
 
 def bush(x, z, s=1.0):

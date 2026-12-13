@@ -105,6 +105,26 @@ logo cap, a wedding dress and tiara, a suit, pyjamas. Never use a plain `person(
 - Before any video: `python3 scripts/lineup.py stories/<id> <time>` renders the whole cast front/back/face on a
   baseplate (`lineup/closeups.jpg`). Look at it and fix anything that floats, clips or covers a face.
 
+## Story logic: the video must make sense frame by frame (owner's rule)
+
+The owner watches every second and asks "why is that happening?". Things they caught that must never happen again:
+- **Nobody walks or runs in place.** Use `walk` only while the character actually moves (the engine now plays a
+  non-moving `walk` as standing, but design for it anyway). Crowds that "leave" must really travel.
+- **Frozen means frozen.** If the story says people froze / are statues / are asleep, give their key `frz=True`
+  (`K(t, p, yaw, pose, face, frz=True)`): the pose is held exactly, no swaying, flapping, bobbing or blinking.
+  Looping poses (`wave`, `waveHigh`, `stumble`, `laugh`, `talk`, `idle` sway) on a "frozen" person contradict the
+  narration. Everyone the narration says is frozen is frozen in EVERY shot until the story unfreezes them.
+- **Do what the words say.** Mid-bite = mouth at the food; mid-jump = in the air; "halfway off his bike" = tilted
+  off the bike and held there. Read each sentence and check the shot shows exactly that.
+- **Climb facing the ladder/wall** (QA fails a climber facing away). Routes go AROUND buildings, benches and people:
+  QA now checks the full arm span (2 studs each side), not just the body.
+- **Prop hand-offs are instant and single.** When someone takes an object, the original disappears at that frame
+  (hide its `move` group at the same time); never two copies on screen.
+- **Holding something up** uses the static `raiseRight` pose, never a flapping wave with a prop in the hand.
+- Handheld camera shake stays tiny (≤ 0.006) whenever the scene is supposed to be still.
+- After `check`, watch the video as a viewer would: pull 3 frames per shot (start, middle, end) and ask for each
+  character "does what they are doing match the narration right now?". If not, fix it before posting.
+
 ## QA checklist for the contact sheet (the mistakes that actually happened)
 
 The owner's #1 complaint: **characters walking into each other and props glitching into things.** Design against it:

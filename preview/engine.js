@@ -375,6 +375,7 @@ function pose(name, t, s) {
     case 'wave': P.ra = [0, 150 + 26 * sin(t * 10)]; P.la = [0, -6]; P.head = [6, 6]; P.bob = 0.03 * sin(t * 3); break;
     case 'waveHigh': P.ra = [0, 152 + 22 * sin(t * 11)]; P.la = [0, -152 - 22 * sin(t * 11 + 1.5)]; P.bob = 0.35 * abs(sin(t * 6)); P.head = [14, 0]; break;
     case 'laugh': P.bob = 0.12 * abs(sin(t * 13)); P.lean = 12 + 6 * sin(t * 13); P.ra = [32, 22]; P.la = [32, -22]; P.head = [10 + 8 * sin(t * 13), 0]; break;
+    case 'raiseRight': P.ra = [0, 158]; P.la = [8, -10]; P.head = [12, -6]; P.lean = -4; break;   // static: holding something up
     case 'holdPaper': P.ra = [82, 8]; P.la = [0, -5]; P.head = [6, 0]; P.lean = -3; break;
     case 'pointLeft': P.la = [12, -88]; P.ra = [0, 6]; P.head = [0, 28]; P.bob = 0.02 * sin(t * 3); break;
     case 'stumble': P.lean = 12 * sin(t * 7); P.ra = [20 * sin(t * 9), 65 + 30 * sin(t * 11)]; P.la = [-20 * sin(t * 9), -65 - 30 * sin(t * 10 + 1)]; P.rl = [16 * sin(t * 8), 6]; P.ll = [-16 * sin(t * 8), -6]; P.bob = 0.12 * abs(sin(t * 8)); P.head = [8 * sin(t * 6), 10 * sin(t * 5)]; break;
@@ -409,8 +410,10 @@ function evalTrack(keys, t) {
   // carry anim / face forward
   let a = null, f = null, prevA = null;
   for (let j = 0; j <= i; j++) { if (j === i) prevA = a; if (keys[j].a) a = keys[j].a; if (keys[j].f) f = keys[j].f; }
-  const blendW = k.cut || !prevA || prevA === a ? 1 : Math.min(1, (t - k.t) / 0.25);
-  return { pos, yaw, a: a || 'idle', prevA, blendW, f: f || 'smile', look: k.look || null };
+  // frz: a frozen key holds the exact pose of the moment it starts (no cycling, no sway, no blink) until the next key
+  const frz = k.frz ? k.t : null;
+  const blendW = k.cut || frz !== null || !prevA || prevA === a ? 1 : Math.min(1, (t - k.t) / 0.25);
+  return { pos, yaw, a: a || 'idle', prevA, blendW, f: f || 'smile', look: k.look || null, frz };
 }
 
 const M4 = () => new THREE.Matrix4();
@@ -422,9 +425,17 @@ function setM(obj, m) { obj.matrixAutoUpdate = false; obj.matrix.copy(m); obj.ma
 function updateCast(t) {
   for (const id in cast) {
     const ch = cast[id], s = ch.s;
-    const st = evalTrack(story.tracks[id] || [{ t: 0, p: [0, -500], yaw: 0 }], t);
-    let P = pose(st.a, t + ch.blinkOff, s);
-    if (st.blendW < 1) P = blendPose(pose(st.prevA, t + ch.blinkOff, s), P, st.blendW);
+    const keys = story.tracks[id] || [{ t: 0, p: [0, -500], yaw: 0 }];
+    const st = evalTrack(keys, t);
+    // never walk in place: a walk pose with no movement plays as standing still
+    if (st.frz === null && (st.a === 'walk' || (st.prevA === 'walk' && st.blendW < 1))) {
+      const q = evalTrack(keys, Math.max(0, t - 0.05)).pos, q2 = evalTrack(keys, t + 0.05).pos;
+      const v = Math.hypot(q2[0] - q[0], q2[2] - q[2]) / 0.1;
+      if (v < 0.4) { if (st.a === 'walk') st.a = 'idle'; if (st.prevA === 'walk') st.prevA = 'idle'; }
+    }
+    const tp = st.frz !== null ? st.frz : t;
+    let P = pose(st.a, tp + ch.blinkOff, s);
+    if (st.blendW < 1) P = blendPose(pose(st.prevA, tp + ch.blinkOff, s), P, st.blendW);
     const torso = mul(T(st.pos[0], st.pos[1] + P.ty * s + P.bob * s, st.pos[2]), RY(st.yaw), RX(-P.lean));
     setM(ch.parts['Torso'].pivot, torso);
     setM(ch.parts['Right Arm'].pivot, mul(torso.clone(), T(1.5 * s, 0.5 * s, 0), RX(P.ra[0]), RZ(P.ra[1]), T(0, -0.5 * s, 0)));
@@ -435,7 +446,7 @@ function updateCast(t) {
     // accessories with show windows
     for (const { a, m } of ch.extras) if (a.show) m.visible = a.show.some(([t0, t1]) => t >= t0 && t < t1);
     // face (blink every ~3.3s for 0.13s)
-    const blink = ((t + ch.blinkOff) % 3.3) < 0.13;
+    const blink = st.frz === null && ((t + ch.blinkOff) % 3.3) < 0.13;
     const key = st.f + (blink ? 'b' : '') + (st.look || '');
     if (key !== ch.faceKey) {
       drawFace(ch.fc.getContext('2d'), story.faces[st.f] || story.faces.smile, ch.c.skin, blink, st.look);

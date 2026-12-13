@@ -11028,12 +11028,13 @@
     "f": "happy"
    },
    {
-    "t": 3.1479999999999997,
+    "t": 3.138,
     "p": [
      -7.0,
      4.0
     ],
     "yaw": 180,
+    "frz": true,
     "a": "holdTray",
     "f": "hungry"
    }
@@ -11060,12 +11061,13 @@
     "f": "smile"
    },
    {
-    "t": 3.1479999999999997,
+    "t": 3.138,
     "p": [
      7.0,
      5.0
     ],
     "yaw": 180,
+    "frz": true,
     "a": "stumble",
     "f": "sneeze"
    }
@@ -11074,7 +11076,7 @@
    {
     "t": 0,
     "p": [
-     12.0,
+     13.6,
      -3.0
     ],
     "yaw": 180,
@@ -11084,7 +11086,7 @@
    {
     "t": 3.138,
     "p": [
-     12.0,
+     13.6,
      3.0
     ],
     "yaw": 180,
@@ -11092,12 +11094,13 @@
     "f": "smile"
    },
    {
-    "t": 3.1479999999999997,
+    "t": 3.138,
     "p": [
-     12.0,
+     13.6,
      3.0
     ],
     "yaw": 180,
+    "frz": true,
     "a": "walk",
     "f": "gasp"
    }
@@ -11106,7 +11109,7 @@
    {
     "t": 0,
     "p": [
-     -12.5,
+     -14.0,
      -4.0
     ],
     "yaw": 180,
@@ -11116,7 +11119,7 @@
    {
     "t": 3.138,
     "p": [
-     -12.5,
+     -14.0,
      1.0
     ],
     "yaw": 180,
@@ -11124,12 +11127,13 @@
     "f": "smile"
    },
    {
-    "t": 3.1479999999999997,
+    "t": 3.138,
     "p": [
-     -12.5,
+     -14.0,
      1.0
     ],
     "yaw": 180,
+    "frz": true,
     "a": "walk",
     "f": "worried"
    }
@@ -11152,6 +11156,7 @@
      13.0
     ],
     "yaw": 160,
+    "frz": true,
     "a": "waveHigh",
     "f": "laugh"
    }
@@ -11202,13 +11207,14 @@
     "f": "amazed"
    },
    {
-    "t": 3.1479999999999997,
+    "t": 3.138,
     "p": [
      -4.0,
      1.8,
      10.0
     ],
     "yaw": 180,
+    "frz": true,
     "a": "waveHigh",
     "f": "amazed"
    }
@@ -11222,6 +11228,18 @@
      15.2
     ],
     "yaw": 165,
+    "a": "stumble",
+    "f": "shocked"
+   },
+   {
+    "t": 3.138,
+    "p": [
+     12.6,
+     0.9,
+     15.2
+    ],
+    "yaw": 165,
+    "frz": true,
     "a": "stumble",
     "f": "shocked"
    }
@@ -11248,13 +11266,14 @@
     "f": "smile"
    },
    {
-    "t": 3.1479999999999997,
+    "t": 3.138,
     "p": [
      2.0,
      2.0
     ],
     "yaw": 180,
-    "a": "idle",
+    "frz": true,
+    "a": "walk",
     "f": "annoyed"
    },
    {
@@ -11264,7 +11283,8 @@
      2.0
     ],
     "yaw": 180,
-    "a": "idle",
+    "frz": true,
+    "a": "walk",
     "f": "annoyed",
     "look": "right"
    },
@@ -11275,25 +11295,36 @@
      2.0
     ],
     "yaw": 180,
-    "a": "idle",
+    "frz": true,
+    "a": "walk",
     "f": "angry"
    },
    {
     "t": 14.277,
     "p": [
-     2.0,
-     2.0
+     2.6,
+     -5.6
     ],
-    "yaw": 0,
+    "yaw": -90,
     "a": "walk",
     "f": "mischievous",
     "cut": true
    },
    {
-    "t": 15.634999999999998,
+    "t": 15.00204,
     "p": [
-     3.8,
-     -4.0
+     6.6,
+     -5.6
+    ],
+    "yaw": -90,
+    "a": "walk",
+    "f": "mischievous"
+   },
+   {
+    "t": 15.154679999999999,
+    "p": [
+     6.6,
+     -6.2
     ],
     "yaw": 0,
     "a": "walk",
@@ -11302,8 +11333,8 @@
    {
     "t": 16.174999999999997,
     "p": [
-     5.5,
-     -9.0
+     6.6,
+     -11.4
     ],
     "yaw": 0,
     "a": "walk",
@@ -11316,7 +11347,7 @@
      0.0,
      -12.0
     ],
-    "yaw": -90,
+    "yaw": 90,
     "a": "climb",
     "f": "determined",
     "cut": true
@@ -11328,7 +11359,7 @@
      23.0,
      -12.0
     ],
-    "yaw": -90,
+    "yaw": 90,
     "a": "climb",
     "f": "determined"
    },
@@ -11340,7 +11371,7 @@
      -9.6
     ],
     "yaw": 180,
-    "a": "waveHigh",
+    "a": "raiseRight",
     "f": "evil",
     "cut": true
    },
@@ -11460,6 +11491,7 @@
      47.0
     ],
     "yaw": -90,
+    "frz": true,
     "a": "walk",
     "f": "determined",
     "cut": true
@@ -11495,6 +11527,7 @@
      44.0
     ],
     "yaw": -90,
+    "frz": true,
     "a": "walk",
     "f": "tired",
     "cut": true
@@ -11530,6 +11563,7 @@
      41.0
     ],
     "yaw": -90,
+    "frz": true,
     "a": "walk",
     "f": "gasp",
     "cut": true
@@ -11672,7 +11706,7 @@
     42
    ],
    "ease": "linear",
-   "shake": 0.012,
+   "shake": 0.004,
    "light": "day",
    "note": "Mid-bite",
    "from": {
@@ -11708,7 +11742,7 @@
     40
    ],
    "ease": "linear",
-   "shake": 0.012,
+   "shake": 0.004,
    "light": "day",
    "note": "Mid-sneeze",
    "from": {
@@ -11744,7 +11778,7 @@
     50
    ],
    "ease": "out",
-   "shake": 0.015,
+   "shake": 0.004,
    "light": "day",
    "note": "Mid-JUMP over the puddle",
    "from": {
@@ -11784,7 +11818,7 @@
     58
    ],
    "ease": "linear",
-   "shake": 0.012,
+   "shake": 0.004,
    "light": "day",
    "note": "Slow push past the frozen town",
    "from": {
@@ -11824,7 +11858,7 @@
     50
    ],
    "ease": "out",
-   "shake": 0.012,
+   "shake": 0.004,
    "light": "day",
    "note": "Mr. Tom frozen halfway off his BIKE",
    "from": {
@@ -11864,7 +11898,7 @@
     40
    ],
    "ease": "linear",
-   "shake": 0.01,
+   "shake": 0.004,
    "light": "day",
    "note": "A whole HOUR: a bird lands on his helmet",
    "from": {
@@ -11904,7 +11938,7 @@
     36
    ],
    "ease": "out",
-   "shake": 0.012,
+   "shake": 0.004,
    "light": "day",
    "note": "Ava, frozen and furious",
    "from": {
@@ -11940,7 +11974,7 @@
     56
    ],
    "ease": "linear",
-   "shake": 0.012,
+   "shake": 0.004,
    "light": "day",
    "note": "Noon: Ava sneaks between the frozen people",
    "from": {
@@ -11976,7 +12010,7 @@
     54
    ],
    "ease": "linear",
-   "shake": 0.02,
+   "shake": 0.004,
    "light": "day",
    "note": "She climbs the tower",
    "keys": [
@@ -12060,7 +12094,7 @@
     42
    ],
    "ease": "out",
-   "shake": 0.03,
+   "shake": 0.004,
    "light": "day",
    "note": "...and took the BELL",
    "from": {
@@ -12100,7 +12134,7 @@
     26
    ],
    "ease": "out",
-   "shake": 0.02,
+   "shake": 0.004,
    "light": "day",
    "note": "Low angle: Ava on top of the tower with the bell",
    "from": {
@@ -12136,7 +12170,7 @@
     60
    ],
    "ease": "out",
-   "shake": 0.015,
+   "shake": 0.004,
    "light": "day",
    "note": "Nobody can ever UNFREEZE: pull back over the frozen plaza",
    "from": {
@@ -12176,7 +12210,7 @@
     44
    ],
    "ease": "out",
-   "shake": 0.015,
+   "shake": 0.004,
    "light": "day",
    "note": "Day one: everybody's ICE CREAM",
    "from": {
@@ -12216,7 +12250,7 @@
     52
    ],
    "ease": "linear",
-   "shake": 0.02,
+   "shake": 0.004,
    "light": "day",
    "note": "Day two: she wins every RACE against frozen runners",
    "keys": [
@@ -12332,7 +12366,7 @@
     44
    ],
    "ease": "out",
-   "shake": 0.012,
+   "shake": 0.004,
    "light": "day",
    "note": "DAY 21",
    "from": {
@@ -12372,7 +12406,7 @@
     58
    ],
    "ease": "inOut",
-   "shake": 0.012,
+   "shake": 0.004,
    "light": "day",
    "note": "Ava, alone and BORED, in the frozen town",
    "from": {

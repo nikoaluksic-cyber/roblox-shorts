@@ -53,6 +53,23 @@ def eval_track(keys, t):
     return pos
 
 
+def key_state(keys, t):
+    """yaw (interpolated like the engine) and the pose name in effect at t"""
+    i = 0
+    while i + 1 < len(keys) and keys[i + 1]["t"] <= t:
+        i += 1
+    k = keys[i]
+    yaw = k["yaw"]
+    if i + 1 < len(keys) and not keys[i + 1].get("cut") and t > k["t"]:
+        n = keys[i + 1]
+        u = min(1, (t - k["t"]) / max(1e-6, n["t"] - k["t"]))
+        yaw = k["yaw"] + (((n["yaw"] - k["yaw"] + 540) % 360) - 180) * u
+    a = None
+    for j in range(i + 1):
+        a = keys[j].get("a", a)
+    return yaw, a or "idle"
+
+
 def ease(u, kind):
     if kind == "linear":
         return u
@@ -168,19 +185,38 @@ def run(d):
                 dist = math.hypot(pa[0] - pb[0], pa[2] - pb[2])
                 if dist < need and not (allowed(ca, t) or allowed(cb, t)):
                     report(("cc", ca, cb), t, f"{{t0:.1f}}-{{t1:.1f}}s: {ca} and {cb} overlap ({dist:.2f} apart, need {need:.2f})")
-        # character vs map
+        # character vs map: the real R6 footprint, facing-aware (arms reach 2 studs to each side, body 0.5 deep)
         for cid, p in pos.items():
             s = cast[cid].get("scale", 1)
-            r = BODY_R * s * 0.75
+            yaw, anim = key_state(tracks[cid], t)
+            yr = math.radians(yaw)
+            fwd = (-math.sin(yr), -math.cos(yr))
+            right = (-fwd[1], fwd[0])
+            pts = [(0.0, 0.0)] + [(sx * 1.85 * s, 0.0) for sx in (-1, 1)] + [(0.0, sz * 0.45 * s) for sz in (-1, 1)]
             y0, y1 = p[1] + 0.5 * s, p[1] + BODY_H * s * 0.9
+            hit = None
             for q, lo, hi in solid:
                 if hi[1] <= y0 or lo[1] >= y1:
                     continue
-                if lo[0] - r < p[0] < hi[0] + r and lo[2] - r < p[2] < hi[2] + r:
-                    pen = min(p[0] - (lo[0] - r), hi[0] + r - p[0], p[2] - (lo[2] - r), hi[2] + r - p[2])
-                    if pen > 0.12 and not allowed(cid, t):
-                        report(("cm", cid, id(q)), t, f"{{t0:.1f}}-{{t1:.1f}}s: {cid} at ({p[0]:.1f},{p[1]:.1f},{p[2]:.1f}) is inside a {q['s']} {q['m']} part at {q['p']} size {q['z']}")
+                for ox, oz in pts:
+                    x = p[0] + right[0] * ox + fwd[0] * oz
+                    z = p[2] + right[1] * ox + fwd[1] * oz
+                    pen = min(x - lo[0], hi[0] - x, z - lo[2], hi[2] - z)
+                    if pen > 0.12:
+                        hit = q
                         break
+                if hit:
+                    break
+            if hit and not allowed(cid, t):
+                report(("cm", cid, id(hit)), t, f"{{t0:.1f}}-{{t1:.1f}}s: {cid} at ({p[0]:.1f},{p[1]:.1f},{p[2]:.1f}) (body or arms) is inside a {hit['s']} {hit['m']} part at {hit['p']} size {hit['z']}")
+            # climbing must face the ladder / wall (owner: "why is she climbing it backwards?")
+            if anim in ("climb", "climbDown"):
+                fx, fz = p[0] + fwd[0] * 1.2 * s, p[2] + fwd[1] * 1.2 * s
+                ym = p[1] + BODY_H * s * 0.5
+                near = any(lo[0] - 0.5 < fx < hi[0] + 0.5 and lo[2] - 0.5 < fz < hi[2] + 0.5 and lo[1] - 2 < ym < hi[1] + 2
+                           for q, lo, hi in statics)
+                if not near:
+                    report(("climb", cid), t, f"{{t0:.1f}}-{{t1:.1f}}s: {cid} is climbing but faces AWAY from the ladder/wall (yaw {yaw:.0f}) - turn them to face it")
         # camera
         shot = next((s for s in story["shots"] if s["t0"] <= t < s["t1"]), story["shots"][-1])
         cpos, look = cam_at(shot, t)

@@ -69,7 +69,7 @@ def bell_parts():
     part("Cylinder", (bx, by - 0.95, bz), (0.3, 3.8, 3.8), (225, 170, 30), "Metal", (0, 0, 90))
     ball((bx, by - 1.3, bz), 0.6, (120, 90, 30), "Metal")
 group_parts("bell", bell_parts)
-GROUPS["bell"] = {"type": "move", "track": [[0, [0, 0, 0]], [17.5, [0, 0, 0]], [17.52, [0, -400, 0]], [99, [0, -400, 0]]],
+GROUPS["bell"] = {"type": "move", "track": [[0, [0, 0, 0]], [17.09, [0, 0, 0]], [17.1, [0, -400, 0]], [99, [0, -400, 0]]],
                   "jitter": [0.75, 2.6, 0.35]}
 block((tx, BELL[1] + 3.6, tz), (TOWER_W - 1.2, 0.5, 0.6), (120, 80, 50), "Wood")              # beam
 # ladder up the east face (rails stand 0.25 off the wall)

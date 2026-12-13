@@ -34,10 +34,18 @@ bash scripts/setup.sh
    `#roblox`, category GAMING). The same Metricool brand also holds posts from another, unrelated "In this town" animation
    project (category FILM_ANIMATION, tags `townlore`): never edit, delete or count those. Make only as many videos as there are free slots, and also finish and schedule any story in
    `stories/` dated today that `ops/history.json` shows as not yet scheduled.
-   **Pick premises.** Read `ops/history.json` and never repeat a premise. Good premises: one simple rule that
-   changes the town ("In this town, every time you X, your Y grows/shrinks/changes colour"), an underdog
-   kid who is at the bottom of the rule, 2–3 escalating funny examples, a twist, and a punchline that bites back.
-   Check what the reference channels have posted recently if you have vidIQ tools, but write original stories.
+   **Pick premises.** Read `ops/history.json` and never repeat a premise. **The owner's rule: "In this town, …" then
+   something is going on — it does NOT have to be something getting bigger.** Size/growth premises ("X makes your Y
+   grow/bigger/shrink") are banned unless none was used in the last 7 days, and the 5 videos of one day must be 5
+   completely different kinds of situation. Mix the families:
+   - a strange law or ritual (when the bell rings everyone freezes; you must hop on Tuesdays; no one may say "no")
+   - a swap or mix-up (sneezing swaps your body with the nearest person; pets run the school)
+   - weather/nature gone odd (it rains soup; gravity takes Sundays off; the sun sets when the mayor yawns)
+   - a job/shop/money twist (you pay with jokes; the mailman delivers dreams)
+   - a talent or curse (whoever wins the race becomes mayor; lying turns your hair green)
+   Structure: the rule in the first sentence (hook), 2–3 funny examples, an underdog kid who breaks or bends the
+   rule, a consequence, and a punchline that bites back. Each story needs its OWN map (a plaza, a school, a beach, a
+   farm, a race track, a mall…) built with `lib/kit.py`, not the same street every day.
 3. **For each story** make `stories/<YYYY-MM-DD>-<slug>/` (the date is the day it POSTS):
    - `script.txt`: 450–750 characters, starts "In this town,". Markup: `*yellow*`, `~red~` (bad/danger), `^cyan^` (surprise).
      Mark 1–2 words per sentence; write marked words in CAPS (they are spoken in lower case so Adam doesn't shout).
@@ -48,7 +56,10 @@ bash scripts/setup.sh
      `python3 -c "import json;[print(i,w) for i,w in enumerate(json.load(open('stories/<id>/words.json'))['words'])]"`
    - `world.py` (layout constants), `map.py` (uses `lib/kit.py`), `story.py` (uses `lib/storykit.py`). Copy the
      structure of the two reference stories. Reuse their builders.
-   - `python3 lib/build.py story stories/<id>`, then `python3 lib/build.py sheet stories/<id>`, and **look at `sheet.jpg`**.
+   - `python3 lib/build.py story stories/<id>` runs `lib/qa.py`, which FAILS the build when characters overlap or walk
+     through things, a sign cuts into a pole, or the camera is inside/blocked by something. Fix every QA line (move the
+     character, prop or camera); only use `qa_ok` for real contact (climbing a ladder, a hug). Then
+     `python3 lib/build.py sheet stories/<id>` and **look at `sheet.jpg`**.
      Fix every problem in the checklist below, then re-check with `stills` (comma list of times). Expect 3–5 rounds.
    - Start `render`, then `mix`, then `check` in the background (`… render … && … mix … && … check …`; ~10 min for a
      30 s video) and write the next story meanwhile. Two renders at once is fine; more slows everything down.
@@ -76,6 +87,19 @@ If something blocks the run (ElevenLabs error, Metricool error, push refused), s
 what failed in the final report. Never post a video that failed `check` or that you haven't looked at.
 
 ## QA checklist for the contact sheet (the mistakes that actually happened)
+
+The owner's #1 complaint: **characters walking into each other and props glitching into things.** Design against it:
+- Give every walking character its own lane (separate x or z), at least 2 studs from anyone else at all times.
+  Keep moving characters few; freeze/idle poses are safer. Exits and entrances are instant cuts (storykit does this
+  for parked characters automatically). Never let a path cross a bench, lamp, mailbox, flower bed or another person.
+- Props in a hand held forward (holdTray, holdPaper): arm-local −Z is UP, −Y is along the arm (hand ≈ y −1.0).
+- Signs must not touch posts, doors or lamps. Thin poles near the camera ruin shots: keep lamps off the camera side.
+- Anything that should only appear later (a sign, a prize) goes in a `move` group that is hidden until then.
+- Faces: 49 expressions in `lib/faces.py` (see `node scripts/face_sheet.mjs`). Use a wide range in every video:
+  smile neutral happy laugh nervous smug shocked angry sad determined tired crumbs grin smirk wink cheeky suspicious
+  confused scared crying sobbing furious disgusted bored sleepy sleeping love starstruck dizzy evil blush shy proud
+  cool nerd amazed whistle worried awkward annoyed skeptical sick hungry yelling relieved mischievous dead gasp sneeze.
+- Markup inside hyphenated words breaks captions: write `~MID-JUMP~`, not `Mid-~JUMP~`.
 
 - **Camera between characters / inside geometry.** The camera must not sit behind someone's head, inside a house,
   or in a crowd's walking path. Crowds: shoot from the side or from the front, not from behind.

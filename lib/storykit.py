@@ -210,8 +210,16 @@ class Story:
             out.append((t0, self.W[-1][2], " ".join(cur)))
         return out
 
-    def save(self, cast, tracks, shots, sfx, lights=None):
+    def save(self, cast, tracks, shots, sfx, lights=None, qa_ok=()):
+        """qa_ok: [(who, t0, t1, why)] windows where lib/qa.py may ignore overlaps for that character ("camera" for
+        the camera) - e.g. a hug, climbing a ladder, sitting in a car.  Keep it rare."""
         for cid, keys in tracks.items():
+            keys.sort(key=lambda k: k["t"])
+            # leaving or entering the stage (park position far away) is always a cut, never a walk across the map
+            far = lambda k: math.hypot(k["p"][0], k["p"][-1]) > 250
+            for prev, k in zip(keys, keys[1:]):
+                if far(prev) != far(k):
+                    k["cut"] = True
             assert cid in cast, f"track for unknown cast member {cid}"
             for k in keys:
                 assert k.get("a") in (None, *POSES), f"unknown pose {k.get('a')} for {cid}"
@@ -223,7 +231,7 @@ class Story:
         assert abs(shots[-1]["t1"] - self.duration) < 0.05, f"last shot must end at duration {self.duration}"
         story = {"title": self.meta["title"], "duration": self.duration, "voice": "Adam (ElevenLabs) at 1.3x",
                  "captions": build_captions(self.W, self.duration), "faces": FACES, "cast": cast, "tracks": tracks,
-                 "shots": shots, "lights": lights or LIGHTS, "sfx": sfx}
+                 "shots": shots, "lights": lights or LIGHTS, "sfx": sfx, "qa_ok": [list(q) for q in qa_ok]}
         with open(os.path.join(self.dir, "story.json"), "w") as f:
             json.dump(story, f, indent=1)
         print("shots", len(shots), "captions", len(story["captions"]), "duration", self.duration)

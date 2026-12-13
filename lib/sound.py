@@ -72,6 +72,16 @@ def hit():
     return 0.55 * body + 0.18 * click
 
 
+def ding():
+    """church-bell strike: inharmonic partials with long decay"""
+    n = int(2.2 * SR)
+    t = np.arange(n) / SR
+    out = np.zeros(n)
+    for f, a, d in ((523, 1.0, 1.2), (1046, 0.5, 0.9), (1308, 0.35, 0.7), (1568, 0.25, 0.5), (2090, 0.15, 0.35), (262, 0.4, 1.6)):
+        out += a * np.sin(2 * np.pi * f * t) * np.exp(-t / d)
+    return 0.32 * out * env(n, 0.002, 2.0, 1.5)
+
+
 def boom():
     n = int(1.6 * SR)
     t = np.arange(n) / SR
@@ -230,6 +240,8 @@ def main():
         place(fx, pop(), t)
     for t in sfx.get('hit', []):
         place(fx, hit(), t)
+    for t in sfx.get('ding', []):
+        place(fx, ding(), t)
     for t in sfx.get('boom', []):
         place(fx, boom(), t)
     for name, fn in [('rumble', rumble), ('rise', rise), ('plane', plane), ('alarm', alarm), ('slide', slide)]:

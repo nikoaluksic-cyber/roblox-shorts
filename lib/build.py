@@ -30,6 +30,10 @@ def ffprobe_dur(path):
 def story(d):
     run(sys.executable, "story.py", cwd=d)
     run(sys.executable, "map.py", cwd=d)
+    r = subprocess.run([sys.executable, os.path.join(LIB, "qa.py"), d])
+    if r.returncode:
+        print("Fix every QA problem above (move characters/props/camera), or add a justified qa_ok window in story.py.")
+        sys.exit(1)
 
 
 def stills(d, times):
@@ -77,6 +81,9 @@ def check(d):
     s = json.load(open(os.path.join(d, "story.json")))
     v = os.path.join(d, "video.mp4")
     problems = []
+    sys.path.insert(0, LIB)
+    import qa
+    problems += ["QA " + p for p in qa.run(d)]
     dur = ffprobe_dur(v)
     if abs(dur - s["duration"]) > 0.2:
         problems.append(f"video is {dur:.2f}s, story says {s['duration']}")

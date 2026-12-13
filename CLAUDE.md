@@ -11,7 +11,7 @@ if a video can't reach the bar, post 4.
    outline: never a coloured word** (`build_captions` enforces it). Use
    `stories/2026-12-13-truth-trees` (the owner approved it: "the quality looks great") and
    `stories/2026-12-14-thank-you-houses` as the quality reference.
-2. **Voice**: always ElevenLabs "Adam – Dominant, Firm" (`ops/config.json`), **sped up 1.3x**. `lib/voice.py` does both.
+2. **Voice**: always ElevenLabs "Adam – Dominant, Firm" (`ops/config.json`), **sped up 1.4x** (owner, 2026-12-13: "use 1.4x for all the videos from now on"). `lib/voice.py` does both.
 3. **Background music under the voice in every video.** The owner specifically loves it. `lib/sound.py` makes a new
    seeded loop per story. Never turn it off.
 4. **No sound may ever be louder than the narrator.** SFX/music stay ≥ 8 dB under the voice (the mixer enforces it,

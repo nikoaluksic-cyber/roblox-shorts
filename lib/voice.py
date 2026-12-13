@@ -1,4 +1,4 @@
-"""Narration: stories/<id>/script.txt -> ElevenLabs (Adam) -> narration.mp3 at 1.3x + words.json (word timings for captions).
+"""Narration: stories/<id>/script.txt -> ElevenLabs (Adam) -> narration.mp3 at the configured speed (1.4x) + words.json (word timings for captions).
 
 Script markup (one story per file, plain sentences):
     *WORD*  yellow caption     ~WORD~  red caption     ^WORD^  cyan caption

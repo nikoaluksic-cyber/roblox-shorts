@@ -12,6 +12,8 @@ SHED = (0.0, 22.0)          # Leo's shed centre; door faces the street (-Z)
 SHED_W, SHED_D, SHED_H = 5.0, 4.5, 4.2
 SHED_FRONT = SHED[1] - SHED_D / 2       # 19.75: the shed grows backwards from its front wall
 CAT_TREE = (30.0, 15.0)
+LADDER_X, LADDER_Z0 = 30.5, 7.0   # ladder centre x and base z (leans 8 deg toward +Z)
+CAT = (28.8, 6.85, 9.2)           # on the branch tip, clear of the leaf balls
 BIKE = (-12.0, -12.5)
 GROCERY_HOUSE = (-48.0, 28.0)
 

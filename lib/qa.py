@@ -164,7 +164,7 @@ def run(d):
                 sa, sb = cast[ca].get("scale", 1), cast[cb].get("scale", 1)
                 if abs(pa[1] - pb[1]) > BODY_H * min(sa, sb) * 0.8:
                     continue
-                need = BODY_R * (sa + sb) * 0.9
+                need = 1.7 * (sa + sb)   # R6 arms stick out 2 studs: side-by-side people need ~4, facing ~2
                 dist = math.hypot(pa[0] - pb[0], pa[2] - pb[2])
                 if dist < need and not (allowed(ca, t) or allowed(cb, t)):
                     report(("cc", ca, cb), t, f"{{t0:.1f}}-{{t1:.1f}}s: {ca} and {cb} overlap ({dist:.2f} apart, need {need:.2f})")

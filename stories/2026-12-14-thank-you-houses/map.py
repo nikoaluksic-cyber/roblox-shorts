@@ -13,7 +13,8 @@ road(-220, 0, 220, 0, w=STREET_HALF * 2)
 for z in (WALK_N, WALK_S):
     sidewalk(-220, z, 220, z, w=5)
 for x in range(-150, 151, 30):
-    lamp(x, WALK_N - 2.2)
+    if abs(x - MAILBOX[0]) > 8:          # keep the ZIP CODE sign clear
+        lamp(x, WALK_N - 2.2)
     lamp(x + 15, WALK_S + 2.2)
 # driveway lines & mailboxes along the street
 def mailbox(x, z, c=(40, 90, 190)):
@@ -59,11 +60,12 @@ for row in (0.25, 0.5, 0.75):
         block((x, ah * row, afz + 0.12), (2.8, 3.6, 0.15), (150, 200, 235), "Glass")
 bx_, bz_ = MAILBOX
 vcyl(bx_, 0, bz_, 9, 1.0, (90, 60, 40), "Wood")
+block((bx_, 6.2, bz_ + 0.7), (0.6, 0.6, 0.5), (90, 60, 40), "Wood")   # bracket holding the sign
 block((bx_, 11.0, bz_), (4.5, 4.0, 7.0), (40, 90, 190), "Metal")
 part("Cylinder", (bx_, 13.0, bz_), (7.0, 4.5, 4.5), (40, 90, 190), "Metal", (0, 90, 0))
 block((bx_ + 2.6, 13.5, bz_ - 1.0), (0.3, 3.5, 0.6), (220, 40, 40), "Metal")
 block((bx_ + 2.6, 15.0, bz_ - 2.0), (0.3, 1.2, 2.0), (220, 40, 40), "Metal")
-sign((bx_, 6.2, bz_ + 0.75), (5.5, 1.6, 0.25), "ZIP CODE 00001", (30, 50, 120), (250, 245, 230), yaw=180)
+sign((bx_, 6.2, bz_ + 1.05), (5.5, 1.6, 0.25), "ZIP CODE 00001", (30, 50, 120), (250, 245, 230), yaw=180)
 
 # ------------------------------------------------------------------ Leo's shed (scale group, grows backwards from its front wall)
 def shed():
@@ -74,25 +76,25 @@ def shed():
              ("Block", (0, h * 0.42, d / 2 + 0.05), (1.5, h * 0.8, 0.12), (110, 70, 40), "Wood", (0, 0, 0)),
              ("Block", (0.5, h * 0.42, d / 2 + 0.12), (0.12, 0.12, 0.1), (230, 190, 60), "Metal", (0, 0, 0)),
              ("Block", (w * 0.3, h * 0.66, d / 2 + 0.04), (1.0, 0.9, 0.1), WHITE, "SmoothPlastic", (0, 0, 0)),
-             ("Block", (w * 0.3, h * 0.66, d / 2 + 0.1), (0.8, 0.7, 0.1), (255, 225, 140), "Neon", (0, 0, 0)),
-             ("Block", (0, 0.1, d / 2 + 0.9), (1.6, 0.2, 1.6), (150, 150, 150), "Concrete", (0, 0, 0))]
+             ("Block", (w * 0.3, h * 0.66, d / 2 + 0.1), (0.8, 0.7, 0.1), (255, 225, 140), "Neon", (0, 0, 0))]
     place(parts, x, 0, z, 180)
 
 
 group_parts("shed", shed)
 GROUPS["shed"] = {"type": "scale", "base": [SHED[0], 0.0, SHED_FRONT], "track": [[round(t, 3), round(shed_k(t), 4)] for t in
                   [0, 23.75] + [23.75 + i * (26.4 - 23.75) / 40 for i in range(41)] + [60]]}
-mailbox(SHED[0] - 4, WALK_S - 2.8, (200, 60, 50))
+block((SHED[0], 0.1, SHED_FRONT - 0.9), (1.6, 0.2, 1.6), (150, 150, 150), "Concrete")   # static step (no mailbox: the crowd stands here)
 
 # ------------------------------------------------------------------ cat tree (cat sits on a branch, ladder leans on it)
 cx, cz = CAT_TREE
 plain_tree(cx, cz, 1.25)
-block((cx, 5.0, cz - 2.0), (0.7, 0.7, 4.0), BARK, "Wood")
-block((cx - 0.3, 2.6, cz - 3.5), (0.25, 5.6, 0.25), WOOD, "Wood", (-18, 0, 0))
-block((cx + 1.3, 2.6, cz - 3.5), (0.25, 5.6, 0.25), WOOD, "Wood", (-18, 0, 0))
-for i in range(5):
+block((LADDER_X - 1.7, 6.5, LADDER_Z0 + 3.6), (0.7, 0.7, 6.0), BARK, "Wood")             # branch reaches out past the leaves
+TAN = 0.1405                                                                    # tan(8 deg)
+for rx in (LADDER_X - 1.7, LADDER_X + 1.7):
+    block((rx, 3.1, LADDER_Z0 + 3.1 * TAN), (0.25, 6.2, 0.25), WOOD, "Wood", (-8, 0, 0))
+for i in range(6):
     y = 0.6 + i * 1.0
-    block((cx + 0.5, y, cz - 4.3 + (y / 5.6) * 1.7), (1.6, 0.18, 0.18), PLANK, "Wood")
+    block((LADDER_X, y, LADDER_Z0 + y * TAN), (3.4, 0.18, 0.18), PLANK, "Wood")
 
 # ------------------------------------------------------------------ the mayor's bike (along X, wheels spin around Z)
 bx, bz = BIKE

@@ -1,0 +1,65 @@
+{
+  "name": "InThisTown_TruthTrees",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": {
+      "$className": "ReplicatedStorage",
+      "Short": { "$path": "src/shared" }
+    },
+    "StarterPlayer": {
+      "$className": "StarterPlayer",
+      "StarterPlayerScripts": {
+        "$className": "StarterPlayerScripts",
+        "Cinematic": { "$path": "src/client/Cinematic.client.luau" }
+      }
+    },
+    "ServerScriptService": {
+      "$className": "ServerScriptService",
+      "NoCharacters": { "$path": "src/server/NoCharacters.server.luau" }
+    },
+    "Workspace": {
+      "$className": "Workspace",
+      "$properties": { "Gravity": 196.2, "StreamingEnabled": false },
+      "Map": { "$path": "src/workspace/Map.model.json" }
+    },
+    "Lighting": {
+      "$className": "Lighting",
+      "$properties": {
+        "Technology": "Future",
+        "ClockTime": 13.6,
+        "Brightness": 2.7,
+        "Ambient": [0.59, 0.62, 0.69],
+        "OutdoorAmbient": [0.5, 0.5, 0.55],
+        "ColorShift_Top": [1, 0.97, 0.9],
+        "EnvironmentDiffuseScale": 0.6,
+        "EnvironmentSpecularScale": 0.4,
+        "GlobalShadows": true,
+        "ShadowSoftness": 0.25,
+        "FogColor": [0.78, 0.89, 1],
+        "FogStart": 260,
+        "FogEnd": 1100,
+        "GeographicLatitude": 25
+      },
+      "Grade": {
+        "$className": "ColorCorrectionEffect",
+        "$properties": { "Saturation": 0.14, "Contrast": 0.06, "Brightness": 0 }
+      },
+      "Bloom": {
+        "$className": "BloomEffect",
+        "$properties": { "Intensity": 0.35, "Size": 24, "Threshold": 1.6 }
+      },
+      "SunRays": {
+        "$className": "SunRaysEffect",
+        "$properties": { "Intensity": 0.03, "Spread": 0.6 }
+      },
+      "Sky": {
+        "$className": "Sky",
+        "$properties": { "StarCount": 3000, "CelestialBodiesShown": true }
+      }
+    },
+    "StarterGui": {
+      "$className": "StarterGui",
+      "$properties": { "ShowDevelopmentGui": true }
+    }
+  }
+}

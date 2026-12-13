@@ -120,6 +120,7 @@ The owner watches every second and asks "why is that happening?". Things they ca
   narration. Everyone the narration says is frozen is frozen in EVERY shot until the story unfreezes them.
 - **Do what the words say.** Mid-bite = mouth at the food; mid-jump = in the air; "halfway off his bike" = tilted
   off the bike and held there. Read each sentence and check the shot shows exactly that.
+- **People who talk to each other face each other** (owner: "why is he looking away… makes 0 sense"). Facing vector = (-sin yaw, -cos yaw): someone on the LEFT (−X) of a partner faces them at yaw 200–235; someone on the RIGHT (+X) at yaw 125–160 (3/4 to the camera). Check every two-person shot in the stills for this.
 - **Climb facing the ladder/wall** (QA fails a climber facing away). Routes go AROUND buildings, benches and people:
   QA now checks the full arm span (2 studs each side), not just the body.
 - **Prop hand-offs are instant and single.** When someone takes an object, the original disappears at that frame

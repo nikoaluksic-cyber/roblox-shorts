@@ -1,4 +1,8 @@
-# Roblox "In This Town…" Short: Trial 1 (Truth Trees)
+# Roblox "In This Town…" Shorts
+
+> **Daily automation:** a scheduled task runs every day at 1 a.m. ET, makes up to 5 new Shorts and schedules them in Metricool for 10:00 / 12:00 / 14:00 / 16:00 / 18:00 ET. How it works: [`CLAUDE.md`](CLAUDE.md). The section below describes the first trial (Truth Trees) and how to open it in Roblox Studio; its sources now live in `stories/2026-12-13-truth-trees/` and `lib/`.
+
+## Trial 1 (Truth Trees)
 
 A 43-second Roblox story short in the style of ItsBaseplate / Gneef, built as a **real Roblox Studio place**: a smooth-plastic suburban map, R6 blocky characters with classic 2D faces, a fast-cut cinematic camera, and 1–2 word pop-in captions.
 

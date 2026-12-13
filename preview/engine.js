@@ -375,6 +375,7 @@ function pose(name, t, s) {
     case 'wave': P.ra = [0, 150 + 26 * sin(t * 10)]; P.la = [0, -6]; P.head = [6, 6]; P.bob = 0.03 * sin(t * 3); break;
     case 'waveHigh': P.ra = [0, 152 + 22 * sin(t * 11)]; P.la = [0, -152 - 22 * sin(t * 11 + 1.5)]; P.bob = 0.35 * abs(sin(t * 6)); P.head = [14, 0]; break;
     case 'laugh': P.bob = 0.12 * abs(sin(t * 13)); P.lean = 12 + 6 * sin(t * 13); P.ra = [32, 22]; P.la = [32, -22]; P.head = [10 + 8 * sin(t * 13), 0]; break;
+    case 'dive': P.lean = 62; P.ra = [168, 14]; P.la = [168, -14]; P.rl = [-22, 4]; P.ll = [-12, -4]; P.head = [32, 0]; break;   // static: flying face-first
     case 'raiseRight': P.ra = [0, 158]; P.la = [8, -10]; P.head = [12, -6]; P.lean = -4; break;   // static: holding something up
     case 'holdPaper': P.ra = [82, 8]; P.la = [0, -5]; P.head = [6, 0]; P.lean = -3; break;
     case 'pointLeft': P.la = [12, -88]; P.ra = [0, 6]; P.head = [0, 28]; P.bob = 0.02 * sin(t * 3); break;

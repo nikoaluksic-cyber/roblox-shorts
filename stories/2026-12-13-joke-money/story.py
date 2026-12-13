@@ -108,9 +108,9 @@ BX, BZ = TABLE
 GARY_FALL = [   # the slip at the bakery: he walks (really moving) toward the table, steps on the peel and flies
     K(T_SLIP_S, (BAKERY - 7.0, -1.0), -90, "walk", "happy", cut=True),
     K(T_SLIP - 0.02, (BAKERY - 3.2, -1.0), -90, "walk", "happy"),
-    K(T_SLIP, (BAKERY - 3.0, 0.4, -1.0), -90, "stumble", "shocked"),
-    K(T_FACE - 0.02, (BAKERY - 1.9, 1.6, -1.0), -90, "stumble", "scared"),
-    K(T_FACE, (BAKERY - 1.0, 2.2, -1.0), -90, "stumble", "scared", cut=True, frz=True),      # slow-motion hold, mid-air over the cake
+    K(T_SLIP, (BAKERY - 3.0, 0.4, -1.0), -90, "stumble", "shocked"), K(T_SLIP + 0.35, (BAKERY - 2.6, 1.0, -1.0), -90, "dive", "scared"),
+    K(T_FACE - 0.02, (BAKERY - 1.9, 1.6, -1.0), -90, "dive", "scared"),
+    K(T_FACE, (BAKERY - 0.6, 2.6, -1.0), -90, "dive", "scared", cut=True, frz=True),      # slow-motion hold, mid-air over the cake
     K(T_CAKE, (BX, BZ - 2.6), 180, "shockedPose", "crumbs", cut=True),                       # SPLAT: standing behind the table, covered in cake
     K(T_TOWN, (BX, BZ - 2.6), 180, "laugh", "crumbs"),
 ]

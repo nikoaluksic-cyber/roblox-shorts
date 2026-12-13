@@ -15,7 +15,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from faces import FACES
 
 Y, R, C = "#FFD93B", "#FF4B4B", "#5CE1FF"
-POSES = ["idle", "raiseRight", "walk", "talk", "proud", "speech", "handsHips", "holdTray", "slideSit", "climb", "climbDown", "wave", "waveHigh",
+POSES = ["idle", "raiseRight", "dive", "walk", "talk", "proud", "speech", "handsHips", "holdTray", "slideSit", "climb", "climbDown", "wave", "waveHigh",
          "laugh", "holdPaper", "pointLeft", "stumble", "shockedPose", "lookUp", "tired"]
 
 

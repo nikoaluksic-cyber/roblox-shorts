@@ -44,6 +44,8 @@ def build_captions(W, duration):
                 group.append([t2, None])
                 end = e2
                 j += 1
+        # owner's rule: captions are ALWAYS white with a black outline - markup only decides the pacing (keywords alone)
+        group = [[g[0], None] for g in group]
         caps.append({"t": t0, "words": group, "end": end})
         i = j
     out = []

@@ -170,7 +170,7 @@ for (const key in buckets) {
   scene.add(mesh);
 }
 // signs
-for (const p of map.parts) if (p.txt) addSign(p);
+for (const p of map.parts) if (p.txt && !p.g) addSign(p);   // grouped signs are added with their group (they move)
 function addSign(p) {
   const c = document.createElement('canvas');
   const aspect = p.z[0] / p.z[1];
@@ -191,6 +191,7 @@ function addSign(p) {
   holder.applyMatrix4(partMatrix(p));
   holder.add(mesh);
   scene.add(holder);
+  return holder;
 }
 
 // live groups
@@ -204,7 +205,8 @@ for (const id in groupParts) {
     const r = p.r || [0, 0, 0];
     mesh.rotation.set(r[0] * D2R, r[1] * D2R, r[2] * D2R, 'XYZ');
     scene.add(mesh);
-    return { p, mesh };
+    const sign = p.txt ? addSign(p) : null;
+    return { p, mesh, sign, sign0: sign ? sign.position.clone() : null };
   });
   groups[id] = { spec, items };
 }
@@ -242,9 +244,10 @@ function updateGroups(t) {
       // the whole group scales about spec.base by k (track: [[t, k], ...]); parts keep their own rotation
       const k = lerpTrack(spec.track, t)[1];
       const [bx, by, bz] = spec.base;
-      for (const { p, mesh } of items) {
+      for (const { p, mesh, sign } of items) {
         mesh.position.set(bx + (p.p[0] - bx) * k, by + (p.p[1] - by) * k, bz + (p.p[2] - bz) * k);
         mesh.scale.set(p.z[0] * k, p.z[1] * k, p.z[2] * k);
+        if (sign) { sign.position.copy(mesh.position); sign.scale.setScalar(k); }
       }
     } else {
       const o = lerpTrack(spec.track, t)[1];
@@ -254,9 +257,10 @@ function updateGroups(t) {
         jx = a * Math.sin(t * 97.0); jy = a * 0.6 * Math.abs(Math.sin(t * 61.0)); jz = a * Math.sin(t * 83.0 + 1);
       }
       if (spec.wobble) { jx += spec.wobble * Math.sin(t * 2.1); jy += spec.wobble * 0.6 * Math.sin(t * 3.3); }
-      for (const { p, mesh } of items) {
+      for (const { p, mesh, sign, sign0 } of items) {
         mesh.position.set(p.p[0] + o[0] + jx, p.p[1] + o[1] + jy, p.p[2] + o[2] + jz);
         mesh.scale.set(p.z[0], p.z[1], p.z[2]);
+        if (sign) sign.position.set(sign0.x + o[0] + jx, sign0.y + o[1] + jy, sign0.z + o[2] + jz);
       }
     }
   }

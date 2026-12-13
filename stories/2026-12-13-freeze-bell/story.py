@@ -2,6 +2,7 @@ import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "lib"))
 from storykit import *
 from world import *
+from wardrobe import *
 
 st = Story(__file__)
 D = st.duration
@@ -25,27 +26,41 @@ BELL_PROP = [[T_TOOK + 0.12, T_DAY1]]
 BIRD = [[T_HE + 0.45, T_BUT]]
 CONES = [[T_DAY1, T_DAY2]]
 CAST = {
-    "ava": person("Ava", "a", (150, 80, 210), pants=(45, 45, 70), scale=0.8, parts=hair_long([120, 70, 35]) + [
-        P("Head", "Block", [0.5, 0.3, 0.3], [0.45, 0.62, 0.35], (240, 70, 110)),                             # bow
-        P("Right Arm", "Ball", [2.2, 2.2, 2.2], [0, -2.1, 0], (240, 190, 40), mat="Metal", show=BELL_PROP),
-        P("Right Arm", "Cylinder", [1.2, 2.6, 2.6], [0, -2.9, 0], (240, 190, 40), [0, 0, 90], "Metal", show=BELL_PROP)] +
-        CONE(CONES, -0.2) + CONE(CONES, 0.25, 0.9, c=(170, 230, 190)) + CONE(CONES, 0, 0, "Left Arm", (140, 90, 60)) +
-        CONE(CONES, 0.1, 0.9, "Left Arm", (250, 240, 200))),
-    "bob": person("Bob", "c", (90, 170, 90), pants=(60, 60, 80), parts=hair_short([40, 30, 25]) + CONE([[0, T_DAY1]])),
-    "lily": person("Lily", "b", (240, 130, 170), pants=(70, 70, 90), scale=0.95, parts=hair_bun([200, 140, 60])),
-    "kid": person("Kid", "d", (220, 60, 50), pants=(40, 40, 60), scale=0.68, parts=cap([30, 120, 220])),
-    "tom": person("Mr. Tom", "a", (250, 200, 60), pants=(50, 60, 100), parts=[
-        P("Head", "Ball", [1.35, 0.9, 1.35], [0, 0.45, 0], (40, 120, 220), mat="SmoothPlastic"),            # helmet
-        P("Head", "Block", [0.5, 0.45, 0.5], [0.15, 0.95, 0.1], (120, 85, 60), show=BIRD),                 # bird on the helmet
-        P("Head", "Ball", [0.36, 0.36, 0.36], [0.15, 1.3, -0.15], (120, 85, 60), show=BIRD),
-        P("Head", "Block", [0.15, 0.1, 0.25], [0.15, 1.28, -0.42], (250, 180, 40), show=BIRD)]),
-    "gramps": person("Grandpa", "b", (150, 110, 80), pants=(80, 80, 90), parts=hair_short([220, 220, 225]) + [
-        P("Head", "Block", [0.36, 0.04, 0.03], [-0.3, 0.27, -0.655], (60, 40, 30)), P("Head", "Block", [0.36, 0.04, 0.03], [0.3, 0.27, -0.655], (60, 40, 30))]),
-    "n1": person("Neighbour", "e", (60, 160, 200), pants=(230, 230, 230), parts=hair_messy([25, 20, 18])),
-    "n2": person("Neighbour", "c", (250, 150, 40), pants=(40, 40, 50), parts=hair_long([30, 25, 20])),
-    "r1": person("Runner", "a", (230, 50, 50), pants=(30, 30, 40), scale=0.72, parts=hair_short([60, 40, 25])),
-    "r2": person("Runner", "d", (60, 200, 120), pants=(30, 30, 40), scale=0.72, parts=hair_messy([20, 20, 20])),
-    "r3": person("Runner", "b", (250, 220, 60), pants=(30, 30, 40), scale=0.72, parts=cap([250, 250, 250], [230, 50, 50])),
+    # every named character: a layered outfit + real hairstyle + 2-3 accessories (owner: match the reference channels' detail)
+    "ava": dressed("Ava", "a", 0.8, top=hoodie((150, 80, 210), strings=(255, 235, 250), graphic=logo_star((255, 220, 90))),
+                   bottom=jeans((55, 75, 130)), shoes=sneakers((255, 120, 170), accent=(255, 255, 255)),
+                   hair=ponytail((120, 70, 35), tie=(255, 120, 170)), extras=[watch((255, 120, 170), arm="Left Arm"),
+        [P("Right Arm", "Ball", [2.2, 2.2, 2.2], [0, -2.1, 0], (240, 190, 40), mat="Metal", show=BELL_PROP),
+         P("Right Arm", "Cylinder", [1.2, 2.6, 2.6], [0, -2.9, 0], (240, 190, 40), [0, 0, 90], "Metal", show=BELL_PROP)],
+        CONE(CONES, 0) + CONE(CONES, 0, 0, "Left Arm", (140, 90, 60))]),          # ONE cone per hand, never two
+    "bob": dressed("Bob", "c", top=tshirt((90, 170, 90), graphic=logo_stripes((250, 250, 250))), bottom=shorts((70, 80, 110)),
+                   shoes=sneakers((60, 60, 70), accent=(90, 170, 90)), hair=cap_hat((230, 70, 60), backwards=True),
+                   extras=[beard((95, 62, 38)), CONE([[0, T_DAY1]])]),
+    "lily": dressed("Lily", "b", 0.95, top=dress_top((240, 130, 170), belt=(255, 255, 255)), bottom=shorts((240, 130, 170)),
+                    shoes=dress_shoes((250, 250, 250)), hair=bun((200, 140, 60)), extras=[necklace(), bow((255, 255, 255))]),
+    "kid": dressed("Kid", "d", 0.68, top=tshirt((220, 60, 50), graphic=logo_number((255, 255, 255), (220, 60, 50))),
+                   bottom=shorts((40, 40, 60)), shoes=sneakers((255, 255, 255), accent=(30, 120, 220)),
+                   hair=hair_spiky((30, 25, 20)), extras=[watch((30, 120, 220), (255, 255, 255))]),
+    "tom": dressed("Mr. Tom", "a", top=tshirt((250, 200, 60), graphic=logo_stripes((40, 120, 220), 1)), bottom=track_pants((40, 40, 55)),
+                   shoes=sneakers((40, 120, 220)), hair=helmet((40, 120, 220)), extras=[sunglasses(), [
+        P("Head", "Block", [0.5, 0.45, 0.5], [0.15, 1.1, 0.1], (120, 85, 60), show=BIRD),                 # bird on the helmet
+        P("Head", "Ball", [0.36, 0.36, 0.36], [0.15, 1.45, -0.15], (120, 85, 60), show=BIRD),
+        P("Head", "Block", [0.15, 0.1, 0.25], [0.15, 1.43, -0.42], (250, 180, 40), show=BIRD)]]),
+    "gramps": dressed("Grandpa", "b", top=buttoned((150, 110, 80), buttons=(240, 220, 170), collar=(240, 235, 220)),
+                      bottom=slacks((80, 80, 90)), shoes=dress_shoes((60, 40, 30)), hair=bald_ring((220, 220, 225)),
+                      extras=[glasses((60, 40, 30)), mustache((225, 225, 230)), belt()]),
+    "n1": dressed("Neighbour", "e", top=jacket((40, 70, 140), inner=(250, 250, 250), graphic=None), bottom=jeans((40, 40, 50)),
+                  shoes=sneakers((250, 250, 250), accent=(230, 60, 60)), hair=beanie((230, 60, 60), pom=(250, 250, 250)),
+                  extras=[headphones()]),
+    "n2": dressed("Neighbour", "c", top=overalls((60, 100, 170), (250, 150, 40)), bottom=jeans((60, 100, 170), cuffs=False),
+                  shoes=boots((110, 70, 40)), hair=pigtails((30, 25, 20), tie=(250, 150, 40)), extras=[]),
+    "r1": dressed("Runner", "a", 0.72, top=tshirt((230, 50, 50), graphic=logo_number((230, 50, 50))), bottom=shorts((30, 30, 40)),
+                  shoes=sneakers((250, 250, 250), accent=(230, 50, 50)), hair=hair_side_part((60, 40, 25)),
+                  extras=[[P("Head", "Block", [1.36, 0.18, 1.36], [0, 0.42, 0], (250, 250, 250))]]),          # headband
+    "r2": dressed("Runner", "d", 0.72, top=tshirt((60, 200, 120), graphic=logo_number((40, 140, 80))), bottom=shorts((30, 30, 40)),
+                  shoes=sneakers((30, 30, 40), accent=(60, 200, 120)), hair=curly((20, 20, 20))),
+    "r3": dressed("Runner", "b", 0.72, top=tshirt((250, 220, 60), graphic=logo_number((40, 40, 40))), bottom=shorts((30, 30, 40)),
+                  shoes=sneakers((250, 250, 250)), hair=cap_hat((250, 250, 250), (230, 50, 50), logo=(230, 50, 50))),
 }
 
 

@@ -7,7 +7,8 @@ if a video can't reach the bar, post 4.
 ## The owner's rules (non-negotiable)
 
 1. **Style**: copy @ItsBaseplate / @Gneef. Roblox R6 blocky characters, smooth-plastic suburb, fast cuts every 1–2 s,
-   camera punch-ins ("kicks") on keywords, 1–2 word pop-in captions with coloured keywords. Use
+   camera punch-ins ("kicks") on keywords, 1–2 word pop-in captions. **Captions are ALWAYS white text with a black
+   outline: never a coloured word** (`build_captions` enforces it). Use
    `stories/2026-12-13-truth-trees` (the owner approved it: "the quality looks great") and
    `stories/2026-12-14-thank-you-houses` as the quality reference.
 2. **Voice**: always ElevenLabs "Adam – Dominant, Firm" (`ops/config.json`), **sped up 1.3x**. `lib/voice.py` does both.
@@ -47,7 +48,8 @@ bash scripts/setup.sh
    rule, a consequence, and a punchline that bites back. Each story needs its OWN map (a plaza, a school, a beach, a
    farm, a race track, a mall…) built with `lib/kit.py`, not the same street every day.
 3. **For each story** make `stories/<YYYY-MM-DD>-<slug>/` (the date is the day it POSTS):
-   - `script.txt`: 450–750 characters, starts "In this town,". Markup: `*yellow*`, `~red~` (bad/danger), `^cyan^` (surprise).
+   - `script.txt`: 450–750 characters, starts "In this town,". Markup `*word*` / `~word~` / `^word^` marks a keyword
+     (it gets its own caption beat and a camera kick; it is NOT coloured: captions are always white).
      Mark 1–2 words per sentence; write marked words in CAPS (they are spoken in lower case so Adam doesn't shout).
      Short sentences. A hook in the first 2 seconds. Under 45 s after speed-up (≈ 700 chars ≈ 35 s).
    - `meta.json`: `title`, `youtube_title` (≤ 100 chars, "In This Town, … EMOJI #roblox"), `description`
@@ -85,6 +87,23 @@ bash scripts/setup.sh
 
 If something blocks the run (ElevenLabs error, Metricool error, push refused), schedule what you have, and say exactly
 what failed in the final report. Never post a video that failed `check` or that you haven't looked at.
+
+## Characters: the reference channels' level of detail (owner's rule)
+
+The owner compared our characters with @ItsBaseplate / @Gneef and found ours sloppy. Their characters are dressed for
+their role: a striped sweater, an orange hoodie, a baker's apron, a mailman's cap, a referee jersey with a whistle, a
+logo cap, a wedding dress and tiara, a suit, pyjamas. Never use a plain `person()` with only flat colours again.
+- Build every character with `lib/wardrobe.py` `dressed(...)`: a top (`tshirt`, `longsleeve`, `hoodie`, `jacket`,
+  `buttoned`, `overalls`, `dress_top`) with a graphic (`logo_*`), a bottom (`jeans`, `shorts`, `track_pants`, `slacks`),
+  shoes (`sneakers`, `boots`, `dress_shoes`), a real hairstyle (`ponytail`, `pigtails`, `bun`, `curly`, `afro`,
+  `hair_spiky`, `hair_side_part`, `long_hair`, `buzz`, `bald_ring`) or a hat (`cap_hat`, `beanie`, `helmet`, `top_hat`),
+  and 1–3 extras (`glasses`, `sunglasses`, `headphones`, `watch`, `backpack`, `scarf`, `necklace`, `apron`, `badge`,
+  `bow`, `belt`, `mustache`, `beard`). Dress each one for their job or personality, and vary skin, hair and colours
+  across the cast so no two look alike.
+- **Never put two held items in one hand** (two cones in one fist "looks cursed"). One item per hand, at most.
+- Nothing may cover the face decal's eyes or mouth (beards go under the mouth, mustaches above it).
+- Before any video: `python3 scripts/lineup.py stories/<id> <time>` renders the whole cast front/back/face on a
+  baseplate (`lineup/closeups.jpg`). Look at it and fix anything that floats, clips or covers a face.
 
 ## QA checklist for the contact sheet (the mistakes that actually happened)
 

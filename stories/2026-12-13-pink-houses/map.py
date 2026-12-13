@@ -49,18 +49,63 @@ def fence(x, z, w):
     block((x, 1.4, z), (w, 0.25, 0.2), WHITE, "Wood")
 
 
+TRIM, GLASS = (250, 250, 250), (160, 210, 240)
+
+
+def nice_house(x, wall, roof, z=HZ, w=16, d=14, h=10, shutter=None):
+    """detailed suburban house, door faces +Z: smooth walls, white trim, framed windows with shutters + flower boxes"""
+    shutter = shutter or tuple(int(c * 0.7) for c in roof)
+    fz = z + d / 2
+    block((x, 0.35, z), (w + 0.4, 0.7, d + 0.4), (200, 195, 190), "Concrete")                       # foundation
+    block((x, h / 2 + 0.35, z), (w, h - 0.7, d), wall, "SmoothPlastic")
+    s = d / math.sqrt(2)
+    block((x, h, z), (w - 0.2, s, s), wall, "SmoothPlastic", (45, 0, 0))                             # gable
+    L = d / math.sqrt(2) + 1.2
+    for side in (1, -1):
+        block((x, h + d / 4 + 0.3, z + side * (d / 4 + 0.3)), (w + 1.4, 0.5, L), roof, "SmoothPlastic", (side * 45, 0, 0))
+    block((x, h + 0.05, fz + 0.9), (w + 1.4, 0.35, 0.35), TRIM, "SmoothPlastic")                     # gutter / fascia
+    for cx_ in (-w / 2 + 0.2, w / 2 - 0.2):                                                            # corner boards
+        block((x + cx_, h / 2 + 0.35, fz + 0.12), (0.45, h - 0.7, 0.2), TRIM, "SmoothPlastic")
+    block((x + w * 0.3, h + 3.6, z - 1.5), (1.8, 4.0, 1.8), (170, 80, 70), "Brick")                   # chimney
+    block((x + w * 0.3, h + 5.7, z - 1.5), (2.1, 0.35, 2.1), (90, 90, 95), "Concrete")
+    # door with frame, knob, little roof and lamp
+    block((x, 3.5, fz + 0.06), (3.8, 7.2, 0.12), TRIM, "SmoothPlastic")
+    block((x, 3.4, fz + 0.14), (3.0, 6.6, 0.12), (110, 70, 45), "Wood")
+    for py in (1.8, 4.8):
+        block((x, py, fz + 0.22), (2.4, 2.2, 0.06), (95, 60, 38), "Wood")
+    ball((x + 1.05, 3.4, fz + 0.3), 0.3, (230, 190, 60), "Metal")
+    block((x, 7.6, fz + 0.9), (5.0, 0.3, 1.8), roof, "SmoothPlastic", (-12, 0, 0))
+    block((x + 2.4, 5.6, fz + 0.3), (0.5, 0.7, 0.4), (255, 235, 180), "Neon")
+    # windows: frame, glass, cross, shutters, flower box
+    for wx in (-w * 0.3, w * 0.3):
+        cxw, cy = x + wx, h * 0.55
+        block((cxw, cy, fz + 0.06), (3.6, 3.2, 0.14), TRIM, "SmoothPlastic")
+        block((cxw, cy, fz + 0.12), (3.0, 2.6, 0.1), GLASS, "Glass")
+        block((cxw, cy, fz + 0.19), (0.18, 2.6, 0.06), TRIM, "SmoothPlastic")
+        block((cxw, cy, fz + 0.19), (3.0, 0.18, 0.06), TRIM, "SmoothPlastic")
+        for sx in (-2.3, 2.3):
+            block((cxw + sx, cy, fz + 0.1), (1.0, 3.2, 0.14), shutter, "SmoothPlastic")
+        block((cxw, cy - 1.9, fz + 0.45), (3.4, 0.6, 0.7), (130, 85, 55), "Wood")
+        for i in range(5):
+            ball((cxw - 1.3 + i * 0.65, cy - 1.45, fz + 0.45), 0.5, [(250, 90, 120), (255, 220, 80), (250, 250, 250)][i % 3])
+    # mailbox by the fence
+    block((x + 5.2, 1.0, 5.6), (0.25, 2.0, 0.25), (120, 80, 50), "Wood")
+    block((x + 5.2, 2.2, 5.6), (0.8, 0.7, 1.2), wall, "SmoothPlastic")
+    block((x + 5.65, 2.35, 5.5), (0.08, 0.5, 0.15), (220, 40, 40), "SmoothPlastic")
+
 # ------------------------------------------------------------------ pink street (every house pink)
 for hx in (-52, -26, ROSA, 52):
-    house(hx, HZ, 16, 14, 10, PINK if hx % 4 else PINK2, ROOF)
+    nice_house(hx, PINK if hx % 4 else PINK2, ROOF2)
     bush(hx - 6, -4.5, 0.8)
     bush(hx + 6, -4.5, 0.8)
 # Leo's house: three versions swapped by visibility
-group_parts("leo_pink", house, LEO, HZ, 16, 14, 10, PINK, ROOF)
-group_parts("leo_blue", house, LEO, HZ, 16, 14, 10, BLUE, BLUE_ROOF)
+group_parts("leo_pink", nice_house, LEO, PINK, ROOF2)
+group_parts("leo_blue", nice_house, LEO, BLUE, BLUE_ROOF)
 def half():
-    house(LEO, HZ, 16, 14, 10, BLUE, BLUE_ROOF)
-    block((LEO - 4.0, 3.2, -5.88), (8.0, 6.4, 0.12), PINK, "WoodPlanks")          # left half already repainted
-    block((LEO + 4.0, 1.6, -5.88), (8.0, 3.2, 0.12), PINK, "WoodPlanks")          # right side: lower half done
+    nice_house(LEO, BLUE, BLUE_ROOF)
+    block((LEO - 6.0, 4.6, -5.93), (3.6, 7.8, 0.06), PINK, "SmoothPlastic")          # left side already repainted
+    block((LEO + 5.5, 1.9, -5.93), (4.4, 2.4, 0.06), PINK, "SmoothPlastic")          # right side: lower part done
+    vcyl(LEO + 7.4, 0, -4.4, 1.1, 1.0, PINK, "SmoothPlastic")                          # paint bucket on the grass          # right side: lower half done
 group_parts("leo_half", half)
 visible("leo_pink", [(0, T_BLUE), (T_DONE, 98)])
 visible("leo_blue", [(T_BLUE, T_PAINT2)])
@@ -111,6 +156,14 @@ for x in range(-190, 151, 24):
     house(x, 44, random.uniform(15, 18), 14, random.uniform(9, 12), random.choice([PINK, PINK2]), ROOF, yaw=180)
 for x in (-90, -130, 66, 100, 120):
     plain_tree(x, -8, random.uniform(1.0, 1.3))
+for hx in (-52, -26, LEO, ROSA, 52):
+    for side in (-1, 1):
+        for k in range(4):
+            bush(hx + side * 11.5, -10 + k * 2.6, 0.9)                             # hedges between the yards
+        for k in range(4):
+            ball((hx + side * (5.6 + k * 0.6), 0.35, -5.3 + (k % 2) * 0.4), 0.55, [(255, 90, 90), (255, 220, 70), (250, 250, 250), (140, 120, 255)][k])   # flower bed along the wall
+for lx in (-39, -13, 13, 39):
+    lamp(lx, -2.5, 8)
 for x in range(-190, 151, 30):
     plain_tree(x, -34, random.uniform(1.3, 1.8))
 tree_ring(70, 300, 360)

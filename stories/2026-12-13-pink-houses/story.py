@@ -26,8 +26,9 @@ leo_props = [
 ]
 rosa_props = [P("Right Arm", "Cylinder", [1.0, 1.0, 1.0], [0, -1.55, 0], PINK, [0, 0, 90], show=[[T_TOGETHER, T_PAINTS]]),   # pink bucket
               P("Right Arm", "Block", [1.05, 0.1, 0.1], [0, -1.05, 0], (60, 60, 65), show=[[T_TOGETHER, T_PAINTS]])]
-mayor_props = [P("Left Arm", "Cylinder", [0.25, 1.0, 1.0], [0, -1.45, 0], (240, 210, 60), [0, 0, 90], mat="Metal", show=[[T_HOUR, T_STORE]]),   # pocket watch
-               P("Left Arm", "Cylinder", [0.27, 0.8, 0.8], [0, -1.45, 0], (250, 250, 245), [0, 0, 90], show=[[T_HOUR, T_STORE]])]
+mayor_props = [P("Right Arm", "Cylinder", [0.3, 1.0, 1.0], [0, -1.2, 0], (240, 210, 60), mat="Metal", show=[[T_HOUR, T_LEAVE]]),   # pocket watch gripped in the raised hand
+               P("Right Arm", "Cylinder", [0.34, 0.8, 0.8], [0, -1.2, 0], (250, 250, 245), show=[[T_HOUR, T_LEAVE]]),
+               P("Right Arm", "Block", [0.08, 0.32, 0.06], [-0.18, -1.2, -0.05], (30, 30, 35), show=[[T_HOUR, T_LEAVE]])]
 
 LEO_TOP = dict(top=hoodie((40, 90, 200), graphic=logo_star((250, 250, 250))), bottom=jeans((40, 50, 80)),
                shoes=sneakers((250, 250, 250), accent=(40, 90, 200)), hair=hair_spiky((60, 40, 25)))

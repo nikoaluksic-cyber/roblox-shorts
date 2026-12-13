@@ -102,6 +102,8 @@ logo cap, a wedding dress and tiara, a suit, pyjamas. Never use a plain `person(
   `bow`, `belt`, `mustache`, `beard`). Dress each one for their job or personality, and vary skin, hair and colours
   across the cast so no two look alike.
 - **No flickering hands or clothes.** `storykit.save` runs `unfight()`, which nudges any clothing block that shares a surface with the body or another piece (a watch on a cuff, skin hands on a sleeve) so it never z-fights. Never bypass it.
+- **Backgrounds must look finished (owner, 2026-12-13: "the background looks very sloppy").** No bare boxes: houses get trim, framed windows with shutters, flower boxes, a door lamp, a chimney; yards get hedges, flower beds, mailboxes, lamps (off the camera side). Prefer SmoothPlastic walls over muddy WoodPlanks. See `nice_house()` in `stories/2026-12-13-pink-houses/map.py`.
+- **Held props sit IN the hand** (hand end is arm-local y ≈ -1.0; put a held object's centre at y ≈ -1.1 to -1.25 so the fist overlaps it). A prop at y -1.45 floats below the hand.
 - **Never put two held items in one hand** (two cones in one fist "looks cursed"). One item per hand, at most.
 - Nothing may cover the face decal's eyes or mouth (beards go under the mouth, mustaches above it).
 - Before any video: `python3 scripts/lineup.py stories/<id> <time>` renders the whole cast front/back/face on a

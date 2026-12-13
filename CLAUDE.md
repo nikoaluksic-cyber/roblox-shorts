@@ -27,7 +27,10 @@ bash scripts/setup.sh
 
 1. **Budget.** Read `ops/elevenlabs_usage.json`. Month limit 130,000 chars; 5 scripts × ≤750 chars a day fits.
    `voice.py` refuses to go over. Never re-voice a script that already has `narration.mp3` (it is hash-cached anyway).
-2. **Pick 5 premises.** Read `ops/history.json` and never repeat a premise. Good premises: one simple rule that
+2. **How many to make.** Today's date is `TZ=America/New_York date +%F`. Call Metricool `getScheduledPosts` for today
+   (00:00–23:59 ET). Make only as many videos as there are free slots, and also finish and schedule any story in
+   `stories/` dated today that `ops/history.json` shows as not yet scheduled.
+   **Pick premises.** Read `ops/history.json` and never repeat a premise. Good premises: one simple rule that
    changes the town ("In this town, every time you X, your Y grows/shrinks/changes colour"), an underdog
    kid who is at the bottom of the rule, 2–3 escalating funny examples, a twist, and a punchline that bites back.
    Check what the reference channels have posted recently if you have vidIQ tools, but write original stories.

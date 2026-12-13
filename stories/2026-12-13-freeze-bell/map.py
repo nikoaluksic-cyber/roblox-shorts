@@ -73,10 +73,10 @@ GROUPS["bell"] = {"type": "move", "track": [[0, [0, 0, 0]], [17.5, [0, 0, 0]], [
                   "jitter": [0.75, 2.6, 0.35]}
 block((tx, BELL[1] + 3.6, tz), (TOWER_W - 1.2, 0.5, 0.6), (120, 80, 50), "Wood")              # beam
 # ladder up the east face (rails stand 0.25 off the wall)
-for dz in (-0.9, 0.9):
+for dz in (-1.85, 1.85):      # wide enough for a climber's arms (R6 arms reach 2 studs x scale)
     block((LADDER_X + 0.3, TOWER_H / 2 + 0.3, tz + dz), (0.25, TOWER_H + 0.6, 0.25), (120, 80, 50), "Wood")
 for i in range(int(TOWER_H / 1.1)):
-    block((LADDER_X + 0.3, 0.8 + i * 1.1, tz), (0.18, 0.18, 1.8), (150, 105, 65), "Wood")
+    block((LADDER_X + 0.3, 0.8 + i * 1.1, tz), (0.18, 0.18, 3.7), (150, 105, 65), "Wood")
 # DAY 21 chalk board leaning on the tower (shown at the end)
 group_parts("day21", sign, (tx - 2.9, 3.2, tz + hw + 0.14), (2.2, 1.7, 0.25), "DAY 21", (245, 245, 245), (40, 60, 50), yaw=180)
 GROUPS["day21"] = {"type": "move", "track": [[0, [0, -400, 0]], [27.19, [0, -400, 0]], [27.2, [0, 0, 0]], [99, [0, 0, 0]]]}  # appears at "It has been"

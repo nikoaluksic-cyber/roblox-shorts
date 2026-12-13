@@ -1,17 +1,26 @@
 {
-  "stories": [
-    {
-      "id": "2026-12-13-truth-trees",
-      "premise": "Telling the truth makes your treehouse grow; lying makes it shrink",
-      "posted": "2026-12-13 13:30 ET",
-      "metricool_post_id": 466530822,
-      "youtube": "https://www.youtube.com/shorts/XwlWgEGcJAs"
-    },
-    {
-      "id": "2026-12-14-thank-you-houses",
-      "premise": "Every thank you makes your house bigger; Leo helps everyone, his house grows so big it blocks the sun",
-      "posted": "2026-12-14 10:00 ET",
-      "metricool_post_id": 466548996
-    }
-  ]
+ "stories": [
+  {
+   "id": "2026-12-13-truth-trees",
+   "premise": "Telling the truth makes your treehouse grow; lying makes it shrink",
+   "posted": "2026-12-13 13:30 ET",
+   "metricool_post_id": 466530822,
+   "youtube": "https://www.youtube.com/shorts/XwlWgEGcJAs"
+  },
+  {
+   "id": "2026-12-14-thank-you-houses",
+   "premise": "Every thank you makes your house bigger; Leo helps everyone, his house grows so big it blocks the sun",
+   "posted": "2026-12-13 15:30 ET",
+   "metricool_post_id": 466657066,
+   "youtube": "https://www.youtube.com/shorts/4flUdgJzzyk",
+   "note": "re-rendered with the owner's fixes (spacing, ladder, cat, ZIP sign, shed step, ending)"
+  },
+  {
+   "id": "2026-12-13-freeze-bell",
+   "premise": "When the clock tower bell rings everyone freezes until it rings again; Ava steals the bell so the town is frozen forever",
+   "family": "strange law or ritual",
+   "posted": "2026-12-13 17:30 ET",
+   "metricool_post_id": 466683762
+  }
+ ]
 }

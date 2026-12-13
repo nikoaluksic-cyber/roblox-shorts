@@ -158,7 +158,7 @@ SHOTS = [
       note="Grandma Rose helps a kid cross the street"),
     S(w(20), T_MAIL, ((-58, 2.0, 5), (-58, 9, -22)), ((-58, 2.6, 8), (-58, 22, -30)), (66, 70), "out", 0.02, kick=[st.at("MANSION"), 0.4],
       note="Tilt up the MANSION"),
-    S(T_MAIL, t_zip_shot, ((45.0, 2.4, 3.0), (66, 13, -30)), ((46.0, 2.6, 3.4), (68, 14, -30)), (70, 70), "linear", 0.02,
+    S(T_MAIL, t_zip_shot, ((70.0, 4.0, 6.0), (53.6, 8.0, -16.0)), ((69.0, 4.2, 5.0), (54.2, 8.5, -16.0)), (66, 64), "linear", 0.02,
       note="The mailman walks past his enormous house"),
     S(t_zip_shot, t_but, ((57.6, 4.0, 1.6), (60, 4.4, -14.25)), ((57.8, 4.1, 0.4), (60, 4.4, -14.25)), (66, 60), "out", 0.03, kick=[st.at("ZIP"), 0.5],
       note="The giant mailbox: ZIP CODE 00001"),

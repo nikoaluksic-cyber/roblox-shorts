@@ -8,8 +8,10 @@ const D2R = Math.PI / 180;
 const W = 1080, H = 1920;
 
 await document.fonts.load('80px FredokaOne');
-const story = await (await fetch('story.json')).json();
-const map = await (await fetch('map.json')).json();
+// ?s=/stories/<id>/ selects the story folder (story.json + map.json)
+const SDIR = new URLSearchParams(location.search).get('s') || '/stories/2026-12-13-truth-trees/';
+const story = await (await fetch(SDIR + 'story.json')).json();
+const map = await (await fetch(SDIR + 'map.json')).json();
 
 // ------------------------------------------------------------------ renderer / scene
 const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
@@ -235,6 +237,14 @@ function updateGroups(t) {
           mesh.scale.set(p.z[0], p.z[1], p.z[2]);
           mesh.visible = Hh >= spec.track[spec.track.length - 1][1] - 0.5;
         }
+      }
+    } else if (spec.type === 'scale') {
+      // the whole group scales about spec.base by k (track: [[t, k], ...]); parts keep their own rotation
+      const k = lerpTrack(spec.track, t)[1];
+      const [bx, by, bz] = spec.base;
+      for (const { p, mesh } of items) {
+        mesh.position.set(bx + (p.p[0] - bx) * k, by + (p.p[1] - by) * k, bz + (p.p[2] - bz) * k);
+        mesh.scale.set(p.z[0] * k, p.z[1] * k, p.z[2] * k);
       }
     } else {
       const o = lerpTrack(spec.track, t)[1];

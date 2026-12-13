@@ -338,6 +338,15 @@ local function updateGroups(t: number)
 					part.Transparency = if Hh >= finalH - 0.5 then it.t else 1
 				end
 			end
+		elseif spec.type == "scale" then
+			-- the whole group scales about spec.base by k (track: {{t, k}, ...})
+			local k = lerpTrack(spec.track, t)[2]
+			local b = v3(spec.base)
+			for _, gi in g.items do
+				local it = gi.it
+				gi.part.Size = v3(it.z) * k
+				gi.part.CFrame = CFrame.new(b + (v3(it.p) - b) * k) * angles(it.r)
+			end
 		else
 			local o = lerpTrack(spec.track, t)[2]
 			local jx, jy, jz = 0, 0, 0

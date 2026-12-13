@@ -3,3 +3,12 @@ out/
 audio/
 __pycache__/
 studio/sourcemap.json
+# rendered output: hosted on media-* branches, not main
+stories/*/video.mp4
+stories/*/video_silent.mp4
+stories/*/*.wav
+stories/*/narration_raw.mp3
+stories/*/stills/
+stories/*/sheet.jpg
+*.rbxlx
+!InThisTown_TruthTrees.rbxlx

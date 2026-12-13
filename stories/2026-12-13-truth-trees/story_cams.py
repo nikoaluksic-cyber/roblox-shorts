@@ -1,7 +1,7 @@
 """Camera positions from the shot list, so the map keeps them clear of random trees."""
 import json, os
 def spots():
-    p = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "preview", "story.json")
+    p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "story.json")
     if not os.path.exists(p):
         return []
     d = json.load(open(p))

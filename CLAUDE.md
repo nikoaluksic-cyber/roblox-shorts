@@ -1,0 +1,98 @@
+# Roblox "In This Town…" Shorts: daily factory
+
+This repo makes **5 new YouTube Shorts every day**, fully automatically, and schedules them through Metricool.
+The channel owner does not review anything, so every video you post must already be good. **Quality beats quantity**:
+if a video can't reach the bar, post 4.
+
+## The owner's rules (non-negotiable)
+
+1. **Style**: copy @ItsBaseplate / @Gneef. Roblox R6 blocky characters, smooth-plastic suburb, fast cuts every 1–2 s,
+   camera punch-ins ("kicks") on keywords, 1–2 word pop-in captions with coloured keywords. Use
+   `stories/2026-12-13-truth-trees` (the owner approved it: "the quality looks great") and
+   `stories/2026-12-14-thank-you-houses` as the quality reference.
+2. **Voice**: always ElevenLabs "Adam – Dominant, Firm" (`ops/config.json`), **sped up 1.3x**. `lib/voice.py` does both.
+3. **Background music under the voice in every video.** The owner specifically loves it. `lib/sound.py` makes a new
+   seeded loop per story. Never turn it off.
+4. **No sound may ever be louder than the narrator.** SFX/music stay ≥ 8 dB under the voice (the mixer enforces it,
+   `check` verifies it). Never weaken this.
+5. **Format: 1080×1920 vertical (9:16)**, so the same file works on YouTube Shorts, TikTok and Instagram Reels.
+   (The owner said "1920x1080"; they mean full-HD *vertical*. `check` fails anything else.)
+6. Post times: **10:00, 12:00, 14:00, 16:00, 18:00 America/New_York**, public, not made for kids.
+
+## Daily run (fired at 1:00 a.m. ET by a scheduled task)
+
+```bash
+bash scripts/setup.sh
+```
+
+1. **Budget.** Read `ops/elevenlabs_usage.json`. Month limit 130,000 chars; 5 scripts × ≤750 chars a day fits.
+   `voice.py` refuses to go over. Never re-voice a script that already has `narration.mp3` (it is hash-cached anyway).
+2. **Pick 5 premises.** Read `ops/history.json` and never repeat a premise. Good premises: one simple rule that
+   changes the town ("In this town, every time you X, your Y grows/shrinks/changes colour"), an underdog
+   kid who is at the bottom of the rule, 2–3 escalating funny examples, a twist, and a punchline that bites back.
+   Check what the reference channels have posted recently if you have vidIQ tools, but write original stories.
+3. **For each story** make `stories/<YYYY-MM-DD>-<slug>/` (the date is the day it POSTS):
+   - `script.txt`: 450–750 characters, starts "In this town,". Markup: `*yellow*`, `~red~` (bad/danger), `^cyan^` (surprise).
+     Mark 1–2 words per sentence; write marked words in CAPS (they are spoken in lower case so Adam doesn't shout).
+     Short sentences. A hook in the first 2 seconds. Under 45 s after speed-up (≈ 700 chars ≈ 35 s).
+   - `meta.json`: `title`, `youtube_title` (≤ 100 chars, "In This Town, … EMOJI #roblox"), `description`
+     (2 lines + `#roblox #robloxstory #inthistown #shorts`), `tags`, `premise`.
+   - `python3 lib/build.py voice stories/<id>`, then print the words with their indices:
+     `python3 -c "import json;[print(i,w) for i,w in enumerate(json.load(open('stories/<id>/words.json'))['words'])]"`
+   - `world.py` (layout constants), `map.py` (uses `lib/kit.py`), `story.py` (uses `lib/storykit.py`). Copy the
+     structure of the two reference stories. Reuse their builders.
+   - `python3 lib/build.py story stories/<id>`, then `python3 lib/build.py sheet stories/<id>`, and **look at `sheet.jpg`**.
+     Fix every problem in the checklist below, then re-check with `stills` (comma list of times). Expect 3–5 rounds.
+   - Start `render`, then `mix`, then `check` in the background (`… render … && … mix … && … check …`; ~10 min for a
+     30 s video) and write the next story meanwhile. Two renders at once is fine; more slows everything down.
+   - `check` must print `CHECK PASS`. Then look at 6–8 frames from `video.mp4` once more.
+4. **Publish** each passing video as soon as it is ready (don't wait for all 5):
+   `python3 lib/publish.py <YYYY-MM-DD> stories/<id1> stories/<id2> …` (list ALL of that day's finished videos every
+   time; it rebuilds the `media-<date>` branch). It prints the raw.githubusercontent URL of each video.
+5. **Schedule** with Metricool `createScheduledPost` (blogId `8786808`), one post per video, in slot order:
+   ```json
+   {"autoPublish": true, "draft": false, "descendants": [], "firstCommentText": "", "hasNotReadNotes": false,
+    "shortener": false, "mediaAltText": [], "media": ["<raw URL>"], "providers": [{"network": "youtube"}],
+    "publicationDate": {"dateTime": "<YYYY-MM-DD>T10:00:00", "timezone": "America/New_York"},
+    "text": "<description>",
+    "youtubeData": {"title": "<youtube_title>", "type": "short", "privacy": "public", "tags": [...],
+                    "category": "GAMING", "madeForKids": false}}
+   ```
+   `date` param: same time with the ET offset (`-05:00` in winter, `-04:00` in summer). Before scheduling, call
+   `getScheduledPosts` for the day so you never double-book a slot (a re-run must not post twice).
+   If a slot is less than 15 minutes away, use the next free slot instead.
+6. **Record**: add each story to `ops/history.json` (id, premise, posted slot, metricool post id), commit the story
+   sources + `ops/` to `main` and push. Rendered files are gitignored (they live on the media branches).
+7. **Finish** with a short report: what was scheduled when, anything skipped and why, ElevenLabs chars left this month.
+
+If something blocks the run (ElevenLabs error, Metricool error, push refused), schedule what you have, and say exactly
+what failed in the final report. Never post a video that failed `check` or that you haven't looked at.
+
+## QA checklist for the contact sheet (the mistakes that actually happened)
+
+- **Camera between characters / inside geometry.** The camera must not sit behind someone's head, inside a house,
+  or in a crowd's walking path. Crowds: shoot from the side or from the front, not from behind.
+- **Facing the wrong way.** yaw 0 faces −Z, 180 faces +Z, −90 faces +X, 90 faces −X.
+  A character must face the camera (or 3/4) when they talk or react.
+- **Screen left/right.** Looking toward +Z, screen-right is −X. Looking toward −Z, screen-right is +X.
+- **Half out of frame.** Portrait frames are narrow: at distance d with fov F, the visible width ≈ 2·d·tan(F/2)·0.56.
+- **Captions sit at ~66 % of the frame height.** Keep faces, signs and the key object above or below that band.
+- **Props in front of faces** (trays, pies, signs held in hands).
+- **Too dark.** Custom light presets: keep `ambient` ≥ ~140 per channel, or the frame goes black.
+- **Word lookups.** Use `st.t("word", n)` (exact word) or `st.wi(index)`. `st.at()` matches substrings
+  ("so" hits "someone", "and" hits "Grandma") and shot times then go backwards.
+- Every beat has a shot; cuts every 0.8–2.5 s; a `kick` on each marked keyword; SFX on the key moments.
+
+## Layout
+
+- `lib/`: `voice.py` (ElevenLabs), `kit.py` (map builders), `storykit.py` (cast / poses / faces / shots), `sound.py`
+  (SFX + music + mix), `build.py` (all build steps + check), `publish.py` (media branch), `studio_export.py` (Roblox
+  Studio place; not needed for daily runs).
+- `preview/`: the three.js renderer that draws the Roblox look headless (Playwright + SwiftShader → ffmpeg).
+- `studio/`: Luau implementation of the same engine for Roblox Studio (Rojo).
+- `stories/<id>/`: one folder per video. `ops/`: config, ElevenLabs ledger, history, media manifests.
+
+## Secrets
+
+The ElevenLabs key is injected by the environment's network proxy for `api.elevenlabs.io` (header `xi-api-key`);
+send the placeholder `proxy-injected`. Never write a key into the repo, a commit, or a log. The repo is public.

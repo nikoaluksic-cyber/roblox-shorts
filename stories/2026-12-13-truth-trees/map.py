@@ -12,12 +12,13 @@ Groups animate at runtime:
                relative to the trunk top and is scaled by k.  "final" parts appear once fully grown.
   type "move": parts are offset by a keyframed vector (plus optional jitter).
 """
-import json, os, math, random
+import json, os, math, random, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "lib"))
 from world import *
 import story_cams
 CAM_SPOTS = story_cams.spots()
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.dirname(os.path.abspath(__file__))
 random.seed(11)
 P = []
 GROUPS = {}
@@ -441,7 +442,7 @@ for (cx, cz) in ((-80, -45), (-60, -85), (-25, -70)):
 for (cx, cz) in ((40, 0), (0, 30), (-10, -30)):   # under Max's porch at the end
     cloud(cx, 140, cz, 1.4)
 
-for path in ("studio/src/shared/MapData.json", "preview/map.json"):
+for path in ("map.json",):
     with open(os.path.join(ROOT, path), "w") as f:
         json.dump({"parts": P, "groups": GROUPS}, f, separators=(",", ":"))
 print("map parts:", len(P), "groups:", list(GROUPS))

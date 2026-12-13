@@ -3,11 +3,12 @@
 Single source of truth -> studio/src/shared/StoryData.json and preview/story.json.
 Conventions: Y up, studs, yaw degrees (0 = faces -Z, 90 = faces -X, 180 = faces +Z, -90 = faces +X).
 """
-import json, os, math
+import json, os, math, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "lib"))
 from world import *
 from faces import FACES
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.dirname(os.path.abspath(__file__))
 DURATION = 43.7
 TITLE = "In This Town, Telling The Truth Makes Your Treehouse Grow"
 
@@ -408,7 +409,7 @@ SFX = {
 
 story = {"title": TITLE, "duration": DURATION, "voice": "Adam (ElevenLabs) at 1.3x", "captions": build_captions(),
          "faces": FACES, "cast": CAST, "tracks": TRACKS, "shots": SHOTS, "lights": LIGHTS, "sfx": SFX}
-for path in ("studio/src/shared/StoryData.json", "preview/story.json"):
+for path in ("story.json",):
     with open(os.path.join(ROOT, path), "w") as f:
         json.dump(story, f, indent=1)
 print("shots", len(SHOTS), "captions", len(story["captions"]))

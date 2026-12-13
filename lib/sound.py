@@ -1,12 +1,17 @@
 """Synthesise the SFX + a light music bed from story.json cues and mix them under the narration.
 
-out: audio/sfx_music.wav (no voice, for editing) and audio/final_mix.wav (voice + sfx + music)
+usage: python3 lib/sound.py stories/<id>
+in:  <dir>/story.json (sfx cues), <dir>/narration.mp3
+out: <dir>/sfx_music.wav (no voice) and <dir>/final_mix.wav (voice + sfx + music, -14 LUFS)
+SFX cue names: whoosh pop hit boom (times) and rumble rise plane alarm slide ([start, end] ranges).
+Loudness rule: the SFX/music bed always stays >= 8 dB under the narrator (cap_under_voice).
 """
-import json, os, subprocess, numpy as np
+import json, os, sys, zlib, subprocess, numpy as np
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'stories', '2026-12-13-truth-trees')
 SR = 48000
-story = json.load(open(os.path.join(ROOT, 'preview', 'story.json')))
+story = json.load(open(os.path.join(ROOT, 'story.json')))
+SEED = zlib.crc32(os.path.basename(ROOT).encode())
 DUR = story['duration'] + 0.6
 N = int(DUR * SR)
 rng = np.random.default_rng(7)
@@ -123,11 +128,23 @@ def place(buf, sig, t):
 
 def music():
     """Light, bouncy pizzicato/marimba loop (110 bpm) with soft bass, typical of these shorts."""
-    bpm = 110
+    PROGS = [
+        [(57, [57, 60, 64]), (53, [53, 57, 60]), (48, [48, 52, 55]), (55, [55, 59, 62])],   # Am F C G
+        [(48, [48, 52, 55]), (55, [55, 59, 62]), (57, [57, 60, 64]), (53, [53, 57, 60])],   # C G Am F
+        [(50, [50, 53, 57]), (55, [55, 59, 62]), (48, [48, 52, 55]), (57, [57, 61, 64])],   # Dm G C A
+        [(52, [52, 55, 59]), (48, [48, 52, 55]), (55, [55, 59, 62]), (50, [50, 54, 57])],   # Em C G D
+    ]
+    MELS = [[0, 2, 1, 2, 0, 2, 1, 2], [0, 1, 2, 1, 0, 1, 2, 1], [2, 1, 0, 1, 2, 0, 1, 0], [0, 2, 0, 1, 0, 2, 0, 1]]
+    if os.path.basename(ROOT) == '2026-12-13-truth-trees':
+        bpm, prog, mel, shift = 110, PROGS[0], MELS[0], 0
+    else:
+        r = np.random.default_rng(SEED)
+        bpm = int(r.integers(100, 124))
+        prog, mel = PROGS[int(r.integers(len(PROGS)))], MELS[int(r.integers(len(MELS)))]
+        shift = int(r.integers(-2, 3))
     beat = 60 / bpm
     out = np.zeros(N)
-    prog = [(57, [57, 60, 64]), (53, [53, 57, 60]), (48, [48, 52, 55]), (55, [55, 59, 62])]  # Am F C G
-    mel = [0, 2, 1, 2, 0, 2, 1, 2]
+    prog = [(root + shift, [n + shift for n in ch]) for root, ch in prog]
     hz = lambda m: 440 * 2 ** ((m - 69) / 12)
 
     def pluck(f, dur, amp):
@@ -162,7 +179,7 @@ HEADROOM_DB = 8.0  # every SFX/music moment stays at least this far under the na
 
 
 def load_voice():
-    voice = os.path.join(ROOT, 'audio', 'narration_1.3x.mp3')
+    voice = os.path.join(ROOT, 'narration.mp3')
     raw = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', voice, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'],
                          capture_output=True, check=True).stdout
     v = np.frombuffer(raw, np.float32).astype(np.float64)
@@ -178,16 +195,16 @@ def short_rms(x, win=0.05):
 
 
 def cap_under_voice(bed):
-    """Loudness rule: the bed's short-term level never exceeds (narrator speech level - HEADROOM_DB),
-    and its peaks never exceed half the narrator's peak. Smooth gain so nothing pumps."""
+    """Loudness rule: the bed's level never exceeds (narrator speech level - HEADROOM_DB),
+    and its peaks never exceed half the narrator's peak. Smooth gain so nothing pumps.
+    Speech level is measured exactly like `build.py check` (RMS of 0.5 s windows that contain speech)."""
     v = load_voice()
-    vr = short_rms(v)
-    speech = vr[vr > np.max(vr) * 0.1]
-    ref = np.sqrt(np.mean(speech ** 2))  # narrator's typical speaking level
+    win = SR // 2
+    vr = np.array([np.sqrt(np.mean(v[i:i + win] ** 2)) for i in range(0, len(v) - win, win)])
+    ref = np.sqrt(np.mean(vr[vr > vr.max() * 0.1] ** 2))
     limit = ref * 10 ** (-HEADROOM_DB / 20)
-    br = short_rms(bed)
+    br = short_rms(bed, 0.25)
     g = np.minimum(1.0, limit / br)
-    # smooth: fast attack (10 ms), slow release (300 ms)
     a_att, a_rel = np.exp(-1 / (0.01 * SR)), np.exp(-1 / (0.3 * SR))
     sm = np.empty_like(g)
     cur = 1.0
@@ -229,15 +246,14 @@ def main():
 
     bed = fx + mus * 0.4
     bed = cap_under_voice(bed)
-    os.makedirs(os.path.join(ROOT, 'audio'), exist_ok=True)
-    tmp = os.path.join(ROOT, 'audio', 'sfx_music_raw.f32')
+    tmp = os.path.join(ROOT, 'sfx_music_raw.f32')
     bed.astype(np.float32).tofile(tmp)
-    out_bed = os.path.join(ROOT, 'audio', 'sfx_music.wav')
+    out_bed = os.path.join(ROOT, 'sfx_music.wav')
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', tmp,
-                    '-af', 'alimiter=limit=0.7', '-ac', '2', out_bed], check=True)
+                    '-af', 'alimiter=limit=0.7:level=0', '-ac', '2', out_bed], check=True)
     os.remove(tmp)
-    voice = os.path.join(ROOT, 'audio', 'narration_1.3x.mp3')
-    mix = os.path.join(ROOT, 'audio', 'final_mix.wav')
+    voice = os.path.join(ROOT, 'narration.mp3')
+    mix = os.path.join(ROOT, 'final_mix.wav')
     # voice on top, bed sidechain-ducked under the voice
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', voice, '-i', out_bed, '-filter_complex',
                     '[0:a]aresample=48000,apad=whole_dur=' + str(round(DUR, 2)) + ',asplit=2[v][sc];'

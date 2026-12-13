@@ -25,7 +25,9 @@ if a video can't reach the bar, post 4.
 bash scripts/setup.sh
 ```
 
-1. **Budget.** Read `ops/elevenlabs_usage.json`. Month limit 130,000 chars; 5 scripts × ≤750 chars a day fits.
+1. **Budget.** Check the real usage first:
+   `curl -s -H "xi-api-key: proxy-injected" https://api.elevenlabs.io/v1/user/subscription` (`character_count` /
+   `character_limit`; the limit resets monthly). Also read `ops/elevenlabs_usage.json` (local ledger, fallback). Month limit 130,000 chars; 5 scripts × ≤750 chars a day fits.
    `voice.py` refuses to go over. Never re-voice a script that already has `narration.mp3` (it is hash-cached anyway).
 2. **How many to make.** Today's date is `TZ=America/New_York date +%F`. Call Metricool `getScheduledPosts` for today
    (00:00–23:59 ET). A slot counts as taken only by a **non-draft post of this pipeline** (YouTube title contains

@@ -17,11 +17,18 @@
     "timezone": "America/New_York",
     "youtube_type": "short",
     "made_for_kids": false,
-    "category": "GAMING"
+    "category": "GAMING",
+    "youtube_channel_id": "UClpkofpP9A3EC0yULK35oPg"
   },
   "schedule": {
     "videos_per_day": 5,
-    "slots": ["10:00", "12:00", "14:00", "16:00", "18:00"]
+    "slots": [
+      "10:00",
+      "12:00",
+      "14:00",
+      "16:00",
+      "18:00"
+    ]
   },
   "repo": "nikoaluksic-cyber/roblox-shorts",
   "loudness": {

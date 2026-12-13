@@ -97,8 +97,8 @@ TRACKS = {
             K(T_LEAVE, (LEO - 2.6, -2.0), -125, "shockedPose", "scared"),
             K(T_STORE, (STORE - 4.8, -2.6), 165, "idle", "worried", cut=True),
             K(T_OUT, (STORE - 4.8, -2.6), 165, "shockedPose", "sad"),
-            K(T_ROSA, (ROSA - 3.6, -0.6), 120, "idle", "sad", cut=True),
-            K(T_TOGETHER, (ROSA - 3.6, -0.6), 120, "idle", "happy"),
+            K(T_ROSA, (ROSA + 3.4, -0.6), 215, "idle", "sad", cut=True),
+            K(T_TOGETHER, (ROSA + 3.4, -0.6), 215, "idle", "happy"),
             K(T_PAINTS, (LEO + 3.6, -4.3), -20, "wave", "determined", cut=True),            # painting fast (pink roller)
             K(T_FINISHED, (LEO - 2.9, -1.0), 165, "proud", "happy", cut=True),
             park(T_NOW)],
@@ -108,7 +108,7 @@ TRACKS = {
                                                            (T_LEAVE, "pointLeft", "angry")]),
                   (T_FINISHED, T_NOW, (LEO + 2.9, -1.0), 195, [(T_FINISHED, "laugh", "happy")])),
     "clerk": show((T_STORE, T_ROSA, (STORE + 1.6, -10.0), 180, [(T_STORE, "idle", "bored"), (T_OUT, "handsHips", "awkward")])),
-    "rosa": show((T_ROSA, T_PAINTS, (ROSA + 1.0, -1.0), 200, [(T_ROSA, "idle", "mischievous"), (T_MIXED, "lookUp", "happy"),
+    "rosa": show((T_ROSA, T_PAINTS, (ROSA - 1.4, -1.0), 180, [(T_ROSA, "idle", "mischievous"), (T_MIXED, "holdTray", "happy"),
                                                              (T_TOGETHER, "raiseRight", "grin")])),
 }
 for k in ("c1", "c2", "c3", "c4"):
@@ -138,7 +138,7 @@ SHOTS = [
       note="The mayor holds up a watch: ONE HOUR, then points: leave town"),
     S(T_STORE, T_ROSA, *push(STORE - 2.8, 3.4, -6.0, 16.0, 4.6, 0.8), (60, 58), "out", 0.012, kick=[T_OUT, 0.6],
       note="Paint store: PINK SOLD OUT, Leo shocked"),
-    S(T_ROSA, T_PAINTS, *push(ROSA - 1.3, 3.2, -0.8, 16.0, 4.4, 0.8), (60, 58), "out", 0.012, kick=[T_TOGETHER, 0.6],
+    S(T_ROSA, T_PAINTS, *push(ROSA + 0.9, 3.2, -0.8, 17.0, 4.4, 0.8), (60, 58), "out", 0.012, kick=[T_TOGETHER, 0.6],
       note="Rosa: red + white buckets -> she holds up a PINK bucket"),
     S(T_PAINTS, T_FINISHED, ((LEO - 5.0, 4.4, 8.0), (LEO + 3.0, 4.0, -5.0)), ((LEO - 4.4, 4.4, 7.0), (LEO + 3.0, 4.0, -5.0)), (58, 56), "linear", 0.01,
       note="Leo paints fast, the house half pink"),

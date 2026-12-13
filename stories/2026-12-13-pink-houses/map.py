@@ -98,7 +98,7 @@ sign((tx, 3.2, -8.9), (4.6, 1.4, 0.2), "PINK: SOLD OUT", (255, 255, 255), (220, 
 block((tx, 1.25, -9.25), (0.2, 2.5, 0.2), (120, 80, 50), "Wood")
 
 # ------------------------------------------------------------------ Rosa mixes red + white into pink
-rx, rz = ROSA + 2.6, -1.0
+rx, rz = ROSA - 4.6, -1.0
 def two():
     vcyl(rx, 0, rz, 1.1, 1.0, (220, 40, 40), "SmoothPlastic")
     vcyl(rx + 1.4, 0, rz, 1.1, 1.0, (250, 250, 250), "SmoothPlastic")

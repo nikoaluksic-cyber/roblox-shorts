@@ -101,6 +101,7 @@ logo cap, a wedding dress and tiara, a suit, pyjamas. Never use a plain `person(
   and 1–3 extras (`glasses`, `sunglasses`, `headphones`, `watch`, `backpack`, `scarf`, `necklace`, `apron`, `badge`,
   `bow`, `belt`, `mustache`, `beard`). Dress each one for their job or personality, and vary skin, hair and colours
   across the cast so no two look alike.
+- **No flickering hands or clothes.** `storykit.save` runs `unfight()`, which nudges any clothing block that shares a surface with the body or another piece (a watch on a cuff, skin hands on a sleeve) so it never z-fights. Never bypass it.
 - **Never put two held items in one hand** (two cones in one fist "looks cursed"). One item per hand, at most.
 - Nothing may cover the face decal's eyes or mouth (beards go under the mouth, mustaches above it).
 - Before any video: `python3 scripts/lineup.py stories/<id> <time>` renders the whole cast front/back/face on a

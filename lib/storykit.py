@@ -160,6 +160,40 @@ LIGHTS = {
 
 
 
+
+LIMB_SIZE = {"Torso": (2, 2, 1), "Left Arm": (1, 2, 1), "Right Arm": (1, 2, 1), "Left Leg": (1, 2, 1), "Right Leg": (1, 2, 1),
+             "Head": (1.2, 1.2, 1.2)}
+
+
+def unfight(parts):
+    """No flickering clothes: when a clothing block shares a surface (within 0.012 studs) with the body part or an
+    earlier piece on the same limb (a watch on a cuff, skin hands on a sleeve), the later piece grows by 0.03 on that
+    axis so it always draws cleanly on top.  Rotated parts and non-blocks are left alone."""
+    placed = {}
+    for p in parts:
+        if p.get("shape") != "Block" or p.get("rot"):
+            continue
+        on = p["on"]
+        prev = placed.setdefault(on, [((0, 0, 0), LIMB_SIZE.get(on, (1, 2, 1)))] if on in LIMB_SIZE and on != "Head" else [])
+        for _ in range(4):
+            grown = False
+            for (q, qs) in prev:
+                lo = [p["pos"][i] - p["size"][i] / 2 for i in range(3)]
+                hi = [p["pos"][i] + p["size"][i] / 2 for i in range(3)]
+                qlo = [q[i] - qs[i] / 2 for i in range(3)]
+                qhi = [q[i] + qs[i] / 2 for i in range(3)]
+                if any(hi[i] <= qlo[i] or qhi[i] <= lo[i] for i in range(3)):
+                    continue
+                for i in range(3):
+                    if abs(lo[i] - qlo[i]) < 0.012 or abs(hi[i] - qhi[i]) < 0.012:
+                        p["size"][i] = round(p["size"][i] + 0.03, 4)
+                        grown = True
+            if not grown:
+                break
+        prev.append((tuple(p["pos"]), tuple(p["size"])))
+    return parts
+
+
 class Story:
     def __init__(self, story_file):
         self.dir = os.path.dirname(os.path.abspath(story_file))
@@ -229,12 +263,14 @@ class Story:
             for k in keys:
                 assert k.get("a") in (None, *POSES), f"unknown pose {k.get('a')} for {cid}"
                 assert k.get("f") in (None, *FACES), f"unknown face {k.get('f')} for {cid}"
+        for c in cast.values():
+            c["parts"] = unfight([dict(p, size=list(p["size"]), pos=list(p["pos"])) for p in c.get("parts", [])])
         shots = sorted(shots, key=lambda s: s["t0"])
         assert shots[0]["t0"] == 0, "first shot must start at 0"
         for a, b in zip(shots, shots[1:]):
             assert abs(a["t1"] - b["t0"]) < 1e-6, f"gap/overlap between shots at {a['t1']} / {b['t0']}"
         assert abs(shots[-1]["t1"] - self.duration) < 0.05, f"last shot must end at duration {self.duration}"
-        story = {"title": self.meta["title"], "duration": self.duration, "voice": "Adam (ElevenLabs) at 1.3x",
+        story = {"title": self.meta["title"], "duration": self.duration, "voice": "Adam (ElevenLabs)",
                  "captions": build_captions(self.W, self.duration), "faces": FACES, "cast": cast, "tracks": tracks,
                  "shots": shots, "lights": lights or LIGHTS, "sfx": sfx, "qa_ok": [list(q) for q in qa_ok]}
         with open(os.path.join(self.dir, "story.json"), "w") as f:

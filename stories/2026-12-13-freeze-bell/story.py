@@ -108,7 +108,7 @@ TRACKS = {
             K(T_WEEKS_S + 0.01, (0.2, -5.4), 180, "tired", "bored", cut=True),
             K(T_AVA_END, (0.0, 3.0), 180, "tired", "bored", cut=True),
             K(T_BORED, (0.0, 3.0), 180, "tired", "sleepy")],
-    "r1": [park(0), K(T_DAY2, (61.0, TRACK_Z + 3), -90, "walk", "determined", cut=True, frz=True), park(T_WEEKS_S)],
+    "r1": [park(0), K(T_DAY2, (61.0, TRACK_Z + 2.4), -90, "walk", "determined", cut=True, frz=True), park(T_WEEKS_S)],
     "r2": [park(0), K(T_DAY2, (64.5, TRACK_Z), -90, "walk", "tired", cut=True, frz=True), park(T_WEEKS_S)],
     "r3": [park(0), K(T_DAY2, (59.0, TRACK_Z - 3), -90, "walk", "gasp", cut=True, frz=True), park(T_WEEKS_S)],
 }

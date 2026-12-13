@@ -104,6 +104,9 @@ def make(story_dir, force=False):
         spans.append((pos, pos + len(tok)))
         pos += len(tok) + 1
     f = CFG["voice"]["speed_factor"]
+    mp = os.path.join(story_dir, "meta.json")
+    if os.path.exists(mp):                      # per-video override, e.g. "speed_factor": 1.4
+        f = json.load(open(mp)).get("speed_factor", f)
     words = []
     for disp, idx in units:
         a = spans[idx[0]][0]

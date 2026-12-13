@@ -44,8 +44,9 @@ bash scripts/setup.sh
    - weather/nature gone odd (it rains soup; gravity takes Sundays off; the sun sets when the mayor yawns)
    - a job/shop/money twist (you pay with jokes; the mailman delivers dreams)
    - a talent or curse (whoever wins the race becomes mayor; lying turns your hair green)
-   Structure: the rule in the first sentence (hook), 2–3 funny examples, an underdog kid who breaks or bends the
-   rule, a consequence, and a punchline that bites back. Each story needs its OWN map (a plaza, a school, a beach, a
+   **Structure (owner's rule, every video):** it always starts "In this town, …" with a RULE; 2–3 funny examples of
+   the rule; a named main character (new for every video) who BREAKS the rule; the consequence; then a SOLUTION to the
+   problem; and a punchline that bites back. Rule → breaker → solution must be clear from the narration alone. Each story needs its OWN map (a plaza, a school, a beach, a
    farm, a race track, a mall…) built with `lib/kit.py`, not the same street every day.
 3. **For each story** make `stories/<YYYY-MM-DD>-<slug>/` (the date is the day it POSTS):
    - `script.txt`: 450–750 characters, starts "In this town,". Markup `*word*` / `~word~` / `^word^` marks a keyword
@@ -128,7 +129,8 @@ The owner watches every second and asks "why is that happening?". Things they ca
 ## QA checklist for the contact sheet (the mistakes that actually happened)
 
 The owner's #1 complaint: **characters walking into each other and props glitching into things.** Design against it:
-- Give every walking character its own lane (separate x or z), at least 2 studs from anyone else at all times.
+- **Spacing (owner, repeated many times): arms must never touch another character.** QA needs 2.2 x (scale a + scale b) studs between any two people (4.4 for two adults). Spread people out and pull the camera back rather than squeeze them together.
+- Give every walking character its own lane (separate x or z).
   Keep moving characters few; freeze/idle poses are safer. Exits and entrances are instant cuts (storykit does this
   for parked characters automatically). Never let a path cross a bench, lamp, mailbox, flower bed or another person.
 - Props in a hand held forward (holdTray, holdPaper): arm-local −Z is UP, −Y is along the arm (hand ≈ y −1.0).

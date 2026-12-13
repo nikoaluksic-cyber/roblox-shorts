@@ -224,23 +224,30 @@ def main():
     sfx = story['sfx']
     fx = np.zeros(N)
     w = whoosh()
-    for t in sfx['whoosh']:
+    for t in sfx.get('whoosh', []):
         place(fx, w, t - 0.12)
-    for t in sfx['pop']:
+    for t in sfx.get('pop', []):
         place(fx, pop(), t)
-    for t in sfx['hit']:
+    for t in sfx.get('hit', []):
         place(fx, hit(), t)
-    for t in sfx['boom']:
+    for t in sfx.get('boom', []):
         place(fx, boom(), t)
     for name, fn in [('rumble', rumble), ('rise', rise), ('plane', plane), ('alarm', alarm), ('slide', slide)]:
-        for a, b in sfx[name]:
+        for a, b in sfx.get(name, []):
             place(fx, fn(int((b - a) * SR)), a)
 
     mus = music()
     # music: duck to silence for the boom / growth moment, then back; fade out at the end
     tt = np.arange(N) / SR
     gain = np.ones(N)
-    gain[(tt > 33.6) & (tt < 37.3)] = 0.25
+    # optional story key sfx.duck = [[t0, t1], ...]; default: from the first boom to the end of the rise
+    duck = sfx.get('duck')
+    if duck is None:
+        duck = [[33.6, 37.3]] if os.path.basename(ROOT.rstrip('/')) == '2026-12-13-truth-trees' else []
+        if not duck and sfx.get('boom') and sfx.get('rise'):
+            duck = [[sfx['boom'][0] - 0.05, max(b for a, b in sfx['rise'])]]
+    for a, b in duck:
+        gain[(tt > a) & (tt < b)] = 0.25
     gain *= np.minimum(1, (DUR - tt) / 1.5)
     mus *= gain
 

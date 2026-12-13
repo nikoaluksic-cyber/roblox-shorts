@@ -28,7 +28,9 @@ bash scripts/setup.sh
 1. **Budget.** Read `ops/elevenlabs_usage.json`. Month limit 130,000 chars; 5 scripts × ≤750 chars a day fits.
    `voice.py` refuses to go over. Never re-voice a script that already has `narration.mp3` (it is hash-cached anyway).
 2. **How many to make.** Today's date is `TZ=America/New_York date +%F`. Call Metricool `getScheduledPosts` for today
-   (00:00–23:59 ET). Make only as many videos as there are free slots, and also finish and schedule any story in
+   (00:00–23:59 ET). A slot counts as taken only by a **non-draft post of this pipeline** (YouTube title contains
+   `#roblox`, category GAMING). The same Metricool brand also holds posts from another, unrelated "In this town" animation
+   project (category FILM_ANIMATION, tags `townlore`): never edit, delete or count those. Make only as many videos as there are free slots, and also finish and schedule any story in
    `stories/` dated today that `ops/history.json` shows as not yet scheduled.
    **Pick premises.** Read `ops/history.json` and never repeat a premise. Good premises: one simple rule that
    changes the town ("In this town, every time you X, your Y grows/shrinks/changes colour"), an underdog

@@ -1,8 +1,9 @@
 # Roblox "In This Town…" Shorts: daily factory
 
-This repo makes **5 new YouTube Shorts every day**, fully automatically, and schedules them through Metricool.
+This repo makes **3 new YouTube Shorts every day**, fully automatically, and schedules them through Metricool.
 The channel owner does not review anything, so every video you post must already be good. **Quality beats quantity**:
-if a video can't reach the bar, post 4.
+if a video can't reach the bar, post 2. (Owner, 2026-12-14: "switch to 3 a day": fewer, better videos;
+use the extra time per video for better scripts, more shots and a slower review.)
 
 ## The owner's rules (non-negotiable)
 
@@ -18,7 +19,7 @@ if a video can't reach the bar, post 4.
    `check` verifies it). Never weaken this.
 5. **Format: 1080×1920 vertical (9:16)**, so the same file works on YouTube Shorts, TikTok and Instagram Reels.
    (The owner said "1920x1080"; they mean full-HD *vertical*. `check` fails anything else.)
-6. Post times: **10:00, 12:00, 14:00, 16:00, 18:00 America/New_York**, public, not made for kids.
+6. Post times: **12:00, 15:00, 18:00 America/New_York** (3 a day since 2026-12-15), public, not made for kids.
 
 ## Daily run (fired at 1:00 a.m. ET by a scheduled task)
 
@@ -28,7 +29,7 @@ bash scripts/setup.sh
 
 1. **Budget.** Check the real usage first:
    `curl -s -H "xi-api-key: proxy-injected" https://api.elevenlabs.io/v1/user/subscription` (`character_count` /
-   `character_limit`; the limit resets monthly). Also read `ops/elevenlabs_usage.json` (local ledger, fallback). Month limit 130,000 chars; 5 scripts × ≤750 chars a day fits.
+   `character_limit`; the limit resets monthly). Also read `ops/elevenlabs_usage.json` (local ledger, fallback). Month limit 130,000 chars; 3 scripts × ≤750 chars a day fits easily.
    `voice.py` refuses to go over. Never re-voice a script that already has `narration.mp3` (it is hash-cached anyway).
 2. **How many to make.** Today's date is `TZ=America/New_York date +%F`. Call Metricool `getScheduledPosts` for today
    (00:00–23:59 ET). A slot counts as taken only by a **non-draft post of this pipeline** (YouTube title contains
@@ -37,7 +38,7 @@ bash scripts/setup.sh
    `stories/` dated today that `ops/history.json` shows as not yet scheduled.
    **Pick premises.** Read `ops/history.json` and never repeat a premise. **The owner's rule: "In this town, …" then
    something is going on — it does NOT have to be something getting bigger.** Size/growth premises ("X makes your Y
-   grow/bigger/shrink") are banned unless none was used in the last 7 days, and the 5 videos of one day must be 5
+   grow/bigger/shrink") are banned unless none was used in the last 7 days, and the 3 videos of one day must be 3
    completely different kinds of situation. Mix the families:
    - a strange law or ritual (when the bell rings everyone freezes; you must hop on Tuesdays; no one may say "no")
    - a swap or mix-up (sneezing swaps your body with the nearest person; pets run the school)
@@ -53,7 +54,7 @@ bash scripts/setup.sh
    rockets him past birds and planes to space; the truth drops him SPLASH into the duck pond; "that didn't even hurt"
    → he floats right back up). Use short punchy lines, quoted one-liners, and sound words (SPLASH, BOOM).
    **Script quality gate (owner, 2026-12-14: "amazing and perfect… automatically want to watch and find out what
-   happens").** Before voicing, draft 10+ rule ideas per slot and keep only the 5 strongest; write 3 versions of each
+   happens").** Before voicing, draft 10+ rule ideas per slot and keep only the 3 strongest; write 3 versions of each
    script and keep the best. Each script must pass ALL of these, or be rewritten:
    - HOOK: the first line (≤2 s) is the rule, and it is weird, visual and instantly understood ("In this town, if you
      sneeze, you swap bodies with whoever is closest"). A kid must think "wait, WHAT?" in the first second.
@@ -65,7 +66,7 @@ bash scripts/setup.sh
    - Short words, quoted one-liners, sound words (BOOM, SPLASH); 25–40 s when voiced at 1.4x; nothing a kid wouldn't get.
    - Read it aloud: if any line is boring or confusing, cut or replace it. Score each script 1–10 on hook, escalation
      and ending; anything under 9 is rewritten.
-   **5 completely different stories every day (owner):** each one has its own rule, its own new named characters
+   **3 completely different stories every day (owner):** each one has its own rule, its own new named characters
    (never reuse a cast or outfit from the same day), its own props and its own map/location.
    **Structure (owner's rule, every video):** it always starts "In this town, …" with a RULE; 2–3 funny examples of
    the rule; a named main character (new for every video) who BREAKS the rule; the consequence; then a SOLUTION to the
@@ -90,14 +91,14 @@ bash scripts/setup.sh
    - Start `render`, then `mix`, then `check` in the background (`… render … && … mix … && … check …`; ~10 min for a
      30 s video) and write the next story meanwhile. Two renders at once is fine; more slows everything down.
    - `check` must print `CHECK PASS`. Then look at 6–8 frames from `video.mp4` once more.
-4. **Publish** each passing video as soon as it is ready (don't wait for all 5):
+4. **Publish** each passing video as soon as it is ready (don't wait for all 3):
    `python3 lib/publish.py <YYYY-MM-DD> stories/<id1> stories/<id2> …` (list ALL of that day's finished videos every
    time; it rebuilds the `media-<date>` branch). It prints the raw.githubusercontent URL of each video.
 5. **Schedule** with Metricool `createScheduledPost` (blogId `8786808`), one post per video, in slot order:
    ```json
    {"autoPublish": true, "draft": false, "descendants": [], "firstCommentText": "", "hasNotReadNotes": false,
     "shortener": false, "mediaAltText": [], "media": ["<raw URL>"], "providers": [{"network": "youtube"}],
-    "publicationDate": {"dateTime": "<YYYY-MM-DD>T10:00:00", "timezone": "America/New_York"},
+    "publicationDate": {"dateTime": "<YYYY-MM-DD>T12:00:00", "timezone": "America/New_York"},
     "text": "<description>",
     "youtubeData": {"title": "<youtube_title>", "type": "short", "privacy": "public", "tags": [...],
                     "category": "GAMING", "madeForKids": false}}

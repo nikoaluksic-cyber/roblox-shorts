@@ -21,12 +21,10 @@
     "youtube_channel_id": "UClpkofpP9A3EC0yULK35oPg"
   },
   "schedule": {
-    "videos_per_day": 5,
+    "videos_per_day": 3,
     "slots": [
-      "10:00",
       "12:00",
-      "14:00",
-      "16:00",
+      "15:00",
       "18:00"
     ]
   },

@@ -1,5 +1,7 @@
 # Roblox "In This Town…" Shorts: daily factory
 
+> **Open work (2026-12-14):** read `HANDOFF.md` (Roblox Studio move, outrageous scripts, faster voice, test video).
+
 This repo makes **3 new YouTube Shorts every day**, fully automatically, and schedules them through Metricool.
 The channel owner does not review anything, so every video you post must already be good. **Quality beats quantity**:
 if a video can't reach the bar, post 2. (Owner, 2026-12-14: "switch to 3 a day": fewer, better videos;

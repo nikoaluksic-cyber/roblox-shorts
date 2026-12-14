@@ -271,21 +271,28 @@ whale = [("Block", (0, 1.2, 0), (15, 5.4, 6.4), WB, "SmoothPlastic", (0, 0, 0)),
          ("Block", (4.0, 0.2, 3.8), (3.0, 0.4, 1.8), WB, "SmoothPlastic", (0, 20, -15)),
          ("Block", (4.0, 0.2, -3.8), (3.0, 0.4, 1.8), WB, "SmoothPlastic", (0, -20, -15)),
          ("Block", (5.0, 3.92, 0), (0.8, 0.06, 0.5), (30, 40, 60), "SmoothPlastic", (0, 0, 0))]
+whale += [("Ball", (11.0, 1.0, 0), (2.6, 4.4, 5.6), WB, "SmoothPlastic", (0, 0, 0)),               # rounded nose
+          ("Block", (-1.0, 0.25, 0), (19.0, 0.5, 6.46), WL, "SmoothPlastic", (0, 0, 0))]                  # pale belly band at the waterline
 for sz_ in (1, -1):
-    whale += [("Ball", (9.4, 2.0, sz_ * 2.92), (0.8, 0.8, 0.12), (20, 20, 25), "SmoothPlastic", (0, 0, 0)),
-              ("Ball", (9.55, 2.2, sz_ * 2.96), (0.25, 0.25, 0.06), (250, 250, 250), "SmoothPlastic", (0, 0, 0)),
-              ("Block", (8.6, 0.65, sz_ * 2.93), (5.0, 0.16, 0.06), (30, 40, 60), "SmoothPlastic", (0, 0, 0))]
+    whale += [("Ball", (9.0, 2.0, sz_ * 2.92), (1.4, 1.4, 0.14), (250, 250, 250), "SmoothPlastic", (0, 0, 0)),
+              ("Ball", (9.15, 1.95, sz_ * 2.99), (0.75, 0.75, 0.1), (20, 20, 25), "SmoothPlastic", (0, 0, 0)),
+              ("Ball", (9.3, 2.15, sz_ * 3.04), (0.24, 0.24, 0.05), (250, 250, 250), "SmoothPlastic", (0, 0, 0)),
+              ("Block", (9.2, 0.75, sz_ * 2.95), (2.4, 0.2, 0.06), (30, 40, 60), "SmoothPlastic", (0, 0, 0)),
+              ("Block", (10.6, 0.95, sz_ * 2.95), (0.9, 0.2, 0.06), (30, 40, 60), "SmoothPlastic", (0, 0, 25)),
+              ("Ball", (10.2, 1.25, sz_ * 2.93), (0.7, 0.45, 0.06), (240, 150, 170), "SmoothPlastic", (0, 0, 0))]
+    for k in range(3):
+        whale.append(("Block", (-4.0 + k * 4.0, 2.2, sz_ * 3.23), (0.5, 0.5, 0.06), (100, 135, 175), "SmoothPlastic", (0, 0, 45)))
 place(whale, OCEAN, 0, 0, 0)
 random.seed(9)
 for i in range(26):                                                                                        # foam around the whale + waves
     a = random.uniform(0, 2 * math.pi)
-    block((OCEAN + math.cos(a) * random.uniform(8, 13), 0.03 + i * 0.0005, math.sin(a) * random.uniform(4, 6)), (random.uniform(1.5, 3.5), 0.04, 0.5),
+    block((OCEAN + math.cos(a) * random.uniform(8, 13), 0.03 + i * 0.0005, math.sin(a) * random.uniform(4, 6)), (random.uniform(1.0, 2.2), 0.04, 0.3),
           (235, 245, 250), "SmoothPlastic", (0, random.uniform(0, 180), 0))
 for i in range(60):
     block((OCEAN + random.uniform(-120, 120), 0.02 + i * 0.0002, random.uniform(-160, 60)), (random.uniform(3, 7), 0.03, 0.4), (120, 180, 230), "SmoothPlastic")
-group_parts("spout", lambda: [vcyl(OCEAN + 5.0, 3.9, 0, 6.5, 0.7, (200, 235, 255), "SmoothPlastic")] +
-            [ball((OCEAN + 5.0 + math.cos(a) * 1.6, 10.0 + 0.5 * math.sin(3 * a), math.sin(a) * 1.6), 1.1, (200, 235, 255), "SmoothPlastic") for a in [k * 2 * math.pi / 8 for k in range(8)]] +
-            [ball((OCEAN + 5.0 + math.cos(a) * 2.8, 8.8, math.sin(a) * 2.8), 0.6, (170, 220, 250), "SmoothPlastic") for a in [k * 2 * math.pi / 8 + 0.4 for k in range(8)]])
+group_parts("spout", lambda: [vcyl(OCEAN + 5.0, 3.9, 0, 6.5, 0.7, (200, 235, 255), "Glass")] +
+            [ball((OCEAN + 5.0 + math.cos(a) * 1.6, 10.0 + 0.5 * math.sin(3 * a), math.sin(a) * 1.6), 1.1, (200, 235, 255), "Glass") for a in [k * 2 * math.pi / 8 for k in range(8)]] +
+            [ball((OCEAN + 5.0 + math.cos(a) * 2.8, 8.8, math.sin(a) * 2.8), 0.6, (170, 220, 250), "Glass") for a in [k * 2 * math.pi / 8 + 0.4 for k in range(8)]])
 GROUPS["spout"] = {"type": "scale", "base": [OCEAN + 5.0, 3.9, 0], "track": [[0, 0], [T_WHALE_W - 0.05, 0], [T_WHALE_W + 0.15, 1.0], [T_ZAP3 + 0.3, 1.05], [T_CAGE, 0]]}
 
 # ================================================================== ZOO: lion cage

@@ -3,6 +3,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 from storykit import *
 from world import *
 from wardrobe import *
+from wardrobe import _cap
 
 st = Story(__file__)
 D = st.duration
@@ -29,7 +30,7 @@ CAST = {
     "jay": dressed("Jay", "d", 0.8, top=tshirt((250, 140, 40), graphic=logo_number((250, 250, 250), (250, 140, 40))), bottom=shorts((60, 80, 140)),
                    shoes=sneakers((40, 40, 45), accent=(250, 140, 40)), hair=cap_hat((40, 120, 220), backwards=True)),
     "grandma": dressed("Grandma", "a", top=jacket((180, 150, 200), inner=(250, 240, 230)), bottom=slacks((120, 120, 130)), shoes=dress_shoes((90, 60, 50)),
-                       hair=bun((205, 205, 210)), extras=[glasses((120, 60, 140), round_=True), necklace((240, 240, 245))]),
+                       hair=_cap((205, 205, 210)) + bangs((205, 205, 210), "straight") + [P("Head", "Ball", [0.7, 0.7, 0.7], [0, 0.78, 0.4], (205, 205, 210))], extras=[glasses((120, 60, 140), round_=True), necklace((240, 240, 245))]),
     "biz": dressed("Businessman", "c", top=buttoned((250, 250, 250), tie=(40, 60, 160)), bottom=slacks((40, 50, 80)), shoes=dress_shoes(),
                    hair=hair_side_part((40, 30, 25)), extras=[watch((30, 30, 30)), briefcase([[0, END]])]),
     "nate": dressed("Nate", "b", 0.85, top=longsleeve((40, 170, 170), graphic=logo_circle((250, 220, 60), (250, 120, 40))), bottom=jeans((50, 70, 120)),
@@ -61,7 +62,7 @@ TRACKS = {
              K(T_ZAP1 - 0.25, (LAND[0], 0.18, LAND[1]), 180, "shockedPose", "shocked"), park(T_ZAP1 + 0.12),
              K(T_DESERT, (DESERT, 0.0, 0.0), 180, "shockedPose", "dizzy", cut=True), K(T_DES, (DESERT, 0.0, 0.0), 180, "tired", "tired"),
              K(T_ZAP2 - 0.2, (DESERT, 0.0, 0.0), 180, "shockedPose", "shocked"), park(T_ZAP2 + 0.12),
-             K(T_WHALE, (OCEAN, WHALE_TOP, 0.0), 218, "stumble", "scared", cut=True), K(T_WHALE_W, (OCEAN, WHALE_TOP, 0.0), 218, "shockedPose", "shocked"),
+             K(T_WHALE, (OCEAN, WHALE_TOP, 0.0), 235, "stumble", "scared", cut=True), K(T_WHALE_W, (OCEAN, WHALE_TOP, 0.0), 235, "shockedPose", "shocked"),
              park(T_ZAP3 + 0.12),
              K(T_CAGE, (NX, CAGE_Y, NZ), 180, "shockedPose", "shocked", cut=True), K(T_CAGE + 0.45, (NX, CAGE_Y, NZ), 215, "shockedPose", "scared"),
              K(T_NEEDED, (NX, CAGE_Y, NZ), 180, "idle", "worried"), K(T_NEEDED + 0.7, (NX, CAGE_Y, NZ), 150, "idle", "nervous"),
@@ -116,9 +117,9 @@ SHOTS = [
        note="ZAP!"),
     S2(T_DESERT, T_WHALE, ((DESERT + 1.5, 3.4, 10.0), (DESERT, 2.6, 0.0)), ((DESERT + 1.5, 3.4, 9.4), (DESERT, 2.6, 0.0)), (54, 52), kick=[T_DES, 0.7],
        note="He landed in the DESERT (cracked ground) ... ZAP", light="desert"),
-    S2(T_WHALE, T_ZAP3, ((OCEAN + 9.0, 6.5, 20.0), (OCEAN + 1.5, 3.6, 0.0)), ((OCEAN + 8.6, 6.4, 19.2), (OCEAN + 1.5, 3.6, 0.0)), (60, 58), kick=[T_WHALE_W, 0.8],
+    S2(T_WHALE, T_ZAP3, ((OCEAN + 25.0, 9.0, 19.0), (OCEAN + 5.5, 2.8, 1.0)), ((OCEAN + 24.2, 8.8, 18.4), (OCEAN + 5.5, 2.8, 1.0)), (60, 58), kick=[T_WHALE_W, 0.8],
        note="On top of a WHALE (spout)", light="ocean"),
-    S2(T_ZAP3, T_CAGE, ((OCEAN + 5.0, 6.6, 10.0), (OCEAN, 5.6, 0.0)), ((OCEAN + 5.0, 6.8, 10.6), (OCEAN, 5.8, 0.0)), (56, 58), kick=[T_ZAP3, 1.0], shake=0.03,
+    S2(T_ZAP3, T_CAGE, ((OCEAN + 9.0, 6.2, 9.0), (OCEAN + 0.5, 5.6, 0.0)), ((OCEAN + 9.4, 6.4, 9.4), (OCEAN + 0.5, 5.8, 0.0)), (58, 60), kick=[T_ZAP3, 1.0], shake=0.03,
        note="ZAP!", light="ocean"),
     S2(T_CAGE, T_HUNGRY, ((Z + 0.5, 6.0, 26.0), (Z + 0.5, 3.6, -1.0)), ((Z + 0.5, 6.0, 25.0), (Z + 0.5, 3.6, -1.0)), (62, 60), kick=[w(62), 0.7],
        note="Inside a LION'S cage (through the bars)"),

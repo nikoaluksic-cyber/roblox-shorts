@@ -52,10 +52,24 @@
   {
    "id": "2026-12-14-haircut-thoughts",
    "premise": "The barber cuts your hair into whatever you're thinking about; rule: never think of anything big; Owen thinks of a rocket and his hair blasts through the roof; 'something small' gives spider hair; mom says think of nothing so he's bald; the barber's own hair becomes lunch",
-   "posted": "2026-12-14 12:00 ET",
-   "metricool_post_id": 467902653,
+   "posted": "2026-12-14 11:25 ET",
+   "metricool_post_id": 467996741,
    "media": "2026-12-14_1_2026-12-14-haircut-thoughts.mp4",
-   "note": "10:00 slot missed: the session's worker was down overnight; moved to 12:00"
+   "note": "10:00 slot missed (session worker down overnight); owner asked to post it right away"
+  },
+  {
+   "id": "2026-12-14-whistle-dogs",
+   "premise": "Whistling makes every nearby dog come running; rule: never whistle into a microphone; Tyler whistles into the concert mic and a thousand dogs fill the stadium; the mailman walks in and they all chase him out of town; Tyler is so happy he whistles again",
+   "posted": "2026-12-14 12:00 ET",
+   "metricool_post_id": 468006210,
+   "media": "2026-12-14_2_2026-12-14-whistle-dogs.mp4"
+  },
+  {
+   "id": "2026-12-14-joke-cloud",
+   "premise": "A bad joke makes a rain cloud follow you; rule: only tell good jokes; Gus tells the worst joke at the talent show and the town floods (boats to school); only a laugh stops rain; a duck lands on the mayor's head, everyone laughs, sun comes out; Gus offers another joke and everyone runs",
+   "posted": "2026-12-14 14:00 ET",
+   "metricool_post_id": 468006813,
+   "media": "2026-12-14_3_2026-12-14-joke-cloud.mp4"
   }
  ]
 }

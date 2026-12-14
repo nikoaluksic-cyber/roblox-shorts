@@ -1,0 +1,20 @@
+# crack-teleport layout: six places far apart along X (fog hides each from the others)
+SW = 0.07                       # town sidewalk top
+TOWN, PARK, MALL, DESERT, OCEAN, ZOO = 0.0, 600.0, 1200.0, 1800.0, 2400.0, 3000.0
+HOOK = (-40.0, 0.0)             # Zoe's little crack (sidewalk)
+TWO = (-60.0, 0.0)              # Jay stands with one foot on each of two cracks
+RULE = (-80.0, -3.4)            # NEVER STEP ON A CRACK! sign
+WALK_X = -100.0                 # 'everybody followed it' stretch
+BIG = (60.0, 9.0)               # the biggest crack in town (runs along Z across the road)
+NATE0 = (60.0, 1.6)             # Nate before the jump
+HOME = (0.0, 1.4)               # Nate's spot in front of his house at the end
+LION_HOME = (6.6, 0.6)
+CAGE_Y = 0.3                    # cage floor top
+LION = (ZOO + 6.0, -2.0)        # lion in the cage, faces -X (towards Nate)
+LS = 1.5                        # lion scale
+NATE_CAGE = (ZOO - 4.4, 1.2)
+STOMP = (ZOO - 2.5, 0.9)        # where Nate stomps (end of the paw crack)
+WHALE_TOP = 3.9
+NATE_WHALE = (OCEAN, 0.0)
+BIGPTS_W = [(60.0, 2.2), (61.1, 4.2), (59.3, 6.3), (60.4, 8.6), (61.6, 10.6), (59.8, 12.6), (61.0, 14.6), (60.4, 16.5)]
+LAND = (60.4, 8.6)          # Nate lands on this point of the big crack

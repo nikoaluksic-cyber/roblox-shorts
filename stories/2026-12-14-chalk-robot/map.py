@@ -236,10 +236,9 @@ def board3d(x, z):
         block((x + wx, TOP + 0.3, z), (0.3, 0.12, 0.9), (170, 170, 180), "Metal")
 group_parts("board3d", board3d, BOARD[0], BOARD[1])
 # little 'everybody followed it' things: a balloon and a kitten next to their drawings
-group_parts("balloon", lambda: (ball((14.0, 5.6, 3.0), 1.6, (240, 70, 80), "SmoothPlastic"), block((14.0, 2.6, 3.0), (0.06, 4.4, 0.06), (250, 250, 250), "SmoothPlastic"),
-                                part("Cylinder", (14.0, 0.125, 3.0), (0.01, 1.4, 1.4), (240, 150, 160), "SmoothPlastic", (0, 0, 90))))
-static("balloon")
-GROUPS["balloon"]["wobble"] = 0.15
+group_parts("balloon", lambda: (ball((12.9, 5.6, 3.0), 1.6, (240, 70, 80), "SmoothPlastic"), block((12.9, 2.6, 3.0), (0.06, 4.4, 0.06), (250, 250, 250), "SmoothPlastic"),
+                                part("Cylinder", (12.9, 0.125, 3.0), (0.01, 1.4, 1.4), (240, 150, 160), "SmoothPlastic", (0, 0, 90))))
+smooth("balloon", [(0, (0, 0, 0)), (T_UNTIL - 0.001, (0, 0, 0)), (T_UNTIL, None)], wobble=0.15)
 # chalk lying where Leo dropped it
 group_parts("chalk_ground", lambda: block((RUBY[0] + 1.2, TOP + 0.15, RUBY[1] - 1.6), (0.9, 0.3, 0.3), (250, 150, 190), "SmoothPlastic", (0, 30, 0)))
 
@@ -294,7 +293,7 @@ smooth("r_rarm", robot_keys([]), jitter=[T_STOMP, T_STOMP + 0.45, 0.35])
 GRAB, LIFT0, LIFT1 = T_PICK - 0.15, T_PICK + 0.25, T_BUS + 0.2
 smooth("r_larm", robot_keys([(GRAB - 0.3, (0, 0, 0)), (GRAB, (0, -6.0, 0)), (LIFT0, (0, -6.0, 0)), (LIFT1, (0, 10.0, 0))]),
        jitter=[T_STOMP, T_STOMP + 0.45, 0.35])
-smooth("robot_flat", [(0, None), (T_ROBOT - 0.001, None), (T_ROBOT, (0, 0, 0)), (T_STOMP - RISE, (0, 0, 0)), (T_STOMP - RISE + 0.001, None)])
+smooth("robot_flat", [(0, None), (T_LEO2 - 0.001, None), (T_LEO2, (0, 0, 0)), (T_STOMP - RISE, (0, 0, 0)), (T_STOMP - RISE + 0.001, None)])
 HIT = T_KICK + 0.18
 smooth("truck", [(0, (0, 0, 0)), (HIT, (0, 0, 0)), (HIT + 0.35, (-2, 9, 8)), (HIT + 0.9, (-6, 30, 4)), (T_IT2 - 0.001, (-12, 75, -20)), (T_IT2, None)])
 smooth("bus", [(0, (0, 0, 0)), (LIFT0, (0, 0, 0)), (LIFT1, (0, 16.0, 0)), (T_POOF, (0, 16.0, 0)), (T_POOF + 0.45, (0, 0, 0))])

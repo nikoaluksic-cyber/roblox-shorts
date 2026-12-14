@@ -13,6 +13,6 @@ RIDE_DX = -10.0
 LEO = (-16.0, 0.0)
 RUBY = (-26.0, 2.5)
 ERASER = (-26.0, -8.0)     # centre at pop; 16 long (X) x 7 tall x 9 deep
-ERASE_DX = 7.5             # slides +X until its right edge touches the robot's right foot
+ERASE_DX = 12.0             # slides +X until its right edge touches the robot's right foot
 SIGN = (18.0, -52.6)
 PRINC = (12.4, -50.4)

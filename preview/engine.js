@@ -253,8 +253,8 @@ function updateGroups(t) {
       const o = lerpTrack(spec.track, t)[1];
       let jx = 0, jy = 0, jz = 0;
       if (spec.jitter && t >= spec.jitter[0] && t <= spec.jitter[1]) {
-        const a = spec.jitter[2];
-        jx = a * Math.sin(t * 97.0); jy = a * 0.6 * Math.abs(Math.sin(t * 61.0)); jz = a * Math.sin(t * 83.0 + 1);
+        const a = spec.jitter[2], ph = spec.jphase || 0;
+        jx = a * Math.sin(t * 97.0 + ph); jy = a * 0.6 * Math.abs(Math.sin(t * 61.0 + ph * 1.7)); jz = a * Math.sin(t * 83.0 + 1 + ph * 2.3);
       }
       if (spec.wobble) { jx += spec.wobble * Math.sin(t * 2.1); jy += spec.wobble * 0.6 * Math.sin(t * 3.3); }
       for (const { p, mesh, sign, sign0 } of items) {
@@ -370,6 +370,9 @@ function pose(name, t, s) {
     case 'handsHips': P.ra = [-6, 42]; P.la = [-6, -42]; P.lean = -3; P.head = [-4, 10]; P.rl = [0, 6]; P.ll = [0, -6]; P.bob = 0.02 * sin(t * 3); break;
     case 'holdTray': P.ra = [88, 6]; P.la = [72, -14]; P.head = [4, 6 * sin(t * 1.4)]; P.bob = 0.03 * sin(t * 2); break;
     case 'slideSit': P.ty = 1.5; P.rl = [90, 6]; P.ll = [90, -6]; P.ra = [165 + 10 * sin(t * 9), 22]; P.la = [165 + 10 * sin(t * 9 + 1), -22]; P.lean = -14; P.head = [14, 0]; break;
+    case 'sit': P.ty = 1.5; P.rl = [90, 4]; P.ll = [90, -4]; P.ra = [38, 8]; P.la = [38, -8]; P.lean = -6; P.head = [3 * Math.sin(t * 1.3), 4 * Math.sin(t * 0.7)]; P.bob = 0.015 * Math.sin(t * 2); break;   // seated (chair), hands on the armrests
+    case 'sitShock': P.ty = 1.5; P.rl = [96 + 4 * Math.sin(t * 28), 6]; P.ll = [96 + 4 * Math.sin(t * 27), -6]; P.ra = [120 + 4 * Math.sin(t * 30), 30]; P.la = [120 + 4 * Math.sin(t * 31), -30]; P.lean = -10; P.head = [8, 0]; break;   // seated, screaming, arms up
+    case 'snip': P.ra = [92 + 6 * Math.sin(t * 16), 8]; P.la = [14, -8]; P.head = [6, 0]; P.lean = 2; P.bob = 0.02 * Math.sin(t * 3); break;   // barber: scissors forward, snipping
     case 'climb': { const ph = TAU * 2.1 * t; P.ra = [160 + 22 * sin(ph), 6]; P.la = [160 - 22 * sin(ph), -6]; P.rl = [28 - 26 * sin(ph), 0]; P.ll = [28 + 26 * sin(ph), 0]; P.lean = 8; P.head = [18, 0]; break; }
     case 'climbDown': { const ph = TAU * 1.2 * t; P.ra = [150 + 18 * sin(ph), 6]; P.la = [150 - 18 * sin(ph), -6]; P.rl = [22 - 22 * sin(ph), 0]; P.ll = [22 + 22 * sin(ph), 0]; P.lean = 6; P.head = [-28, 0]; break; }
     case 'wave': P.ra = [0, 150 + 26 * sin(t * 10)]; P.la = [0, -6]; P.head = [6, 6]; P.bob = 0.03 * sin(t * 3); break;

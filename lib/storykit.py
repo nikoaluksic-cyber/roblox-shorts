@@ -16,7 +16,7 @@ from faces import FACES
 
 Y, R, C = "#FFD93B", "#FF4B4B", "#5CE1FF"
 POSES = ["idle", "raiseRight", "dive", "walk", "talk", "proud", "speech", "handsHips", "holdTray", "slideSit", "climb", "climbDown", "wave", "waveHigh",
-         "laugh", "holdPaper", "pointLeft", "stumble", "shockedPose", "lookUp", "tired"]
+         "laugh", "holdPaper", "sit", "sitShock", "snip", "pointLeft", "stumble", "shockedPose", "lookUp", "tired"]
 
 
 def styled(word):

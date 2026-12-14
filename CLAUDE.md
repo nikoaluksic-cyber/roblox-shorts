@@ -52,6 +52,8 @@ bash scripts/setup.sh
    (reference: `stories/2026-12-13-lie-float`: lie = float; "I brushed my teeth!" up he goes; Max's billionaire lie
    rockets him past birds and planes to space; the truth drops him SPLASH into the duck pond; "that didn't even hurt"
    → he floats right back up). Use short punchy lines, quoted one-liners, and sound words (SPLASH, BOOM).
+   **5 completely different stories every day (owner):** each one has its own rule, its own new named characters
+   (never reuse a cast or outfit from the same day), its own props and its own map/location.
    **Structure (owner's rule, every video):** it always starts "In this town, …" with a RULE; 2–3 funny examples of
    the rule; a named main character (new for every video) who BREAKS the rule; the consequence; then a SOLUTION to the
    problem; and a punchline that bites back. Rule → breaker → solution must be clear from the narration alone. Each story needs its OWN map (a plaza, a school, a beach, a
@@ -142,6 +144,7 @@ The owner watches every second and asks "why is that happening?". Things they ca
 ## QA checklist for the contact sheet (the mistakes that actually happened)
 
 The owner's #1 complaint: **characters walking into each other and props glitching into things.** Design against it:
+- **Nothing may ever look glitched (owner, 2026-12-13, repeated): no character inside another, no arm inside another arm or body, no prop through a person.** When two people share a shot, ZOOM THE CAMERA OUT (fov 58-62, distance 15-20) instead of pushing them together. Check every two-person still for touching arms before rendering.
 - **Spacing (owner, repeated many times): arms must never touch another character.** QA needs 2.2 x (scale a + scale b) studs between any two people (4.4 for two adults). Spread people out and pull the camera back rather than squeeze them together.
 - Give every walking character its own lane (separate x or z).
   Keep moving characters few; freeze/idle poses are safer. Exits and entrances are instant cuts (storykit does this

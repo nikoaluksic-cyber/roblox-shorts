@@ -18,7 +18,9 @@
     "youtube_type": "short",
     "made_for_kids": false,
     "category": "GAMING",
-    "youtube_channel_id": "UClpkofpP9A3EC0yULK35oPg"
+    "youtube_channel": "Townlore (@townlorehq)",
+    "youtube_channel_id": null,
+    "brickside_channel_id": "UClpkofpP9A3EC0yULK35oPg"
   },
   "schedule": {
     "videos_per_day": 3,

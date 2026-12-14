@@ -20,6 +20,13 @@ use the extra time per video for better scripts, more shots and a slower review.
 5. **Format: 1080×1920 vertical (9:16)**, so the same file works on YouTube Shorts, TikTok and Instagram Reels.
    (The owner said "1920x1080"; they mean full-HD *vertical*. `check` fails anything else.)
 6. Post times: **12:00, 15:00, 18:00 America/New_York** (3 a day since 2026-12-15), public, not made for kids.
+7. **Channel: Townlore (@townlorehq)** (owner, 2026-12-14: "Switch to Townlore"). Until then the videos went to
+   Brickside (@Bricksidehq, `UClpkofpP9A3EC0yULK35oPg`). Metricool posts to whatever YouTube channel brand `8786808` is
+   connected to, so before scheduling call `getBrandSettings`: if `youtubeData` is still the Brickside id, the owner has
+   not reconnected yet: schedule anyway (Metricool publishes to the channel connected at post time) and say so first
+   in the report. Once it shows another id, write it into `ops/config.json` `metricool.youtube_channel_id`.
+   The other project's Townlore posts share the channel: never touch them, and if one is scheduled within 1 h of a
+   slot, move ours 30–60 min away from it.
 
 ## Daily run (fired at 1:00 a.m. ET by a scheduled task)
 

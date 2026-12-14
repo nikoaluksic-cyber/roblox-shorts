@@ -15,3 +15,5 @@ stories/*/sheet.jpg
 stories/*/lineup/
 stories/*/preview*.mp4
 stories/*/*.log
+stories/*/narration_tight.wav
+stories/*/tts.json

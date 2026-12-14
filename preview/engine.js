@@ -240,6 +240,22 @@ function updateGroups(t) {
           mesh.visible = Hh >= spec.track[spec.track.length - 1][1] - 0.5;
         }
       }
+    } else if (spec.type === 'wag') {
+      // the group swings about spec.base around spec.axis (amp degrees, freq Hz) while it moves like a 'move' group
+      const o = lerpTrack(spec.track, t)[1];
+      const on = !spec.on || (t >= spec.on[0] && t <= spec.on[1]);
+      const ang = on ? (spec.amp || 25) * D2R * Math.sin(2 * Math.PI * (spec.freq || 3) * t) : 0;
+      const ax = spec.axis === 'x' ? new THREE.Vector3(1, 0, 0) : spec.axis === 'z' ? new THREE.Vector3(0, 0, 1) : new THREE.Vector3(0, 1, 0);
+      const q = new THREE.Quaternion().setFromAxisAngle(ax, ang);
+      const [bx, by, bz] = spec.base;
+      for (const { p, mesh } of items) {
+        const rel = new THREE.Vector3(p.p[0] - bx, p.p[1] - by, p.p[2] - bz).applyQuaternion(q);
+        mesh.position.set(bx + rel.x + o[0], by + rel.y + o[1], bz + rel.z + o[2]);
+        const r = p.r || [0, 0, 0];
+        const q0 = new THREE.Quaternion().setFromEuler(new THREE.Euler(r[0] * D2R, r[1] * D2R, r[2] * D2R, 'XYZ'));
+        mesh.quaternion.copy(q).multiply(q0);
+        mesh.scale.set(p.z[0], p.z[1], p.z[2]);
+      }
     } else if (spec.type === 'scale') {
       // the whole group scales about spec.base by k (track: [[t, k], ...]); parts keep their own rotation
       const k = lerpTrack(spec.track, t)[1];
@@ -385,6 +401,9 @@ function pose(name, t, s) {
     case 'stumble': P.lean = 12 * sin(t * 7); P.ra = [20 * sin(t * 9), 65 + 30 * sin(t * 11)]; P.la = [-20 * sin(t * 9), -65 - 30 * sin(t * 10 + 1)]; P.rl = [16 * sin(t * 8), 6]; P.ll = [-16 * sin(t * 8), -6]; P.bob = 0.12 * abs(sin(t * 8)); P.head = [8 * sin(t * 6), 10 * sin(t * 5)]; break;
     case 'shockedPose': P.ra = [40 + 3 * sin(t * 30), 32]; P.la = [40 + 3 * sin(t * 31), -32]; P.lean = -9; P.head = [5, 0]; break;
     case 'lookUp': P.head = [38, 0]; P.lean = -7; P.ra = [6, 12]; P.la = [6, -12]; P.bob = 0.02 * sin(t * 2); break;
+    case 'dogStand': P.lean = 90; P.ty = 1.6; P.ra = [90, 0]; P.la = [90, 0]; P.rl = [53, 0]; P.ll = [53, 0]; P.head = [88 + 4 * sin(t * 9), 6 * sin(t * 2.2)]; P.bob = 0.03 * abs(sin(t * 9)); break;   // on all fours like a dog, panting
+    case 'dogDrink': P.lean = 90; P.ty = 1.6; P.ra = [90, 0]; P.la = [90, 0]; P.rl = [53, 0]; P.ll = [53, 0]; P.head = [42 + 6 * abs(sin(t * 11)), 0]; P.bob = 0.02 * abs(sin(t * 11)); break;   // all fours, lapping from a bowl/toilet
+    case 'dogWalk': { const ph = TAU * 2.2 * t; P.lean = 90; P.ty = 1.6; P.ra = [90 + 22 * sin(ph), 0]; P.la = [90 - 22 * sin(ph), 0]; P.rl = [53 - 20 * sin(ph), 0]; P.ll = [53 + 20 * sin(ph), 0]; P.head = [86, 0]; P.bob = 0.08 * abs(sin(ph)); break; }
     case 'tired': P.lean = 9 + 2 * sin(t * 1.2); P.head = [-16 + 3 * sin(t * 1.2), 4]; P.ra = [6, 2]; P.la = [6, -2]; P.bob = 0.03 * sin(t * 1.2); break;
   }
   return P;

@@ -185,6 +185,102 @@ def music():
     return out
 
 
+def music_trap():
+    """Comedy-trap bed (owner, 2026-12-14, after reference youtube.com/shorts/ZRAa23L3b2c): ~124 bpm, bouncy
+    staccato synth lead + bell, gliding 808 bass, clap on 2 and 4, 8th hi-hats with 16th/triplet rolls."""
+    r = np.random.default_rng(SEED)
+    bpm = int(r.integers(120, 128))
+    beat = 60 / bpm
+    s16 = beat / 4
+    hz = lambda m: 440 * 2 ** ((m - 69) / 12)
+    key = int(r.integers(-3, 3))
+    # i - VI - III - VII in a minor key, bouncy (Cm Ab Eb Bb shifted)
+    PROGS = [[(48, [60, 63, 67]), (44, [60, 63, 68]), (51, [58, 63, 67]), (46, [58, 62, 65])],
+             [(48, [60, 63, 67]), (53, [60, 65, 68]), (44, [60, 63, 68]), (43, [59, 62, 67])]]
+    prog = PROGS[int(r.integers(len(PROGS)))]
+    # lead riffs: 16 steps per bar, (step, chord-tone index or scale offset, octave) ; None = rest
+    RIFFS = [[0, None, 2, None, 1, None, 2, 0, None, 2, None, 1, 3, None, 2, None],
+             [0, None, None, 2, None, 1, None, 2, 0, None, 3, None, 2, None, 1, None],
+             [2, None, 1, None, 0, None, 1, 2, None, 3, None, 2, 1, None, 0, None]]
+    riff = RIFFS[int(r.integers(len(RIFFS)))]
+    out = np.zeros(N)
+    rr = np.random.default_rng(SEED + 1)
+
+    def sq_pluck(f, dur, amp):
+        n = int(dur * SR); t = np.arange(n) / SR
+        ph = 2 * np.pi * f * t
+        w = np.sign(np.sin(ph)) * 0.55 + np.sin(ph) * 0.45          # soft square
+        w += 0.25 * np.sin(2 * ph + 0.3)
+        e = np.minimum(1, t / 0.003) * np.exp(-t * 16)
+        return amp * w * e
+
+    def bell(f, dur, amp):
+        n = int(dur * SR); t = np.arange(n) / SR
+        return amp * (np.sin(2 * np.pi * f * t) + 0.4 * np.sin(2 * np.pi * f * 2.76 * t) * np.exp(-t * 9)) * np.exp(-t * 5)
+
+    def b808(f0, dur, amp, glide_from=None):
+        n = int(dur * SR); t = np.arange(n) / SR
+        f = np.full(n, f0)
+        if glide_from:
+            g = np.minimum(1, t / 0.09)
+            f = glide_from + (f0 - glide_from) * g
+        ph = 2 * np.pi * np.cumsum(f) / SR
+        x = np.sin(ph) + 0.12 * np.sin(2 * ph)
+        x = np.tanh(1.8 * x) / np.tanh(1.8)
+        e = np.minimum(1, t / 0.004) * np.exp(-t * 1.6) * np.minimum(1, (dur - t) / 0.03)
+        return amp * x * e
+
+    def kick(amp):
+        n = int(0.28 * SR); t = np.arange(n) / SR
+        f = 48 + 120 * np.exp(-t * 38)
+        return amp * np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 11)
+
+    def clap(amp):
+        n = int(0.22 * SR); t = np.arange(n) / SR
+        x = rr.standard_normal(n)
+        x = np.diff(np.concatenate([[0], x]))                         # brighter
+        e = np.zeros(n)
+        for d in (0, 0.009, 0.018):                                   # three quick hand slaps
+            e += np.exp(-np.maximum(0, t - d) * 60) * (t >= d)
+        e += 0.5 * np.exp(-t * 14)
+        return amp * x * e / 3
+
+    def hat(amp, dec=90):
+        n = int(0.05 * SR); t = np.arange(n) / SR
+        x = np.diff(np.concatenate([[0], rr.standard_normal(n)]))
+        return amp * x * np.exp(-t * dec)
+
+    bar, t = 0, 0.0
+    while t < DUR:
+        root, chord = prog[bar % 4]
+        root, chord = root + key, [c + key for c in chord]
+        # drums
+        for st_ in (0, 6, 10) if bar % 2 == 0 else (0, 7, 10, 14):
+            place(out, kick(0.45), t + st_ * s16)
+        for st_ in (4, 12):
+            place(out, clap(0.32), t + st_ * s16)
+        for k in range(8):
+            place(out, hat(0.05 if k % 2 == 0 else 0.032), t + k * 2 * s16)
+        if bar % 2 == 1:                                              # hat roll at the end of every 2nd bar
+            for k in range(6):
+                place(out, hat(0.03, 140), t + 13 * s16 + k * (3 * s16 / 6))
+        # 808: root on 1, re-hit with a glide on the 'and' of 3
+        place(out, b808(hz(root - 12), beat * 2.4, 0.30), t)
+        place(out, b808(hz(root - 12), beat * 1.4, 0.26, glide_from=hz(root - 5)), t + 10 * s16)
+        # lead riff + bell answer
+        for st_, d in enumerate(riff):
+            if d is None:
+                continue
+            note = chord[d] + 12 if d < 3 else chord[0] + 24
+            place(out, sq_pluck(hz(note), s16 * 1.6, 0.10), t + st_ * s16)
+        if bar % 4 == 3:
+            for k, d in enumerate((2, 1, 0)):
+                place(out, bell(hz(chord[d] + 24), beat, 0.05), t + (12 + k) * s16)
+        t += beat * 4
+        bar += 1
+    return out
+
+
 HEADROOM_DB = 8.0  # every SFX/music moment stays at least this far under the narrator's speaking level
 
 
@@ -248,7 +344,13 @@ def main():
         for a, b in sfx.get(name, []):
             place(fx, fn(int((b - a) * SR)), a)
 
-    mus = music()
+    style = json.load(open(os.path.join(ROOT, 'meta.json'))).get('music', 'pluck') if os.path.exists(os.path.join(ROOT, 'meta.json')) else 'pluck'
+    mus = music_trap() if style == 'trap' else music()
+    if style == 'trap':
+        # soft-clip the drum transients so the bed's peak cap (half the narrator's peak) doesn't pull the whole
+        # beat down: the groove sits ~12 dB under the voice like the reference
+        mus = mus / (np.max(np.abs(mus)) + 1e-9)
+        mus = np.tanh(3.0 * mus) / np.tanh(3.0) * 0.12
     # music: duck to silence for the boom / growth moment, then back; fade out at the end
     tt = np.arange(N) / SR
     gain = np.ones(N)
@@ -263,7 +365,7 @@ def main():
     gain *= np.minimum(1, (DUR - tt) / 1.5)
     mus *= gain
 
-    bed = fx + mus * 0.4
+    bed = fx + mus * (1.0 if style == 'trap' else 0.4)
     bed = cap_under_voice(bed)
     tmp = os.path.join(ROOT, 'sfx_music_raw.f32')
     bed.astype(np.float32).tofile(tmp)

@@ -9,7 +9,7 @@
   },
   "elevenlabs": {
     "monthly_character_limit": 130000,
-    "max_script_chars": 750,
+    "max_script_chars": 1100,
     "min_script_chars": 450
   },
   "metricool": {

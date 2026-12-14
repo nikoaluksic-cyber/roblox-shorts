@@ -27,8 +27,8 @@
       "id": "2026-12-13-joke-money",
       "premise": "Everything is paid for with jokes; unfunny Gary breaks the rule by paying with money and gets banned; his daughter's banana peel makes him slip into a cake, so now he pays by falling down every day",
       "family": "job/shop/money twist",
-      "posted": "2026-12-13 20:30 ET",
-      "metricool_post_id": 466782680,
+      "posted": "replaced (owner asked for a new 9 PM story) - not posted",
+      "metricool_post_id": null,
       "voice_speed": 1.4
     },
     {
@@ -38,6 +38,15 @@
       "posted": "2026-12-13 19:00 ET",
       "metricool_post_id": 466876856,
       "media": "2026-12-13_4_2026-12-13-pink-houses-v3.mp4",
+      "voice_speed": 1.4
+    },
+    {
+      "id": "2026-12-13-lie-float",
+      "premise": "Lying makes you float (small lie, small float); Max tells his class he's a billionaire and rockets to space; his sister makes him tell the truth so he falls into the duck pond; he says it didn't hurt and floats back up",
+      "family": "talent or curse",
+      "posted": "2026-12-13 21:00 ET (draft until owner approves)",
+      "metricool_post_id": 466898993,
+      "media": "2026-12-13_5_2026-12-13-lie-float.mp4",
       "voice_speed": 1.4
     }
   ]

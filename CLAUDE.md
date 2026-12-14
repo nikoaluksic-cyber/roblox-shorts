@@ -44,6 +44,14 @@ bash scripts/setup.sh
    - weather/nature gone odd (it rains soup; gravity takes Sundays off; the sun sets when the mayor yawns)
    - a job/shop/money twist (you pay with jokes; the mailman delivers dreams)
    - a talent or curse (whoever wins the race becomes mayor; lying turns your hair green)
+   **Entertainment first (owner, 2026-12-13: "your script writing is garbage… I need quick dopamine… keep the kids for
+   the whole video").** Kids must get a payoff every 2–3 seconds. The RULE itself must cause something big and VISUAL
+   (you float, you shrink to ant size, the sky turns to candy), never a quiet rule like "houses must be pink" or "don't
+   feed the ducks". Escalate: 2 quick small examples → the breaker does the BIGGEST version → the consequence goes huge
+   (to space, the whole town, a giant) → a fast clever solution → a twist punchline where the rule bites back
+   (reference: `stories/2026-12-13-lie-float`: lie = float; "I brushed my teeth!" up he goes; Max's billionaire lie
+   rockets him past birds and planes to space; the truth drops him SPLASH into the duck pond; "that didn't even hurt"
+   → he floats right back up). Use short punchy lines, quoted one-liners, and sound words (SPLASH, BOOM).
    **Structure (owner's rule, every video):** it always starts "In this town, …" with a RULE; 2–3 funny examples of
    the rule; a named main character (new for every video) who BREAKS the rule; the consequence; then a SOLUTION to the
    problem; and a punchline that bites back. Rule → breaker → solution must be clear from the narration alone. Each story needs its OWN map (a plaza, a school, a beach, a

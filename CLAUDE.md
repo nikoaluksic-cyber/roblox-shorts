@@ -52,6 +52,19 @@ bash scripts/setup.sh
    (reference: `stories/2026-12-13-lie-float`: lie = float; "I brushed my teeth!" up he goes; Max's billionaire lie
    rockets him past birds and planes to space; the truth drops him SPLASH into the duck pond; "that didn't even hurt"
    → he floats right back up). Use short punchy lines, quoted one-liners, and sound words (SPLASH, BOOM).
+   **Script quality gate (owner, 2026-12-14: "amazing and perfect… automatically want to watch and find out what
+   happens").** Before voicing, draft 10+ rule ideas per slot and keep only the 5 strongest; write 3 versions of each
+   script and keep the best. Each script must pass ALL of these, or be rewritten:
+   - HOOK: the first line (≤2 s) is the rule, and it is weird, visual and instantly understood ("In this town, if you
+     sneeze, you swap bodies with whoever is closest"). A kid must think "wait, WHAT?" in the first second.
+   - CURIOSITY: plant an open question early ("but nobody had ever… until Zoe") and only answer it at the end.
+   - PAYOFF every 2–3 s: each line shows something new happening on screen; no setup lines, no explaining.
+   - ESCALATION: every beat is bigger than the last (small → medium → whole town / sky / space / giant).
+   - The consequence happens BECAUSE of the rule break, and the solution is clever and uses the rule's own logic.
+   - PUNCHLINE: a twist that bites back or a funny last line; the last 2 s must land, never fizzle out.
+   - Short words, quoted one-liners, sound words (BOOM, SPLASH); 25–40 s when voiced at 1.4x; nothing a kid wouldn't get.
+   - Read it aloud: if any line is boring or confusing, cut or replace it. Score each script 1–10 on hook, escalation
+     and ending; anything under 9 is rewritten.
    **5 completely different stories every day (owner):** each one has its own rule, its own new named characters
    (never reuse a cast or outfit from the same day), its own props and its own map/location.
    **Structure (owner's rule, every video):** it always starts "In this town, …" with a RULE; 2–3 funny examples of

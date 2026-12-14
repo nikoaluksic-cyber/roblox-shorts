@@ -263,14 +263,37 @@ ball((SCHOOL + 22, SPY + 24, -45), 12, (220, 220, 210), "SmoothPlastic")        
 for (dx, dy) in [(-2, 2), (3, -1), (0, -3)]:
     ball((SCHOOL + 22 + dx, SPY + 24 + dy, -39.6), 2.2, (190, 190, 180), "SmoothPlastic")
 ball((SCHOOL + 30, SPY - 12, -40), 9, (230, 150, 80), "SmoothPlastic")                                    # mars
+
+# money rain when Max says "billionaire" (falls past the class)
+def cash_rain():
+    r = random.Random(11)
+    for k in range(26):
+        block((SCHOOL + r.uniform(-7, 7), 14 + r.uniform(0, 5), r.uniform(-4, 2.5)), (0.9, 0.06, 0.45), (100, 190, 90), "SmoothPlastic",
+              (r.uniform(-40, 40), r.uniform(0, 180), r.uniform(-40, 40)))
+group_parts("cash_rain", cash_rain)
+# UFO with a waving alien next to Max in space
+def ufo():
+    ux, uy, uz = SCHOOL + 6.2, SPY + 1.5, -10.0
+    part("Cylinder", (ux, uy, uz), (0.8, 7.5, 7.5), (190, 195, 210), "Metal", (0, 0, 90))
+    part("Cylinder", (ux, uy - 0.5, uz), (0.4, 4.6, 4.6), (120, 125, 140), "Metal", (0, 0, 90))
+    for k in range(8):
+        a = 2 * math.pi * k / 8
+        ball((ux + 3.4 * math.cos(a), uy - 0.1, uz + 3.4 * math.sin(a)), 0.45, (120, 255, 140) if k % 2 else (255, 230, 90), "Neon")
+    ball((ux, uy + 1.0, uz), 1.6, (110, 220, 90))                                           # alien head
+    for s in (-1, 1):
+        ball((ux + s * 0.38, uy + 1.15, uz + 0.65), 0.55, (20, 20, 25))                    # big eyes
+        block((ux + s * 0.4, uy + 2.0, uz), (0.12, 0.9, 0.12), (110, 220, 90), "SmoothPlastic", (0, 0, s * 20))
+        ball((ux + s * 0.55, uy + 2.5, uz), 0.3, (110, 220, 90))
+    ball((ux, uy + 1.0, uz), 3.6, (170, 220, 255), "Glass")                                # glass dome
+group_parts("ufo", ufo)
 # splash when Max lands in the pond
 def splash():
-    for k in range(14):
-        a = 2 * math.pi * k / 14
+    for k in range(20):
+        a = 2 * math.pi * k / 20
         ball((1.0 + 2.6 * math.cos(a), 0.6 + (k % 3) * 0.7, -8.0 + 1.6 * math.sin(a)), 0.7 + (k % 2) * 0.3,
              (200, 230, 255) if k % 2 else (250, 250, 255), "SmoothPlastic")
-    for k in range(6):
-        ball((1.0 + random.uniform(-1, 1), 3.0 + k * 0.6, -8.0 + random.uniform(-1, 1)), 0.6, (180, 220, 255))
+    for k in range(10):
+        ball((1.0 + random.uniform(-1.4, 1.4), 3.0 + k * 0.7, -8.0 + random.uniform(-1, 1)), 0.6, (180, 220, 255))
 group_parts("splash", splash)
 
 # ================================================================== town around
@@ -280,9 +303,13 @@ for x in range(-110, 391, 30):
     plain_tree(x, -50, random.uniform(1.3, 1.8))
 tree_ring(80, 360, 420)
 sky_clouds(40)
-T_BIRDS, T_PLANES, T_SPLASH = 15.43, 16.23, 26.23
+import json as _j
+_W = _j.load(open(os.path.join(HERE, "words.json")))["words"]
+T_BIRDS, T_PLANES, T_SPLASH, T_BILL, T_AND, T_ALL, T_ONLY = _W[59][1], _W[62][1], _W[99][1], _W[51][1], _W[52][1], _W[65][1], _W[70][1]
+smooth("cash_rain", [(0, HIDE), (T_BILL - 0.001, HIDE), (T_BILL, (0, 0, 0)), (T_AND, (0, -13.5, 0)), (T_AND + 0.001, HIDE)])
+track("ufo", [(0, None), (T_ALL, (0, 0, 0)), (T_ONLY, None)])
 track("birds", [(0, None), (T_BIRDS - 0.3, (0, 0, 0)), (T_PLANES + 0.2, None)])
-smooth("plane", [(0, HIDE), (T_PLANES - 0.4, HIDE), (T_PLANES - 0.399, (30, 0, 0)), (17.2, (-30, 0, 0)), (17.201, HIDE)])
+smooth("plane", [(0, HIDE), (T_PLANES - 0.4, HIDE), (T_PLANES - 0.399, (30, 0, 0)), (T_ALL, (-30, 0, 0)), (T_ALL + 0.001, HIDE)])
 smooth("splash", [(0, HIDE), (T_SPLASH - 0.001, HIDE), (T_SPLASH, (0, -0.6, 0)), (T_SPLASH + 0.35, (0, 0.6, 0)), (T_SPLASH + 0.9, (0, 0.2, 0)), (T_SPLASH + 0.901, HIDE)])
 smooth("pond_flock", [(0, (0, 0, 0)), (T_SPLASH, (0, 0, 0)), (T_SPLASH + 0.3, (0, 2.6, 0)), (T_SPLASH + 0.7, (0, 0, 0)), (T_SPLASH + 0.9, (0, 0.6, 0)), (T_SPLASH + 1.1, (0, 0, 0))])
 save(__file__)

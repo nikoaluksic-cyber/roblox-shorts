@@ -131,7 +131,7 @@ SHOTS = [
        note="to get home (looking around the cage floor)"),
     S2(T_FOUND, T_RIGHT, ((Z - 3.0, 3.4, 9.2), (Z - 2.6, 2.6, 0.8)), ((Z - 3.0, 3.4, 8.7), (Z - 2.6, 2.6, 0.8)), (56, 54), kick=[T_FOUND + 0.1, 0.7],
        note="He found one... (points)"),
-    S2(T_RIGHT, T_HE, ((Z - 0.2, 1.5, 4.8), (Z + 3.4, 1.9, -0.9)), ((Z + 0.0, 1.5, 4.4), (Z + 3.4, 1.9, -0.9)), (60, 58), kick=[w(83), 0.8],
+    S2(T_RIGHT, T_HE, ((Z + 0.8, 3.4, 5.4), (Z + 3.3, 0.5, -0.9)), ((Z + 0.9, 3.3, 5.0), (Z + 3.3, 0.5, -0.9)), (56, 54), kick=[w(83), 0.8],
        note="right under the lion's PAW"),
     S2(T_HE, T_ZAP4, ((Z - 1.5, 4.0, 10.2), (Z - 1.0, 2.6, 0.0)), ((Z - 1.5, 4.0, 9.8), (Z - 1.0, 2.6, 0.0)), (62, 62), kick=[T_STOMPHIT, 1.0], shake=0.01,
        note="He STOMPED on it"),

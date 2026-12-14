@@ -142,7 +142,7 @@ plain_tree(-60.0, -8.5, 0.8); plain_tree(12.0, -8.5, 0.8); plain_tree(36.0, -8.5
 
 # little cracks everywhere on the sidewalk (people avoid them)
 random.seed(77)
-for cx in (-132, -118, -112, -104, -98, -92, -86, -66, -52, -30, -16, 8, 20, 30, 42, 52, 78, 90):
+for cx in (-132, -118, -112, -104, -98, -92, -86, -66, -52, -30, -16, 20, 30, 42, 52, 78, 90):
     if abs(cx - HOOK[0]) < 4 or abs(cx - TWO[0]) < 4:
         continue
     crack_path(zig(cx, -1.4 + random.uniform(-0.3, 0.3), cx + random.uniform(-1.2, 1.2), 1.4, 3, 0.4), 0.22, SW + 0.012, core=0.3)

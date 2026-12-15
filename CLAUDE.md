@@ -14,7 +14,7 @@ use the extra time per video for better scripts, more shots and a slower review.
    outline: never a coloured word** (`build_captions` enforces it). Use
    `stories/2026-12-13-truth-trees` (the owner approved it: "the quality looks great") and
    `stories/2026-12-14-thank-you-houses` as the quality reference.
-2. **Voice**: always ElevenLabs "Adam – Dominant, Firm" (`ops/config.json`), **sped up 1.4x** (owner, 2026-12-13: "use 1.4x for all the videos from now on"). `lib/voice.py` does both.
+2. **Voice**: always ElevenLabs "Adam – Dominant, Firm" (`ops/config.json`), **sped up to match the owner's reference Short** (2026-12-14): put `"speed_factor": 1.5, "max_pause": 0.16, "music": "trap"` in every `meta.json`. `lib/voice.py` does both (older stories used 1.4x).
 3. **Background music under the voice in every video.** The owner specifically loves it. `lib/sound.py` makes a new
    seeded loop per story. Never turn it off.
 4. **No sound may ever be louder than the narrator.** SFX/music stay ≥ 8 dB under the voice (the mixer enforces it,
@@ -193,6 +193,13 @@ The owner's #1 complaint: **characters walking into each other and props glitchi
 - **Word lookups.** Use `st.t("word", n)` (exact word) or `st.wi(index)`. `st.at()` matches substrings
   ("so" hits "someone", "and" hits "Grandma") and shot times then go backwards.
 - Every beat has a shot; cuts every 0.8–2.5 s; a `kick` on each marked keyword; SFX on the key moments.
+
+## Map helpers (2026-12-15)
+
+`lib/mapfx.py` (`from mapfx import *` after `from kit import *`): `smooth`/`shown` move groups, `wag`, `bubble` (speech
+bubble, any `yaw`, tail side), `seg` (rod between two points), `poof` (cloud burst scale group), `nice_house`, `yard`.
+Every group id with parts needs a GROUPS spec (`shown(gid, 0)` for static) or the renderer crashes. Light presets may set
+`stars: True` (night/space skies). Inside a vehicle the camera often looks +Z: screen-left is then +X.
 
 ## Layout
 

@@ -523,7 +523,7 @@ function applyLight(name) {
   hemi.color.copy(c(L.skyTop).lerp(new THREE.Color(1, 1, 1), 0.55)); hemi.groundColor.copy(c(L.outdoor)); hemi.intensity = name === 'dawn' ? 0.75 : 0.9;
   amb.color.copy(c(L.ambient)); amb.intensity = name === 'dawn' ? 0.7 : 0.45;
   scene.fog.color.copy(c(L.fog)); scene.fog.near = L.fogStart; scene.fog.far = L.fogEnd;
-  stars.visible = name === 'dawn';
+  stars.visible = name === 'dawn' || !!L.stars;
   if (window.cloudMat) { window.cloudMat.emissiveIntensity = name === 'dawn' ? 0.08 : name === 'golden' ? 0.4 : 0.55; window.cloudMat.emissive.copy(c(L.fog)); }
   const sat = 1 + L.saturation, con = 1 + L.contrast;
   renderer.domElement.style.filter = `saturate(${sat}) contrast(${con}) brightness(${1 + L.bright})`;

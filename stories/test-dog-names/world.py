@@ -1,0 +1,23 @@
+# dog-names layout: one long town street along X, plus two indoor sets far away (kitchen, bathroom)
+SW = 0.07                       # sidewalk top (z -3.5..3.5); road z 3.5..14.5 (top 0.09); houses' fronts at z -9
+ROAD = 0.09
+KITCHEN, BATH = 600.0, 700.0    # indoor sets (open top; fog hides them from each other)
+LILY = (-131.5, 0.0)            # hook: girl with the puppy that becomes a cupcake
+CUP = (-128.4, 0.5)
+MAYOR0 = (-101.8, -0.6)         # mayor names his dog Tiger
+TIGER0 = (-98.2, 0.6)
+WALK0, WALK1 = -107.0, -102.6   # mayor + tiger walking (+X)
+RULE_X = -75.0                  # the town rule sign
+GMA_X = -48.0                   # grandma's house with the porch
+PORCH_Y = 2.8                   # porch deck top
+CHAIR = (-51.6, -6.6)           # grandma's rocking chair
+OUR_X = 0.0                     # our house (the T-Rex breaks its roof)
+HYD = (31.5, 2.6)               # fire hydrant at the curb
+LAMBO_H = (37.6, 6.2)           # sports car at the hydrant
+LAMBO_P = 96.0                  # parked sports car (x), lane z 7
+DRIVE0, DRIVE1 = 112.0, 126.0   # driving to school
+SCHOOL_X = 152.0
+TREX = (60.0, 9.0)              # the T-Rex in the street (sits on the limo there); later the mountain
+LIMO = (60.0, 9.6)
+TS_K = 0.46                     # T-Rex scale in the kitchen
+TOILET = (708.2, -3.0)          # toilet against the bathroom's right wall, bowl faces -X

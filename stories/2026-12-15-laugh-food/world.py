@@ -1,0 +1,22 @@
+# layout constants shared by map.py and story.py
+FLOOR = 0.05
+KIT = (-200.0, 0.0)          # dad's kitchen
+BINGO = (-300.0, 0.0)        # grandma's bingo hall
+CAF = (0.0, 0.0)             # school cafeteria
+HALL = (200.0, 0.0)          # school hallway (beans roll toward +Z)
+TABLE_TOP = 1.9              # cafeteria table top (kids)
+BENCH_TOP = 0.85
+IVY_T = (0.0, -6.0)          # Ivy's table centre; bench behind it at z -8.4
+BENCH_Z = -8.4
+TEAM_T = (0.0, 3.0)          # football table; bench at z 0.6
+TEAM_BZ = 0.6
+TEAM_X = [-5.4, -1.8, 1.8, 5.4]
+KIDS_X = {"kevin": -4.0, "ivy": 0.0, "zoe": 4.0}
+PRINCIPAL = (9.0, -1.0)
+LADY = (2.0, -16.6)
+COUNTER_Z = -14.0
+JAR = (-3.5, -14.0)          # pickle jar on the serving counter
+BINGO_SEATS = {"grandma": (-2.0, -1.6), "walter": (2.4, -1.6)}
+CHAIR_TOP = 1.0
+BTABLE_TOP = 2.3
+DAD = (-1.5, 0.0)

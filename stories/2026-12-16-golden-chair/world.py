@@ -1,0 +1,12 @@
+PLAZA = (0.0, 0.0)          # town hall plaza: platform z -12..-4 (top 0.6), golden chair seat centre (0, -9), faces +Z
+PLAT_Y = 0.6
+SEAT_TOP = 2.92             # golden chair cushion top
+CHAIR_Z = -9.2              # where a sitter's root goes
+HIGH = (-3.4, -6.4)         # gold high chair on the platform (seat top 2.2)
+HIGH_TOP = 2.2
+BOARD = (8.5, -6.0)         # law board (faces +Z)
+RULESIGN = (-8.0, -5.0)
+RESTROOM = (-20.0, -9.0)    # door at z -6.5
+STREET = (200.0, 0.0)       # street along x at z 0 (sleepers, tricycles)
+CAFE = (400.0, 0.0)         # outdoor dessert cafe
+CROWD = {"c0": (-6.6, 0.0, -125), "c1": (-4.0, 4.2, -150), "c2": (6.6, 0.0, 125), "c3": (4.0, 4.2, 150)}

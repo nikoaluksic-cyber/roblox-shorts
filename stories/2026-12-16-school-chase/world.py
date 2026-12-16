@@ -1,0 +1,13 @@
+LOT = (0.0, 0.0)            # the school's home lot; school A stands at (0, -8), faces +Z; street at z 16
+SCHOOL_HOME = (0.0, -8.0)
+LEGH = 6.0                  # school leg height (body bottom at LEGH when standing)
+MHOUSE = (300.0, 0.0)       # Marcus's house (front at z -13); school B in the yard facing the door
+MROOM = (300.0, 100.0)      # Marcus's living room (couch)
+CLASS = (-300.0, 0.0)       # classroom: chalkboard at z -10, students face -Z
+JROOM = (-300.0, 100.0)     # Jaden's bedroom
+WP = (600.0, 0.0)           # waterpark: pool z -7..19, slide from z -45 (top) down to z -8
+PX = 660.0                  # chase path along z at x PX (waterpark exit)
+HWY = (900.0, 0.0)          # highway along x at z 0; red-light street along x at z 44
+BEACH = (1200.0, 0.0)       # beach: towel at the origin, ocean at z < -34
+DESKS = {"k0": (-4.6, -2.0), "k1": (0.0, -2.0), "k2": (4.6, -2.0), "k3": (-4.6, 4.0), "jaden": (0.0, 4.0), "marcus": (4.6, 4.0)}
+SEAT_TOP = 1.6

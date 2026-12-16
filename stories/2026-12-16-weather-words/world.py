@@ -1,0 +1,13 @@
+STUDIO = (-200.0, 0.0)      # TV weather studio (map wall at z -10, camera side +Z)
+TOWN = (0.0, 0.0)           # street along X at z 0, houses at z -20 (front at -13)
+BEDROOM = (200.0, 0.0)      # Theo's bedroom
+HALLWAY = (-260.0, 0.0)     # studio door with the BANNED sign
+HOME_X = -20.0              # narrator's house (the school lands on it)
+OCEAN_X = 58.0              # beach -> ocean east of town
+CANOPY_Y = 24.0
+DAD = (3.0, -5.5)           # studio-local
+THEO = (-2.4, -4.0)         # studio-local
+LADY = (2.0, -10.0)
+MAN = (-5.0, -10.0)
+KID1 = (13.0, -10.0)
+KID2 = (17.0, -10.0)

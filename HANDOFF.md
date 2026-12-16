@@ -19,8 +19,8 @@ session that runs on the PC, in the folder `DocumentsRobloxShorts` in the owner'
 4. **Background sound**: the owner said they will send a reference for the background music. Not received yet.
 5. **Take as much time as needed on every step.** Run a **test video first** (do not post it).
 6. **3 videos a day** at 12:00, 15:00, 18:00 ET (already in CLAUDE.md and `ops/config.json`).
-7. **Post to the Townlore channel (@townlorehq)** (CLAUDE.md rule 7). Metricool brand 8786808 still points at
-   Brickside until the owner reconnects YouTube at https://app.metricool.com/brands/connections?blogId=8786808
+7. **Post to the Brickside channel (@Bricksidehq)** (CLAUDE.md rule 7; owner, 2026-12-16: "keep it only on
+   Brickside"). Metricool brand 8786808 is already connected to it.
 
 ## The reference Short (studied with vidIQ)
 "In this town, every word belongs to someone": first-person narrator, absurd world logic with very specific images

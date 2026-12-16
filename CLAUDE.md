@@ -72,9 +72,24 @@ bash scripts/setup.sh
    - ESCALATION: every beat is bigger than the last (small → medium → whole town / sky / space / giant).
    - The consequence happens BECAUSE of the rule break, and the solution is clever and uses the rule's own logic.
    - PUNCHLINE: a twist that bites back or a funny last line; the last 2 s must land, never fizzle out.
-   - Short words, quoted one-liners, sound words (BOOM, SPLASH); 25–40 s when voiced at 1.4x; nothing a kid wouldn't get.
+   - Short words, quoted one-liners, sound words (BOOM, SPLASH); 25–40 s when voiced (meta speed_factor 1.5); nothing a kid wouldn't get.
    - Read it aloud: if any line is boring or confusing, cut or replace it. Score each script 1–10 on hook, escalation
      and ending; anything under 9 is rewritten.
+   - **SLANG (owner, 2026-12-15: "ur scripts are to boring use slang").** The narrator is a kid telling their friends
+     about the craziest thing that happened, not a storybook. Every script carries 5–8 slang hits spread over the
+     whole video (hook, middle and ending), in the narration AND in the quoted lines. Use current kid/gamer slang:
+     bro, no cap, lowkey, highkey, for real, straight up, it's giving, he's cooked / we're cooked, aura (+1000 aura,
+     minus a million aura), rizz, sus, goated, bussin, mid, NPC, main character, glazing, ate (and left no crumbs),
+     W / L said as "huge W", "massive L", "caught in 4K", "the audacity", "not the…", "bro thought…", "it's over",
+     "nah, this is crazy", "he really said…", "chat, is this real?". Fit it to the beat: hype on the escalation,
+     roast the breaker ("bro thought he was HIM"), slang on the punchline. Example: "Big Bertha, the most goated
+     cow in the world. Wyatt walks up, zero fear, and yells: "MONEY!" Bro was NOT thinking." / "The pigs got rich.
+     One pig bought a yacht. No cap." / "Massive L for the barn. Again."
+     Rules: the "In this town, …" rule line stays crystal clear (slang may follow it, never hide it); write slang so
+     Adam reads it right (spell "for real", "no cap", "huge W"; never "fr", "ngl", "W" alone or emoji in the text);
+     keep it clean and kid-safe: no swears, no "gyatt", "deadass", "on god", "sigma"-thirst jokes or anything about
+     bodies/dating; don't stack two slang words in one sentence; never mark slang with `*`, only story keywords.
+     Score slang 1–10 too ("would a 12-year-old say this to a friend?"); under 9 means rewrite.
    **3 completely different stories every day (owner):** each one has its own rule, its own new named characters
    (never reuse a cast or outfit from the same day), its own props and its own map/location.
    **Structure (owner's rule, every video):** it always starts "In this town, …" with a RULE; 2–3 funny examples of

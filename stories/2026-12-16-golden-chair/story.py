@@ -178,7 +178,7 @@ SHOTS = [
     still(T_HE, T_SHE, (-1.0, 4.4, 4.0), (-1.6, 3.4, -8.0), 58, push=0.6, note="He climbed off (into the high chair)"),
     still(T_SHE, T_MAYORR, (0.3, 4.2, 3.0), (0.0, 3.8, -9.2), 54, push=0.8, kick=[T_SAT, 0.7], note="She sat down (poof)"),
     still(T_MAYORR, T_EVERY, (0.0, 5.6, 2.0), (0.0, 5.6, -9.0), 58, push=0.8, kick=[T_RUBY2, 0.8], note="Mayor Ruby"),
-    still(T_EVERY, T_HUGE, BOARDCAM[0], BOARDCAM[1], 56, push=1.2, kick=[T_GONE, 0.9], note="Every law: gone"),
+    still(T_EVERY, T_HUGE, (11.0, 6.8, 4.6), (8.5, 5.2, -6.0), 54, push=1.0, kick=[T_GONE, 0.9], note="Every law: gone"),
     still(T_HUGE, T_THEN2, WIDE[0], WIDE[1], 64, push=1.2, kick=[T_HUGE, 0.7], note="Huge W (crowd cheers)"),
     still(T_THEN2, T_AND2, (2.6, 4.4, 5.0), (2.4, 3.8, -8.0), 58, push=0.6, note="Ruby stood up to celebrate (chair empty)"),
     S2(T_AND2, T_JUMPED, ((-2.0, 4.5, 14.0), (-4.0, 2.0, -1.0)), ((-2.0, 4.5, 14.0), (-1.5, 2.4, -6.0)), (58, 56), ease="linear", kick=[T_AND2 + 0.4, 0.6],

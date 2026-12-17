@@ -400,6 +400,8 @@ function pose(name, t, s) {
     case 'pointLeft': P.la = [12, -88]; P.ra = [0, 6]; P.head = [0, 28]; P.bob = 0.02 * sin(t * 3); break;
     case 'stumble': P.lean = 12 * sin(t * 7); P.ra = [20 * sin(t * 9), 65 + 30 * sin(t * 11)]; P.la = [-20 * sin(t * 9), -65 - 30 * sin(t * 10 + 1)]; P.rl = [16 * sin(t * 8), 6]; P.ll = [-16 * sin(t * 8), -6]; P.bob = 0.12 * abs(sin(t * 8)); P.head = [8 * sin(t * 6), 10 * sin(t * 5)]; break;
     case 'shockedPose': P.ra = [40 + 3 * sin(t * 30), 32]; P.la = [40 + 3 * sin(t * 31), -32]; P.lean = -9; P.head = [5, 0]; break;
+    case 'clap': { const c = abs(sin(t * 8)); P.ra = [84, -(20 + 14 * c)]; P.la = [84, 20 + 14 * c]; P.head = [8, 0]; P.lean = -3; P.bob = 0.04 * c; break; }   // clapping, arms forward, hands meet
+    case 'kick': P.rl = [78, 0]; P.ll = [-8, 0]; P.ra = [-35, 40]; P.la = [45, -30]; P.lean = -10; P.head = [-6, 0]; break;   // static: right leg kicked forward
     case 'lookUp': P.head = [38, 0]; P.lean = -7; P.ra = [6, 12]; P.la = [6, -12]; P.bob = 0.02 * sin(t * 2); break;
     case 'dogStand': P.lean = 90; P.ty = 1.6; P.ra = [90, 0]; P.la = [90, 0]; P.rl = [53, 0]; P.ll = [53, 0]; P.head = [88 + 4 * sin(t * 9), 6 * sin(t * 2.2)]; P.bob = 0.03 * abs(sin(t * 9)); break;   // on all fours like a dog, panting
     case 'dogDrink': P.lean = 90; P.ty = 1.6; P.ra = [90, 0]; P.la = [90, 0]; P.rl = [53, 0]; P.ll = [53, 0]; P.head = [42 + 6 * abs(sin(t * 11)), 0]; P.bob = 0.02 * abs(sin(t * 11)); break;   // all fours, lapping from a bowl/toilet

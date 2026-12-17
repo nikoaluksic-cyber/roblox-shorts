@@ -65,6 +65,11 @@ function Poses.get(name: string, t: number): Pose
 		P.bob = 0.12 * abs(sin(t * 8)); P.head = { 8 * sin(t * 6), 10 * sin(t * 5) }
 	elseif name == "shockedPose" then
 		P.ra = { 40 + 3 * sin(t * 30), 32 }; P.la = { 40 + 3 * sin(t * 31), -32 }; P.lean = -9; P.head = { 5, 0 }
+	elseif name == "clap" then
+		local c = abs(sin(t * 8))
+		P.ra = { 84, -(20 + 14 * c) }; P.la = { 84, 20 + 14 * c }; P.head = { 8, 0 }; P.lean = -3; P.bob = 0.04 * c
+	elseif name == "kick" then
+		P.rl = { 78, 0 }; P.ll = { -8, 0 }; P.ra = { -35, 40 }; P.la = { 45, -30 }; P.lean = -10; P.head = { -6, 0 }
 	elseif name == "lookUp" then
 		P.head = { 38, 0 }; P.lean = -7; P.ra = { 6, 12 }; P.la = { 6, -12 }; P.bob = 0.02 * sin(t * 2)
 	elseif name == "tired" then

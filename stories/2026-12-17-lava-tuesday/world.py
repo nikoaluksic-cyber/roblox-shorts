@@ -1,0 +1,12 @@
+TOWN = (0.0, 0.0)          # street along X at z 0 (road z -6..6), houses north (front at z -9), park/bench south
+HOUSES_X = (-36.0, -16.0, 4.0, 24.0)
+TOWER = (16.0, -34.0)      # water tower behind the houses (tank 20..27, roof top 27.4)
+TANK_R = 6.0
+ROOF_Y = 27.4
+BENCH = (-6.0, 10.5)       # Kai's bench (seat top 1.45)
+SEAT_Y = 1.45
+MAILBOX = (-9.5, -6.2)     # grandma's big mailbox (house -16), top 3.4
+MB_TOP = 3.4
+CLOCK = (12.0, 9.0)        # the town clock sign (south side)
+RULE = (30.0, 10.0)        # rule sign (south side)
+LAVA_Y = 0.45              # lava surface at ground level

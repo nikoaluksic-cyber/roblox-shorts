@@ -118,3 +118,12 @@ def poof(gid, x, y, z, t, size=1.0, dur=0.5):
 
 
 
+
+
+def pop(gid, fn, base, t, t1=None):
+    """the group pops in (scale 0 -> 1.15 -> 1) about base at t; hidden again at t1"""
+    group_parts(gid, fn)
+    tr = [[0, 0], [t - 0.001, 0], [t, 0.3], [t + 0.12, 1.15], [t + 0.24, 1.0]]
+    if t1 is not None:
+        tr += [[t1 - 0.001, 1.0], [t1, 0]]
+    GROUPS[gid] = {"type": "scale", "base": list(base), "track": tr}

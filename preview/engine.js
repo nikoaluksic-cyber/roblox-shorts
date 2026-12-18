@@ -402,6 +402,9 @@ function pose(name, t, s) {
     case 'shockedPose': P.ra = [40 + 3 * sin(t * 30), 32]; P.la = [40 + 3 * sin(t * 31), -32]; P.lean = -9; P.head = [5, 0]; break;
     case 'clap': { const c = abs(sin(t * 8)); P.ra = [84, -(20 + 14 * c)]; P.la = [84, 20 + 14 * c]; P.head = [8, 0]; P.lean = -3; P.bob = 0.04 * c; break; }   // clapping, arms forward, hands meet
     case 'kick': P.rl = [78, 0]; P.ll = [-8, 0]; P.ra = [-35, 40]; P.la = [45, -30]; P.lean = -10; P.head = [-6, 0]; break;   // static: right leg kicked forward
+    case 'dance': { const ph = TAU * 2 * t, sp = sin(ph); P.ra = [95 + 70 * sp, 22]; P.la = [95 - 70 * sp, -22]; P.rl = [18 * Math.max(0, sp), 8]; P.ll = [18 * Math.max(0, -sp), -8]; P.bob = 0.2 * abs(sp); P.lean = 5 * sin(ph * 0.5); P.head = [8 * sp, 16 * sin(ph * 0.5)]; break; }   // grooving, arms pumping
+    case 'worm': { const ph = TAU * 1.6 * t, sp = sin(ph); P.ty = 0.6; P.lean = 90 + 8 * sp; P.bob = 0.3 * abs(sp); P.rl = [-18 - 18 * sin(ph + 1.5), 3]; P.ll = [-18 - 18 * sin(ph + 1.5), -3]; P.ra = [12, 10]; P.la = [12, -10]; P.head = [62 + 12 * sp, 0]; break; }   // lying face-down doing the worm
+    case 'hipBump': P.ra = [30, 70]; P.la = [30, -70]; P.rl = [0, 16]; P.ll = [0, -10]; P.lean = -8; P.head = [10, 22]; break;   // static: big sideways hip bump, arms out
     case 'lookUp': P.head = [38, 0]; P.lean = -7; P.ra = [6, 12]; P.la = [6, -12]; P.bob = 0.02 * sin(t * 2); break;
     case 'dogStand': P.lean = 90; P.ty = 1.6; P.ra = [90, 0]; P.la = [90, 0]; P.rl = [53, 0]; P.ll = [53, 0]; P.head = [88 + 4 * sin(t * 9), 6 * sin(t * 2.2)]; P.bob = 0.03 * abs(sin(t * 9)); break;   // on all fours like a dog, panting
     case 'dogDrink': P.lean = 90; P.ty = 1.6; P.ra = [90, 0]; P.la = [90, 0]; P.rl = [53, 0]; P.ll = [53, 0]; P.head = [42 + 6 * abs(sin(t * 11)), 0]; P.bob = 0.02 * abs(sin(t * 11)); break;   // all fours, lapping from a bowl/toilet

@@ -70,6 +70,18 @@ function Poses.get(name: string, t: number): Pose
 		P.ra = { 84, -(20 + 14 * c) }; P.la = { 84, 20 + 14 * c }; P.head = { 8, 0 }; P.lean = -3; P.bob = 0.04 * c
 	elseif name == "kick" then
 		P.rl = { 78, 0 }; P.ll = { -8, 0 }; P.ra = { -35, 40 }; P.la = { 45, -30 }; P.lean = -10; P.head = { -6, 0 }
+	elseif name == "dance" then
+		local ph = TAU * 2 * t
+		local sp = sin(ph)
+		P.ra = { 95 + 70 * sp, 22 }; P.la = { 95 - 70 * sp, -22 }; P.rl = { 18 * math.max(0, sp), 8 }; P.ll = { 18 * math.max(0, -sp), -8 }
+		P.bob = 0.2 * abs(sp); P.lean = 5 * sin(ph * 0.5); P.head = { 8 * sp, 16 * sin(ph * 0.5) }
+	elseif name == "worm" then
+		local ph = TAU * 1.6 * t
+		local sp = sin(ph)
+		P.ty = 0.6; P.lean = 90 + 8 * sp; P.bob = 0.3 * abs(sp)
+		P.rl = { -18 - 18 * sin(ph + 1.5), 3 }; P.ll = { -18 - 18 * sin(ph + 1.5), -3 }; P.ra = { 12, 10 }; P.la = { 12, -10 }; P.head = { 62 + 12 * sp, 0 }
+	elseif name == "hipBump" then
+		P.ra = { 30, 70 }; P.la = { 30, -70 }; P.rl = { 0, 16 }; P.ll = { 0, -10 }; P.lean = -8; P.head = { 10, 22 }
 	elseif name == "lookUp" then
 		P.head = { 38, 0 }; P.lean = -7; P.ra = { 6, 12 }; P.la = { 6, -12 }; P.bob = 0.02 * sin(t * 2)
 	elseif name == "tired" then

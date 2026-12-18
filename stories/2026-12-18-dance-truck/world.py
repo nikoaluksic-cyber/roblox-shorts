@@ -1,0 +1,10 @@
+# beach: sand top y 0, ocean for z < -15 (camera usually looks toward -Z = the sea)
+SHORE_Z = -15.0
+TRUCK = (8.0, 0.0)          # ice cream truck, local +X front, its +Z side faces the beach
+PANEL = (4.9, 2.7, 1.86)    # volume panel on the truck's +Z side (knob + meter)
+POST = (0.5, -0.4)          # power post with the plug (outlet faces +Z)
+TOWER = (-20.0, -5.0)       # lifeguard tower
+LIGHT = (34.0, -44.0)       # lighthouse on rocks in the sea
+RULE = (-30.0, 6.0)         # rule board (text faces +Z)
+SHARK0 = (-13.0, -13.5)     # upright shark at the waterline
+LOU = (-13.0, 13.0)

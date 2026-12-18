@@ -79,7 +79,7 @@ function Poses.get(name: string, t: number): Pose
 		local ph = TAU * 1.6 * t
 		local sp = sin(ph)
 		P.ty = 0.6; P.lean = 90 + 8 * sp; P.bob = 0.3 * abs(sp)
-		P.rl = { -18 - 18 * sin(ph + 1.5), 3 }; P.ll = { -18 - 18 * sin(ph + 1.5), -3 }; P.ra = { 12, 10 }; P.la = { 12, -10 }; P.head = { 62 + 12 * sp, 0 }
+		P.rl = { -18 - 18 * sin(ph + 1.5), 3 }; P.ll = { -18 - 18 * sin(ph + 1.5), -3 }; P.ra = { 12, 10 }; P.la = { 12, -10 }; P.head = { 84 + 8 * sp, 0 }
 	elseif name == "hipBump" then
 		P.ra = { 30, 70 }; P.la = { 30, -70 }; P.rl = { 0, 16 }; P.ll = { 0, -10 }; P.lean = -8; P.head = { 10, 22 }
 	elseif name == "lookUp" then

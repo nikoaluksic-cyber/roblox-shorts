@@ -182,3 +182,12 @@ FACES.update({
 })
 FACES["sneeze"] = squint_eyes(0.16) + brows(0.42, 0.42, -12, -12) + open_mouth(-0.3, 0.3, 0.2, False) + \
     [ell(-0.1, -0.62, 0.05, 0.05, TEAR), ell(0.15, -0.66, 0.04, 0.04, TEAR), ell(0.32, -0.58, 0.05, 0.05, TEAR)]
+# a huge yawn: eyes squeezed shut, tall open mouth
+FACES["yawn"] = closed_eyes(0.1) + brows(0.46, 0.46, 10, 10) + [ell(0, -0.42, 0.17, 0.27), ell(0, -0.56, 0.09, 0.07, [230, 90, 100])]
+
+# a giant burp: eyes squeezed, mouth wide open
+FACES["burp"] = closed_eyes(0.12) + brows(0.44, 0.44, -12, -12) + open_mouth(-0.33, 0.34, 0.27)
+# blown off eyebrows: wide eyes, no brows, small round mouth
+FACES["nobrows"] = eyes(0.13, 0.21, 0.16, shine=True) + [ell(0, -0.4, 0.12, 0.15)]
+# cheeks puffed, holding a burp in
+FACES["puffed"] = eyes(0.12, 0.2, 0.15) + brows(0.46, 0.46, 12, 12) + [ell(-0.5, -0.24, 0.2, 0.16, (245, 150, 150)), ell(0.5, -0.24, 0.2, 0.16, (245, 150, 150)), rect(0, -0.36, 0.2, 0.05)]

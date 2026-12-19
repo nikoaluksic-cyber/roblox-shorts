@@ -82,6 +82,14 @@ function Poses.get(name: string, t: number): Pose
 		P.rl = { -18 - 18 * sin(ph + 1.5), 3 }; P.ll = { -18 - 18 * sin(ph + 1.5), -3 }; P.ra = { 12, 10 }; P.la = { 12, -10 }; P.head = { 84 + 8 * sp, 0 }
 	elseif name == "hipBump" then
 		P.ra = { 30, 70 }; P.la = { 30, -70 }; P.rl = { 0, 16 }; P.ll = { 0, -10 }; P.lean = -8; P.head = { 10, 22 }
+	elseif name == "yawn" then
+		P.ra = { 0, 162 + 5 * sin(t * 2) }; P.la = { 0, -162 - 5 * sin(t * 2) }; P.head = { 24, 0 }; P.lean = -10; P.bob = 0.02 * sin(t * 2)
+	elseif name == "chug" then
+		P.ra = { 128, -14 }; P.la = { 10, -8 }; P.head = { 30, 0 }; P.lean = -8; P.bob = 0.02 * sin(t * 6)
+	elseif name == "burp" then
+		P.ra = { 24, 42 }; P.la = { 24, -42 }; P.head = { 30 + 3 * sin(t * 30), 0 }; P.lean = -14
+	elseif name == "holdBelly" then
+		P.ra = { 42, -30 }; P.la = { 42, 30 }; P.head = { -6, 4 * sin(t * 3) }; P.lean = 5 + 2 * sin(t * 6); P.bob = 0.03 * sin(t * 6)
 	elseif name == "lookUp" then
 		P.head = { 38, 0 }; P.lean = -7; P.ra = { 6, 12 }; P.la = { 6, -12 }; P.bob = 0.02 * sin(t * 2)
 	elseif name == "tired" then

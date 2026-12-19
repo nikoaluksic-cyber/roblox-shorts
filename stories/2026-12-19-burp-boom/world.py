@@ -1,0 +1,10 @@
+WY = 0.3          # sidewalk top
+BZ = -24.0        # building centres (fronts at z -17, facing +Z)
+PIZZA_X = -150.0
+DINER_X = -120.0
+BANK_X = -90.0
+GAS_X = -55.0     # canopy over the pumps at z -13
+WASH_X = -25.0
+HOUSE_X = 5.0
+DENT_X = 32.0
+PUMP_Z = -13.0

@@ -1,0 +1,6 @@
+{
+ "problems": [
+  "1.6-2.9s: a Block SmoothPlastic at [-26.0, 10, -24.0] size [15.8, 9.899, 9.899] blocks the camera's view (the sun goes DOWN)"
+ ],
+ "pass": false
+}

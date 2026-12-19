@@ -167,7 +167,7 @@ for _, id in castIds do
 end
 
 -- ------------------------------------------------------------------ track evaluation (same as evalTrack in engine.js)
-type TrackState = { pos: Vector3, yaw: number, a: string, prevA: string?, blendW: number, f: string, look: string? }
+type TrackState = { pos: Vector3, yaw: number, a: string, prevA: string?, blendW: number, f: string, look: string?, wph: number, wamp: number }
 
 local function p3(p: { number }): Vector3
 	if #p == 3 then
@@ -178,7 +178,30 @@ end
 
 local OFFSTAGE = { { t = 0, p = { 0, -500 }, yaw = 0 } }
 
-local function evalTrack(keys: { any }, t: number): TrackState
+local gaitCache: { [any]: { ph: { number }, amp: { number }, rate: { number } } } = {}
+
+-- cumulative walk phase per key, tied to distance walked (same as engine.js)
+local function gaitFor(keys: { any }, sc: number)
+	local g = gaitCache[keys]
+	if g then
+		return g
+	end
+	g = { ph = { 0 }, amp = { 1 }, rate = { 0 } }
+	for j = 2, #keys do
+		local A, B = p3(keys[j - 1].p), p3(keys[j].p)
+		local L = if keys[j].cut then 0 else math.sqrt((B.X - A.X) ^ 2 + (B.Z - A.Z) ^ 2)
+		local dt = math.max(1e-3, keys[j].t - keys[j - 1].t)
+		local amp = math.clamp((L / dt) / (5.5 * sc), 0.35, 1.15)
+		local rate = (math.pi * 2) / (5.1 * sc * amp)
+		g.amp[j] = amp
+		g.rate[j] = rate
+		g.ph[j] = g.ph[j - 1] + L * rate
+	end
+	gaitCache[keys] = g
+	return g
+end
+
+local function evalTrack(keys: { any }, t: number, sc: number?): TrackState
 	local i = 1
 	while i + 1 <= #keys and keys[i + 1].t <= t do
 		i += 1
@@ -206,16 +229,22 @@ local function evalTrack(keys: { any }, t: number): TrackState
 		end
 	end
 	local blendW = if k.cut or not prevA or prevA == a then 1 else math.min(1, (t - k.t) / 0.25)
-	return { pos = pos, yaw = yaw, a = a or "idle", prevA = prevA, blendW = blendW, f = f or "smile", look = k.look }
+	local g = gaitFor(keys, sc or 1)
+	local kp = p3(k.p)
+	local seg = if n and not n.cut then i + 1 else i
+	local wph = g.ph[i] + math.sqrt((pos.X - kp.X) ^ 2 + (pos.Z - kp.Z) ^ 2) * (g.rate[seg] or 0)
+	local wamp = g.amp[seg] or 1
+	return { pos = pos, yaw = yaw, a = a or "idle", prevA = prevA, blendW = blendW, f = f or "smile", look = k.look, wph = wph, wamp = wamp }
 end
 
 local function updateCast(t: number)
 	for _, ch in cast do
 		local s = ch.s
-		local st = evalTrack(Story.tracks[ch.id] or OFFSTAGE, t)
-		local P = Poses.get(st.a, t + ch.blinkOff)
+		local st = evalTrack(Story.tracks[ch.id] or OFFSTAGE, t, s)
+		local wph = st.wph + (ch.blinkOff or 0)
+		local P = Poses.get(st.a, t + ch.blinkOff, wph, st.wamp)
 		if st.blendW < 1 and st.prevA then
-			P = Poses.blend(Poses.get(st.prevA, t + ch.blinkOff), P, st.blendW)
+			P = Poses.blend(Poses.get(st.prevA, t + ch.blinkOff, wph, st.wamp), P, st.blendW)
 		end
 		local torso = CFrame.new(st.pos.X, st.pos.Y + P.ty * s + P.bob * s, st.pos.Z)
 			* CFrame.Angles(0, rad(st.yaw), 0)

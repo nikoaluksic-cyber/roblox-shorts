@@ -11,16 +11,18 @@ export type Pose = {
 local sin, abs = math.sin, math.abs
 local TAU = math.pi * 2
 
-function Poses.get(name: string, t: number): Pose
+function Poses.get(name: string, t: number, wph: number?, wamp: number?): Pose
 	local P: Pose = { ty = 3, bob = 0, lean = 0, ra = { 0, 4 }, la = { 0, -4 }, rl = { 0, 0 }, ll = { 0, 0 }, head = { 0, 0 } }
 	if name == "idle" then
 		P.bob = 0.03 * sin(t * 2.2); P.head = { 2 * sin(t * 1.3), 3 * sin(t * 0.7) }
 		P.ra = { 3 * sin(t * 1.1), 5 }; P.la = { -3 * sin(t * 1.1), -5 }
 	elseif name == "walk" then
-		local ph = TAU * 1.75 * t
-		P.ra = { -42 * sin(ph), 4 }; P.la = { 42 * sin(ph), -4 }
-		P.rl = { 40 * sin(ph), 0 }; P.ll = { -40 * sin(ph), 0 }
-		P.bob = 0.14 * abs(sin(ph)); P.head = { 2, 0 }
+		-- gait phase is locked to distance walked (from evalTrack) so feet don't slide or treadmill
+		local ph = wph or TAU * 1.75 * t
+		local A = wamp or 1
+		P.ra = { -42 * A * sin(ph), 4 }; P.la = { 42 * A * sin(ph), -4 }
+		P.rl = { 40 * A * sin(ph), 0 }; P.ll = { -40 * A * sin(ph), 0 }
+		P.bob = 0.14 * A * abs(sin(ph)); P.head = { 2, 0 }
 	elseif name == "talk" then
 		P.ra = { 30 + 18 * sin(t * 6), 14 }; P.la = { 8 + 6 * sin(t * 4), -8 }
 		P.head = { 4 * sin(t * 7), 6 * sin(t * 2) }; P.bob = 0.03 * sin(t * 6)

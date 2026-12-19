@@ -374,12 +374,12 @@ for (const id in story.cast) {
 }
 
 // ------------------------------------------------------------------ poses (degrees) - identical in Poses.luau
-function pose(name, t, s) {
+function pose(name, t, s, wph, wamp) {
   const P = { ty: 3, bob: 0, lean: 0, ra: [0, 4], la: [0, -4], rl: [0, 0], ll: [0, 0], head: [0, 0] };
   const sin = Math.sin, abs = Math.abs, TAU = Math.PI * 2;
   switch (name) {
     case 'idle': P.bob = 0.03 * sin(t * 2.2); P.head = [2 * sin(t * 1.3), 3 * sin(t * 0.7)]; P.ra = [3 * sin(t * 1.1), 5]; P.la = [-3 * sin(t * 1.1), -5]; break;
-    case 'walk': { const ph = TAU * 1.75 * t; P.ra = [-42 * sin(ph), 4]; P.la = [42 * sin(ph), -4]; P.rl = [40 * sin(ph), 0]; P.ll = [-40 * sin(ph), 0]; P.bob = 0.14 * abs(sin(ph)); P.head = [2, 0]; break; }
+    case 'walk': { const ph = wph !== undefined ? wph : TAU * 1.75 * t; const A = wamp !== undefined ? wamp : 1; P.ra = [-42 * A * sin(ph), 4]; P.la = [42 * A * sin(ph), -4]; P.rl = [40 * A * sin(ph), 0]; P.ll = [-40 * A * sin(ph), 0]; P.bob = 0.14 * A * abs(sin(ph)); P.head = [2, 0]; break; }   // stride follows the distance walked (see updateCast)
     case 'talk': P.ra = [30 + 18 * sin(t * 6), 14]; P.la = [8 + 6 * sin(t * 4), -8]; P.head = [4 * sin(t * 7), 6 * sin(t * 2)]; P.bob = 0.03 * sin(t * 6); break;
     case 'proud': P.ra = [-8, 34]; P.la = [-8, -34]; P.lean = -6; P.head = [10, 0]; P.bob = 0.03 * sin(t * 2); break;
     case 'speech': P.ra = [80 + 28 * sin(t * 4.5), 18]; P.la = [35 + 14 * sin(t * 3.2 + 1), -12]; P.head = [6 + 4 * sin(t * 5), 8 * sin(t * 1.5)]; P.lean = 4; P.bob = 0.05 * abs(sin(t * 4.5)); break;
@@ -426,7 +426,7 @@ function blendPose(a, b, w) {
     head: [L(a.head[0], b.head[0]), L(a.head[1], b.head[1])] };
 }
 
-function evalTrack(keys, t) {
+function evalTrack(keys, t, sc = 1) {
   let i = 0;
   while (i + 1 < keys.length && keys[i + 1].t <= t) i++;
   const k = keys[i];
@@ -446,7 +446,25 @@ function evalTrack(keys, t) {
   // frz: a frozen key holds the exact pose of the moment it starts (no cycling, no sway, no blink) until the next key
   const frz = k.frz ? k.t : null;
   const blendW = k.cut || frz !== null || !prevA || prevA === a ? 1 : Math.min(1, (t - k.t) / 0.25);
-  return { pos, yaw, a: a || 'idle', prevA, blendW, f: f || 'smile', look: k.look || null, frz };
+  // walk cycle locked to the ground. Per segment: amplitude A from its speed, and one full stride (two steps) covers
+  // 5.1 x scale x A studs, the distance the feet really travel at that swing, so legs never tread in place or slide.
+  if (!keys._ph) {
+    keys._ph = [0]; keys._amp = [1]; keys._rate = [0];
+    for (let j = 1; j < keys.length; j++) {
+      const A = p3(keys[j - 1].p), B = p3(keys[j].p);
+      const L = keys[j].cut ? 0 : Math.hypot(B[0] - A[0], B[2] - A[2]);
+      const dt = Math.max(1e-3, keys[j].t - keys[j - 1].t);
+      const amp = Math.max(0.35, Math.min(1.15, (L / dt) / (5.5 * sc)));
+      const rate = (Math.PI * 2) / (5.1 * sc * amp);          // phase per stud walked in segment j-1 -> j
+      keys._amp.push(amp); keys._rate.push(rate);
+      keys._ph.push(keys._ph[j - 1] + L * rate);
+    }
+  }
+  const kp = p3(k.p);
+  const seg = n && !n.cut ? i + 1 : i;
+  const wph = keys._ph[i] + Math.hypot(pos[0] - kp[0], pos[2] - kp[2]) * (keys._rate[seg] || 0);
+  const wamp = keys._amp[seg] || 1;
+  return { pos, yaw, a: a || 'idle', prevA, blendW, f: f || 'smile', look: k.look || null, frz, wph, wamp };
 }
 
 const M4 = () => new THREE.Matrix4();
@@ -459,7 +477,7 @@ function updateCast(t) {
   for (const id in cast) {
     const ch = cast[id], s = ch.s;
     const keys = story.tracks[id] || [{ t: 0, p: [0, -500], yaw: 0 }];
-    const st = evalTrack(keys, t);
+    const st = evalTrack(keys, t, s);
     // never walk in place: a walk pose with no movement plays as standing still
     if (st.frz === null && (st.a === 'walk' || (st.prevA === 'walk' && st.blendW < 1))) {
       const q = evalTrack(keys, Math.max(0, t - 0.05)).pos, q2 = evalTrack(keys, t + 0.05).pos;
@@ -467,8 +485,9 @@ function updateCast(t) {
       if (v < 0.4) { if (st.a === 'walk') st.a = 'idle'; if (st.prevA === 'walk') st.prevA = 'idle'; }
     }
     const tp = st.frz !== null ? st.frz : t;
-    let P = pose(st.a, tp + ch.blinkOff, s);
-    if (st.blendW < 1) P = blendPose(pose(st.prevA, tp + ch.blinkOff, s), P, st.blendW);
+    const wph = st.wph + (ch.blinkOff || 0), wamp = st.wamp;
+    let P = pose(st.a, tp + ch.blinkOff, s, wph, wamp);
+    if (st.blendW < 1) P = blendPose(pose(st.prevA, tp + ch.blinkOff, s, wph, wamp), P, st.blendW);
     const torso = mul(T(st.pos[0], st.pos[1] + P.ty * s + P.bob * s, st.pos[2]), RY(st.yaw), RX(-P.lean));
     setM(ch.parts['Torso'].pivot, torso);
     setM(ch.parts['Right Arm'].pivot, mul(torso.clone(), T(1.5 * s, 0.5 * s, 0), RX(P.ra[0]), RZ(P.ra[1]), T(0, -0.5 * s, 0)));

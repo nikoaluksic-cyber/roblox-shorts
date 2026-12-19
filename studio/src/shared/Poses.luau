@@ -90,6 +90,9 @@ function Poses.get(name: string, t: number): Pose
 		P.ra = { 24, 42 }; P.la = { 24, -42 }; P.head = { 30 + 3 * sin(t * 30), 0 }; P.lean = -14
 	elseif name == "holdBelly" then
 		P.ra = { 42, -30 }; P.la = { 42, 30 }; P.head = { -6, 4 * sin(t * 3) }; P.lean = 5 + 2 * sin(t * 6); P.bob = 0.03 * sin(t * 6)
+	elseif name == "backflip" then
+		local u = (t * 1.25) % 1
+		P.lean = -360 * u; P.ty = 2.4 * math.sin(math.pi * u); P.ra = { 0, 150 }; P.la = { 0, -150 }; P.rl = { 40 * math.sin(math.pi * u), 0 }; P.ll = { 40 * math.sin(math.pi * u), 0 }
 	elseif name == "lookUp" then
 		P.head = { 38, 0 }; P.lean = -7; P.ra = { 6, 12 }; P.la = { 6, -12 }; P.bob = 0.02 * sin(t * 2)
 	elseif name == "tired" then

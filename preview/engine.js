@@ -409,6 +409,7 @@ function pose(name, t, s) {
     case 'chug': P.ra = [128, -14]; P.la = [10, -8]; P.head = [30, 0]; P.lean = -8; P.bob = 0.02 * sin(t * 6); break;   // chugging a can, head back
     case 'burp': P.ra = [24, 42]; P.la = [24, -42]; P.head = [30 + 3 * sin(t * 30), 0]; P.lean = -14; break;   // huge burp, head thrown back
     case 'holdBelly': P.ra = [42, -30]; P.la = [42, 30]; P.head = [-6, 4 * sin(t * 3)]; P.lean = 5 + 2 * sin(t * 6); P.bob = 0.03 * sin(t * 6); break;   // holding a burp in
+    case 'backflip': { const u = (t * 1.25) % 1; P.lean = -360 * u; P.ty = 2.4 * Math.sin(Math.PI * u); P.ra = [0, 150]; P.la = [0, -150]; P.rl = [40 * Math.sin(Math.PI * u), 0]; P.ll = [40 * Math.sin(Math.PI * u), 0]; break; }   // looping backflips
     case 'lookUp': P.head = [38, 0]; P.lean = -7; P.ra = [6, 12]; P.la = [6, -12]; P.bob = 0.02 * sin(t * 2); break;
     case 'dogStand': P.lean = 90; P.ty = 1.6; P.ra = [90, 0]; P.la = [90, 0]; P.rl = [53, 0]; P.ll = [53, 0]; P.head = [88 + 4 * sin(t * 9), 6 * sin(t * 2.2)]; P.bob = 0.03 * abs(sin(t * 9)); break;   // on all fours like a dog, panting
     case 'dogDrink': P.lean = 90; P.ty = 1.6; P.ra = [90, 0]; P.la = [90, 0]; P.rl = [53, 0]; P.ll = [53, 0]; P.head = [42 + 6 * abs(sin(t * 11)), 0]; P.bob = 0.02 * abs(sin(t * 11)); break;   // all fours, lapping from a bowl/toilet

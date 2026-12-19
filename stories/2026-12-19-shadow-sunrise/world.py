@@ -1,0 +1,10 @@
+WY = 0.3          # sidewalk top
+HZ = -24.0        # house centres (fronts at z -17, facing +Z)
+GMA_X = -40.0     # grandma's house; her flat-roof garage at GMA_X + 13
+GAR = (-27.0, -22.0)
+GAR_TOP = 6.4
+KAI_X = 0.0
+RON_X = 34.0
+GRIMM_X = 72.0
+ROOM = (400.0, 0.0, 0.0)
+PILE = (6.0, 0.1, 5.0)  # grandpa's fireworks pile (in the street)

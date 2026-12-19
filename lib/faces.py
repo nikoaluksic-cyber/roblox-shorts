@@ -191,3 +191,11 @@ FACES["burp"] = closed_eyes(0.12) + brows(0.44, 0.44, -12, -12) + open_mouth(-0.
 FACES["nobrows"] = eyes(0.13, 0.21, 0.16, shine=True) + [ell(0, -0.4, 0.12, 0.15)]
 # cheeks puffed, holding a burp in
 FACES["puffed"] = eyes(0.12, 0.2, 0.15) + brows(0.46, 0.46, 12, 12) + [ell(-0.5, -0.24, 0.2, 0.16, (245, 150, 150)), ell(0.5, -0.24, 0.2, 0.16, (245, 150, 150)), rect(0, -0.36, 0.2, 0.05)]
+
+# shadow people: glowing white eyes on a black head
+_SW = [235, 238, 255]
+FACES["shadow"] = [ell(-0.3, 0.14, 0.12, 0.19, _SW), ell(0.3, 0.14, 0.12, 0.19, _SW)]
+FACES["shadow_grin"] = [ell(-0.3, 0.16, 0.13, 0.1, _SW), ell(0.3, 0.16, 0.13, 0.1, _SW), rect(-0.3, 0.33, 0.28, 0.06, -18, _SW), rect(0.3, 0.33, 0.28, 0.06, 18, _SW),
+                        arc(0, -0.12, 0.42, 200, 340, 0.1, _SW)]
+FACES["shadow_shock"] = [ell(-0.3, 0.16, 0.15, 0.22, _SW), ell(0.3, 0.16, 0.15, 0.22, _SW), ell(0, -0.42, 0.13, 0.18, _SW)]
+FACES["shadow_yawn"] = [arc(-0.3, 0.1, 0.13, 20, 160, 0.07, _SW), arc(0.3, 0.1, 0.13, 20, 160, 0.07, _SW), ell(0, -0.42, 0.17, 0.27, _SW)]

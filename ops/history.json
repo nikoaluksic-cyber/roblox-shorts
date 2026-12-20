@@ -1,173 +1,189 @@
 {
- "stories": [
-  {
-   "id": "2026-12-13-truth-trees",
-   "premise": "Telling the truth makes your treehouse grow; lying makes it shrink",
-   "posted": "2026-12-13 13:30 ET",
-   "metricool_post_id": 466530822,
-   "youtube": "https://www.youtube.com/shorts/XwlWgEGcJAs"
-  },
-  {
-   "id": "2026-12-14-thank-you-houses",
-   "premise": "Every thank you makes your house bigger; Leo helps everyone, his house grows so big it blocks the sun",
-   "posted": "2026-12-13 15:30 ET",
-   "metricool_post_id": 466657066,
-   "youtube": "https://www.youtube.com/shorts/4flUdgJzzyk",
-   "note": "re-rendered with the owner's fixes (spacing, ladder, cat, ZIP sign, shed step, ending)"
-  },
-  {
-   "id": "2026-12-13-freeze-bell",
-   "premise": "When the clock tower bell rings everyone freezes until it rings again; Ava steals the bell so the town is frozen forever",
-   "family": "strange law or ritual",
-   "posted": "replaced (owner: story made no sense) - not posted",
-   "metricool_post_id": null,
-   "media": "2026-12-13_1_2026-12-13-freeze-bell-v4.mp4"
-  },
-  {
-   "id": "2026-12-13-joke-money",
-   "premise": "Everything is paid for with jokes; unfunny Gary breaks the rule by paying with money and gets banned; his daughter's banana peel makes him slip into a cake, so now he pays by falling down every day",
-   "family": "job/shop/money twist",
-   "posted": "replaced (owner asked for a new 9 PM story) - not posted",
-   "metricool_post_id": null,
-   "voice_speed": 1.4
-  },
-  {
-   "id": "2026-12-13-pink-houses",
-   "premise": "Every house must be pink; Leo paints his blue; the town and mayor give him one hour or he leaves; pink paint sold out; neighbor Rosa mixes red+white; he repaints in time and is now pink too",
-   "family": "strange law or ritual",
-   "posted": "2026-12-13 19:00 ET",
-   "metricool_post_id": 466876856,
-   "media": "2026-12-13_4_2026-12-13-pink-houses-v3.mp4",
-   "voice_speed": 1.4
-  },
-  {
-   "id": "2026-12-13-lie-float",
-   "premise": "Lying makes you float (small lie, small float); Max tells his class he's a billionaire and rockets to space; his sister makes him tell the truth so he falls into the duck pond; he says it didn't hurt and floats back up",
-   "family": "talent or curse",
-   "posted": "2026-12-13 21:00 ET",
-   "metricool_post_id": 466912961,
-   "media": "2026-12-13_6_2026-12-13-lie-float-v2.mp4",
-   "voice_speed": 1.4
-  },
-  {
-   "id": "2026-12-14-haircut-thoughts",
-   "premise": "The barber cuts your hair into whatever you're thinking about; rule: never think of anything big; Owen thinks of a rocket and his hair blasts through the roof; 'something small' gives spider hair; mom says think of nothing so he's bald; the barber's own hair becomes lunch",
-   "posted": "2026-12-14 11:25 ET",
-   "metricool_post_id": 467996741,
-   "media": "2026-12-14_1_2026-12-14-haircut-thoughts.mp4",
-   "note": "10:00 slot missed (session worker down overnight); owner asked to post it right away"
-  },
-  {
-   "id": "2026-12-14-whistle-dogs",
-   "premise": "Whistling makes every nearby dog come running; rule: never whistle into a microphone; Tyler whistles into the concert mic and a thousand dogs fill the stadium; the mailman walks in and they all chase him out of town; Tyler is so happy he whistles again",
-   "posted": "2026-12-14 12:00 ET",
-   "metricool_post_id": 468006210,
-   "media": "2026-12-14_2_2026-12-14-whistle-dogs.mp4"
-  },
-  {
-   "id": "2026-12-14-joke-cloud",
-   "premise": "A bad joke makes a rain cloud follow you; rule: only tell good jokes; Gus tells the worst joke at the talent show and the town floods (boats to school); only a laugh stops rain; a duck lands on the mayor's head, everyone laughs, sun comes out; Gus offers another joke and everyone runs",
-   "posted": "2026-12-14 14:00 ET",
-   "metricool_post_id": 468006813,
-   "media": "2026-12-14_3_2026-12-14-joke-cloud.mp4"
-  },
-  {
-   "id": "2026-12-14-chalk-robot",
-   "premise": "Chalk drawings come to life; rule: never draw anything bigger than you; Leo draws a giant robot that kicks the ice cream truck into the sky and lifts the school bus; sister Ruby draws a giant eraser and erases it; then she draws a giant unicorn",
-   "posted": "2026-12-14 16:00 ET",
-   "metricool_post_id": 468044172,
-   "media": "media-2026-12-14/2026-12-14_4_2026-12-14-chalk-robot.mp4"
-  },
-  {
-   "id": "2026-12-14-crack-teleport",
-   "premise": "Stepping on a crack teleports you (park, mall); rule: never step on a crack; Nate jumps on the biggest crack: desert, on top of a whale, inside a lion's cage; the only crack home is under the lion's paw; he stomps it and gets home - with the lion",
-   "posted": "2026-12-14 18:00 ET",
-   "metricool_post_id": 468118089,
-   "media": "media-2026-12-14/2026-12-14_5_2026-12-14-crack-teleport.mp4"
-  },
-  {
-   "id": "2026-12-15-bus-yell",
-   "premise": "The school bus goes wherever the loudest kid yells (pizza place, pool); rule: whisper on the bus; Bruno (loudest voice ever) yells SPACE: bus flies past birds and a plane to the moon, an alien checks tickets; the silent bus driver Miss Dolores screams HOME; then Bruno sneezes AUSTRALIA: kangaroos to class",
-   "posted": "2026-12-15 12:00 ET",
-   "metricool_post_id": 469350013
-  },
-  {
-   "id": "2026-12-15-laugh-food",
-   "premise": "Laughing turns you into the last thing you ate (dad = pancake, grandma = taco who still plays bingo); rule: no jokes in the cafeteria; Ivy tells the funniest joke: principal = giant hot dog, lunch lady = spaghetti, football team = nuggets, Kevin = 400 beans rolling down the hall; she un-laughs everyone with the worst joke; then laughs herself and becomes a pickle in a jar",
-   "posted": "2026-12-15 15:00 ET",
-   "metricool_post_id": 469351555
-  },
-  {
-   "id": "2026-12-15-cow-milk",
-   "premise": "Cows make whatever milk you ask for (chocolate, strawberry, grandpa's coffee cow never sleeps); rule: only ask for drinks; Wyatt asks Big Bertha for MONEY: coins knock the barn down, a pig buys a yacht, gold fills the farm and Wyatt sinks; Grandpa asks for LEMONADE: a wave washes the coins into the river; punchline: SODA, Bertha burps the barn down again",
-   "posted": "2026-12-15 18:00 ET",
-   "metricool_post_id": 469351638
-  },
-  {
-   "id": "2026-12-16-weather-words",
-   "premise": "Whatever the weatherman says falls from the sky (showers = shampoo, hail = bowling balls); rule: only dad does the weather; cousin Theo grabs the mic live: pizza rain, bouncy balls, SHARKS; dad says one giant UMBRELLA, sharks bounce into the ocean; punchline: Theo's bedroom forecast 'no school' drops the school on their house",
-   "posted": "2026-12-16 12:00 ET",
-   "metricool_post_id": 471283133
-  },
-  {
-   "id": "2026-12-16-school-chase",
-   "premise": "Skip school and the school building walks to get you (Marcus faked a cough: school at his door); Jaden fakes the flu and goes to the waterpark: the school stomps across the highway, waits at a red light, slides down the waterslide; solution: Jaden walks in and sits at his desk, the school walks home; punchline: summer break, the school follows him to the beach",
-   "posted": "2026-12-16 15:00 ET",
-   "metricool_post_id": 471288697
-  },
-  {
-   "id": "2026-12-16-golden-chair",
-   "premise": "Whoever sits in the golden chair becomes mayor instantly (grandpa, six minutes); rule: never leave it empty; baby Bo crawls in: nap time in the street, police on tricycles, dessert every meal; sister Ruby tricks him with an 'even golder' high chair and undoes every law; punchline: dog Biscuit jumps in, law one: everybody fetch",
-   "posted": "NOT POSTED: Metricool errored at 2026-12-17 12:00 ET (account limit reached)",
-   "metricool_post_id": 472348665
-  },
-  {
-   "id": "2026-12-17-clap-double",
-   "premise": "Clapping doubles the closest thing (two cookies = W, two homeworks = L); rule: never clap at the zoo; Zane claps for a seal: seals, eight lions, a hundred penguins, the cages pop and the zoo storms Main Street; narrator claps at the ice cream truck: a thousand trucks drive back into the zoo and the animals chase them inside; punchline: the town claps for Zane and there are fifty Zanes",
-   "posted": "NOT POSTED: Metricool errored at 2026-12-17 15:00 ET (account limit reached)",
-   "metricool_post_id": 472348827
-  },
-  {
-   "id": "2026-12-17-lava-tuesday",
-   "premise": "Every Tuesday at noon the floor turns into lava (grandma lives on her mailbox, the mailman delivers on a pogo stick); rule: never touch the lava or it rises; Kai steps down for his phone: SIZZLE, the lava rises up the houses and over the roofs, everyone climbs the water tower; sister Pip kicks the valve, SPLASH, the lava turns to rock; punchline: Kai's sneaker is stuck in the rock - grounded, literally",
-   "posted": "NOT POSTED: Metricool errored at 2026-12-17 18:00 ET (account limit reached)",
-   "metricool_post_id": 472376063
-  },
-  {
-   "id": "2026-12-18-movie-rex",
-   "premise": "Whatever is on the movie screen comes out for real (puppy movie = puppy, pizza ad = free pizza); rule: never watch the dinosaur movie; Milo sneaks in and hits play: a T-rex walks out of the screen, eats the popcorn and the snack bar, stomps down Main Street and sits on the mall; sister Ruby hits REWIND on the remote, the T-rex walks backwards into the screen; punchline: Milo stood too close and got rewound into the movie, now he's the main character of a dinosaur movie",
-   "posted": "NOT POSTED: Metricool errored at 2026-12-18 12:00 ET (account limit reached)",
-   "metricool_post_id": 474092750
-  },
-  {
-   "id": "2026-12-18-mail-anything",
-   "premise": "The mailman delivers whatever you write in a letter (one pizza, grandma's pet llama); rule: never write EVERYTHING; Benny writes 'I want everything': a couch, a car, a shark, an airplane lands on his roof, the truck drops a whole house, his yard is a mountain; sister Nia writes 'send all of it to the moon' and it whooshes to space; punchline: next morning a letter falls from the aliens: 'return to sender'",
-   "posted": "NOT POSTED: Metricool errored at 2026-12-18 15:00 ET (account limit reached)",
-   "metricool_post_id": 474108371
-  },
-  {
-   "id": "2026-12-18-dance-truck",
-   "premise": "When the ice cream truck plays its song everybody must dance (the lifeguard dances, grandpa does the worm); rule: never turn it up to max; Riley cranks it: the whole beach dances, crabs dance, a shark moonwalks, the lighthouse does the robot, the knob snaps off; little brother Otis dances to the truck and hip-bumps the plug out; punchline: three days later grandpa is still doing the worm",
-   "posted": "NOT POSTED: Metricool errored at 2026-12-18 18:00 ET (account limit reached)",
-   "metricool_post_id": 474209940
-  },
-  {
-   "id": "2026-12-19-burp-boom",
-   "premise": "Burping makes the closest building explode (grandpa: the diner; a baby: the bank, money rains); rule: never burp at the gas station; Dex chugs twelve sodas there: KABOOM, gas station + car wash gone, his eyebrows too; one more burp loading next to his own house; sister Zara drags him next to the dentist: BOOM, no more checkups; punchline: grandma's 'excuse me' from the wrong end blows up the whole town",
-   "posted": "NOT POSTED: Metricool post 476149536 errored at 13:08 ET (account limit reached)",
-   "metricool_post_id": 476149536
-  },
-  {
-   "id": "2026-12-19-shadow-sunrise",
-   "premise": "When you fall asleep your shadow gets up and does what it wants (dad's mows at 3am, grandma's backflips on the roof, the neighbor's eats his fridge); rule: it must be back before sunrise or it takes your body forever (Mr. Grimm's dark house, unseen 20 years); narrator Kai never sleeps to watch little brother Milo, falls asleep, wakes at 5:58: Milo's shadow is gone, riding Kai's bike with every shadow in town led by Mr. Grimm's top-hat shadow ('at sunrise his body is mine'); shadows hate light: Kai sets off grandpa's fireworks, sky lights like noon, every shadow sucked home, Milo's flies back into bed, Grimm is real again ('thanks, kid'); twist: Kai's been awake 30 hours and his own shadow yawns",
-   "posted": "NOT POSTED: Metricool post 476428736 errored at 18:30 ET (account limit reached)",
-   "metricool_post_id": 476428736
-  },
-  {
-   "id": "2026-12-19-veggie-king",
-   "premise": "Unfinished vegetables come alive and hunt you (dad's one pea chased him 3 hours, grandma's 1985 broccoli lives in her attic); mystery: the cornfield where something has grown for 50 years; narrator Jay hid 365 carrots in mom's flower pot for a year; the pot shakes, carrots in his bed and shoes, the cornfield moves and the 50-foot Sprout King with a crown rises ('Finish. Your. Plate.'); loophole: the rule says finish them, not how: Jay turns the water tower into a giant blender, the whole town drinks the smoothie, Sprout King finished; twist: Jay leaves one bite of cake and the cake blinks",
-   "posted": "2026-12-19 21:00 ET",
-   "metricool_post_id": 476471078
-  }
- ]
+  "stories": [
+    {
+      "id": "2026-12-13-truth-trees",
+      "premise": "Telling the truth makes your treehouse grow; lying makes it shrink",
+      "posted": "2026-12-13 13:30 ET",
+      "metricool_post_id": 466530822,
+      "youtube": "https://www.youtube.com/shorts/XwlWgEGcJAs"
+    },
+    {
+      "id": "2026-12-14-thank-you-houses",
+      "premise": "Every thank you makes your house bigger; Leo helps everyone, his house grows so big it blocks the sun",
+      "posted": "2026-12-13 15:30 ET",
+      "metricool_post_id": 466657066,
+      "youtube": "https://www.youtube.com/shorts/4flUdgJzzyk",
+      "note": "re-rendered with the owner's fixes (spacing, ladder, cat, ZIP sign, shed step, ending)"
+    },
+    {
+      "id": "2026-12-13-freeze-bell",
+      "premise": "When the clock tower bell rings everyone freezes until it rings again; Ava steals the bell so the town is frozen forever",
+      "family": "strange law or ritual",
+      "posted": "replaced (owner: story made no sense) - not posted",
+      "metricool_post_id": null,
+      "media": "2026-12-13_1_2026-12-13-freeze-bell-v4.mp4"
+    },
+    {
+      "id": "2026-12-13-joke-money",
+      "premise": "Everything is paid for with jokes; unfunny Gary breaks the rule by paying with money and gets banned; his daughter's banana peel makes him slip into a cake, so now he pays by falling down every day",
+      "family": "job/shop/money twist",
+      "posted": "replaced (owner asked for a new 9 PM story) - not posted",
+      "metricool_post_id": null,
+      "voice_speed": 1.4
+    },
+    {
+      "id": "2026-12-13-pink-houses",
+      "premise": "Every house must be pink; Leo paints his blue; the town and mayor give him one hour or he leaves; pink paint sold out; neighbor Rosa mixes red+white; he repaints in time and is now pink too",
+      "family": "strange law or ritual",
+      "posted": "2026-12-13 19:00 ET",
+      "metricool_post_id": 466876856,
+      "media": "2026-12-13_4_2026-12-13-pink-houses-v3.mp4",
+      "voice_speed": 1.4
+    },
+    {
+      "id": "2026-12-13-lie-float",
+      "premise": "Lying makes you float (small lie, small float); Max tells his class he's a billionaire and rockets to space; his sister makes him tell the truth so he falls into the duck pond; he says it didn't hurt and floats back up",
+      "family": "talent or curse",
+      "posted": "2026-12-13 21:00 ET",
+      "metricool_post_id": 466912961,
+      "media": "2026-12-13_6_2026-12-13-lie-float-v2.mp4",
+      "voice_speed": 1.4
+    },
+    {
+      "id": "2026-12-14-haircut-thoughts",
+      "premise": "The barber cuts your hair into whatever you're thinking about; rule: never think of anything big; Owen thinks of a rocket and his hair blasts through the roof; 'something small' gives spider hair; mom says think of nothing so he's bald; the barber's own hair becomes lunch",
+      "posted": "2026-12-14 11:25 ET",
+      "metricool_post_id": 467996741,
+      "media": "2026-12-14_1_2026-12-14-haircut-thoughts.mp4",
+      "note": "10:00 slot missed (session worker down overnight); owner asked to post it right away"
+    },
+    {
+      "id": "2026-12-14-whistle-dogs",
+      "premise": "Whistling makes every nearby dog come running; rule: never whistle into a microphone; Tyler whistles into the concert mic and a thousand dogs fill the stadium; the mailman walks in and they all chase him out of town; Tyler is so happy he whistles again",
+      "posted": "2026-12-14 12:00 ET",
+      "metricool_post_id": 468006210,
+      "media": "2026-12-14_2_2026-12-14-whistle-dogs.mp4"
+    },
+    {
+      "id": "2026-12-14-joke-cloud",
+      "premise": "A bad joke makes a rain cloud follow you; rule: only tell good jokes; Gus tells the worst joke at the talent show and the town floods (boats to school); only a laugh stops rain; a duck lands on the mayor's head, everyone laughs, sun comes out; Gus offers another joke and everyone runs",
+      "posted": "2026-12-14 14:00 ET",
+      "metricool_post_id": 468006813,
+      "media": "2026-12-14_3_2026-12-14-joke-cloud.mp4"
+    },
+    {
+      "id": "2026-12-14-chalk-robot",
+      "premise": "Chalk drawings come to life; rule: never draw anything bigger than you; Leo draws a giant robot that kicks the ice cream truck into the sky and lifts the school bus; sister Ruby draws a giant eraser and erases it; then she draws a giant unicorn",
+      "posted": "2026-12-14 16:00 ET",
+      "metricool_post_id": 468044172,
+      "media": "media-2026-12-14/2026-12-14_4_2026-12-14-chalk-robot.mp4"
+    },
+    {
+      "id": "2026-12-14-crack-teleport",
+      "premise": "Stepping on a crack teleports you (park, mall); rule: never step on a crack; Nate jumps on the biggest crack: desert, on top of a whale, inside a lion's cage; the only crack home is under the lion's paw; he stomps it and gets home - with the lion",
+      "posted": "2026-12-14 18:00 ET",
+      "metricool_post_id": 468118089,
+      "media": "media-2026-12-14/2026-12-14_5_2026-12-14-crack-teleport.mp4"
+    },
+    {
+      "id": "2026-12-15-bus-yell",
+      "premise": "The school bus goes wherever the loudest kid yells (pizza place, pool); rule: whisper on the bus; Bruno (loudest voice ever) yells SPACE: bus flies past birds and a plane to the moon, an alien checks tickets; the silent bus driver Miss Dolores screams HOME; then Bruno sneezes AUSTRALIA: kangaroos to class",
+      "posted": "2026-12-15 12:00 ET",
+      "metricool_post_id": 469350013
+    },
+    {
+      "id": "2026-12-15-laugh-food",
+      "premise": "Laughing turns you into the last thing you ate (dad = pancake, grandma = taco who still plays bingo); rule: no jokes in the cafeteria; Ivy tells the funniest joke: principal = giant hot dog, lunch lady = spaghetti, football team = nuggets, Kevin = 400 beans rolling down the hall; she un-laughs everyone with the worst joke; then laughs herself and becomes a pickle in a jar",
+      "posted": "2026-12-15 15:00 ET",
+      "metricool_post_id": 469351555
+    },
+    {
+      "id": "2026-12-15-cow-milk",
+      "premise": "Cows make whatever milk you ask for (chocolate, strawberry, grandpa's coffee cow never sleeps); rule: only ask for drinks; Wyatt asks Big Bertha for MONEY: coins knock the barn down, a pig buys a yacht, gold fills the farm and Wyatt sinks; Grandpa asks for LEMONADE: a wave washes the coins into the river; punchline: SODA, Bertha burps the barn down again",
+      "posted": "2026-12-15 18:00 ET",
+      "metricool_post_id": 469351638
+    },
+    {
+      "id": "2026-12-16-weather-words",
+      "premise": "Whatever the weatherman says falls from the sky (showers = shampoo, hail = bowling balls); rule: only dad does the weather; cousin Theo grabs the mic live: pizza rain, bouncy balls, SHARKS; dad says one giant UMBRELLA, sharks bounce into the ocean; punchline: Theo's bedroom forecast 'no school' drops the school on their house",
+      "posted": "2026-12-16 12:00 ET",
+      "metricool_post_id": 471283133
+    },
+    {
+      "id": "2026-12-16-school-chase",
+      "premise": "Skip school and the school building walks to get you (Marcus faked a cough: school at his door); Jaden fakes the flu and goes to the waterpark: the school stomps across the highway, waits at a red light, slides down the waterslide; solution: Jaden walks in and sits at his desk, the school walks home; punchline: summer break, the school follows him to the beach",
+      "posted": "2026-12-16 15:00 ET",
+      "metricool_post_id": 471288697
+    },
+    {
+      "id": "2026-12-16-golden-chair",
+      "premise": "Whoever sits in the golden chair becomes mayor instantly (grandpa, six minutes); rule: never leave it empty; baby Bo crawls in: nap time in the street, police on tricycles, dessert every meal; sister Ruby tricks him with an 'even golder' high chair and undoes every law; punchline: dog Biscuit jumps in, law one: everybody fetch",
+      "posted": "NOT POSTED: Metricool errored at 2026-12-17 12:00 ET (account limit reached)",
+      "metricool_post_id": 472348665
+    },
+    {
+      "id": "2026-12-17-clap-double",
+      "premise": "Clapping doubles the closest thing (two cookies = W, two homeworks = L); rule: never clap at the zoo; Zane claps for a seal: seals, eight lions, a hundred penguins, the cages pop and the zoo storms Main Street; narrator claps at the ice cream truck: a thousand trucks drive back into the zoo and the animals chase them inside; punchline: the town claps for Zane and there are fifty Zanes",
+      "posted": "NOT POSTED: Metricool errored at 2026-12-17 15:00 ET (account limit reached)",
+      "metricool_post_id": 472348827
+    },
+    {
+      "id": "2026-12-17-lava-tuesday",
+      "premise": "Every Tuesday at noon the floor turns into lava (grandma lives on her mailbox, the mailman delivers on a pogo stick); rule: never touch the lava or it rises; Kai steps down for his phone: SIZZLE, the lava rises up the houses and over the roofs, everyone climbs the water tower; sister Pip kicks the valve, SPLASH, the lava turns to rock; punchline: Kai's sneaker is stuck in the rock - grounded, literally",
+      "posted": "NOT POSTED: Metricool errored at 2026-12-17 18:00 ET (account limit reached)",
+      "metricool_post_id": 472376063
+    },
+    {
+      "id": "2026-12-18-movie-rex",
+      "premise": "Whatever is on the movie screen comes out for real (puppy movie = puppy, pizza ad = free pizza); rule: never watch the dinosaur movie; Milo sneaks in and hits play: a T-rex walks out of the screen, eats the popcorn and the snack bar, stomps down Main Street and sits on the mall; sister Ruby hits REWIND on the remote, the T-rex walks backwards into the screen; punchline: Milo stood too close and got rewound into the movie, now he's the main character of a dinosaur movie",
+      "posted": "NOT POSTED: Metricool errored at 2026-12-18 12:00 ET (account limit reached)",
+      "metricool_post_id": 474092750
+    },
+    {
+      "id": "2026-12-18-mail-anything",
+      "premise": "The mailman delivers whatever you write in a letter (one pizza, grandma's pet llama); rule: never write EVERYTHING; Benny writes 'I want everything': a couch, a car, a shark, an airplane lands on his roof, the truck drops a whole house, his yard is a mountain; sister Nia writes 'send all of it to the moon' and it whooshes to space; punchline: next morning a letter falls from the aliens: 'return to sender'",
+      "posted": "NOT POSTED: Metricool errored at 2026-12-18 15:00 ET (account limit reached)",
+      "metricool_post_id": 474108371
+    },
+    {
+      "id": "2026-12-18-dance-truck",
+      "premise": "When the ice cream truck plays its song everybody must dance (the lifeguard dances, grandpa does the worm); rule: never turn it up to max; Riley cranks it: the whole beach dances, crabs dance, a shark moonwalks, the lighthouse does the robot, the knob snaps off; little brother Otis dances to the truck and hip-bumps the plug out; punchline: three days later grandpa is still doing the worm",
+      "posted": "NOT POSTED: Metricool errored at 2026-12-18 18:00 ET (account limit reached)",
+      "metricool_post_id": 474209940
+    },
+    {
+      "id": "2026-12-19-burp-boom",
+      "premise": "Burping makes the closest building explode (grandpa: the diner; a baby: the bank, money rains); rule: never burp at the gas station; Dex chugs twelve sodas there: KABOOM, gas station + car wash gone, his eyebrows too; one more burp loading next to his own house; sister Zara drags him next to the dentist: BOOM, no more checkups; punchline: grandma's 'excuse me' from the wrong end blows up the whole town",
+      "posted": "NOT POSTED: Metricool post 476149536 errored at 13:08 ET (account limit reached)",
+      "metricool_post_id": 476149536
+    },
+    {
+      "id": "2026-12-19-shadow-sunrise",
+      "premise": "When you fall asleep your shadow gets up and does what it wants (dad's mows at 3am, grandma's backflips on the roof, the neighbor's eats his fridge); rule: it must be back before sunrise or it takes your body forever (Mr. Grimm's dark house, unseen 20 years); narrator Kai never sleeps to watch little brother Milo, falls asleep, wakes at 5:58: Milo's shadow is gone, riding Kai's bike with every shadow in town led by Mr. Grimm's top-hat shadow ('at sunrise his body is mine'); shadows hate light: Kai sets off grandpa's fireworks, sky lights like noon, every shadow sucked home, Milo's flies back into bed, Grimm is real again ('thanks, kid'); twist: Kai's been awake 30 hours and his own shadow yawns",
+      "posted": "NOT POSTED: Metricool post 476428736 errored at 18:30 ET (account limit reached)",
+      "metricool_post_id": 476428736
+    },
+    {
+      "id": "2026-12-19-veggie-king",
+      "premise": "Unfinished vegetables come alive and hunt you (dad's one pea chased him 3 hours, grandma's 1985 broccoli lives in her attic); mystery: the cornfield where something has grown for 50 years; narrator Jay hid 365 carrots in mom's flower pot for a year; the pot shakes, carrots in his bed and shoes, the cornfield moves and the 50-foot Sprout King with a crown rises ('Finish. Your. Plate.'); loophole: the rule says finish them, not how: Jay turns the water tower into a giant blender, the whole town drinks the smoothie, Sprout King finished; twist: Jay leaves one bite of cake and the cake blinks",
+      "posted": "NOT POSTED: Metricool errored at 2026-12-19 21:00 ET (account limit reached)",
+      "metricool_post_id": 476471078
+    },
+    {
+      "id": "2026-12-20-dead-phone",
+      "premise": "If your phone hits 0% you get sucked inside it until somebody charges it (dad lived in the group chat for a week, grandma stuck in her candy game since 2012); mystery: the old phone in the mall's lost and found, dead 20 years, still blinks; narrator Leo at 1% at the mall, no charger, ZAP inside his phone where apps are buildings; villain Mr. Dial-Up from the old phone ('you're stuck here forever'); loophole: rule never says HOW it's charged: little sister rubs the phone on the fluffiest cat in the pet store, static, 1%, Leo flies out; twist: a text from Mr. Dial-Up: 'see you at zero'",
+      "posted": "scheduled 2026-12-20 12:00 ET in Metricool (expected to fail: account limit); waiting for Brickside on vidIQ",
+      "metricool_post_id": 476783702
+    },
+    {
+      "id": "2026-12-20-rps-swap",
+      "premise": "Beat someone at rock paper scissors and you swap lives (dad lost to a baby and spent the day in a crib with a bottle; grandma beat a pro wrestler and body slammed the mailman); mystery: richest man Mr. Goldbag never lost in 50 years; narrator Ty is broke, beats Goldbag (paper vs rock), wakes in a mansion with a gold toilet, butler and pet tiger while Goldbag takes Ty's math test; Goldbag: if nobody plays again by midnight it's forever, and hides; 11:59 Ty finds him in the school bathroom, Goldbag always throws rock, Ty throws scissors and LOSES on purpose to swap back; twist: the tiger followed him home and Mom just lost to it",
+      "posted": "NOT POSTED: waiting for Brickside to be connected to vidIQ (owner, 2026-12-20)"
+    },
+    {
+      "id": "2026-12-20-moon-eye",
+      "premise": "If the moon catches you outside after bedtime it beams you up forever (dad took the trash out at 9:01 and lives on the moon mailing moon rocks; grandma up there since 1970, waves every full moon); narrator Zoe runs out at 9:15 to grab her dog Biscuit, the moon opens its eye, they float past trees and clouds onto the moon where grandma runs the place; the giant eye: 'nobody leaves'; loophole: Mom decides bedtime, Zoe calls: 'can I stay up late?' 'bedtime is midnight', no longer after bedtime so the moon drops them SPLASH into the pool with grandma and dad; twist: Mom: 'it's midnight, bedtime' and they're all still outside",
+      "posted": "NOT POSTED: waiting for Brickside to be connected to vidIQ (owner, 2026-12-20)"
+    }
+  ]
 }

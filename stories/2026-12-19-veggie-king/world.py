@@ -1,0 +1,11 @@
+WY = 0.3          # sidewalk top
+HZ = -24.0        # house centres (fronts at z -17, facing +Z)
+GMA_X = -40.0     # grandma's house (broccoli in the attic dormer)
+JAY_X = 0.0
+DALE_X = 30.0     # neighbor
+KING = (84.0, 17.0, -40.0)   # Sprout King centre once risen (ball d 30)
+WT = (42.0, -64.0)           # water tower (becomes the blender)
+TANK_Y = 34.0                # tank floor (glass 34..46)
+ROOM = (400.0, 0.0, 0.0)     # kitchen
+BED = (500.0, 0.0, 0.0)      # Jay's bedroom
+TOP = 2.65                   # kitchen table top

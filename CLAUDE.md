@@ -39,6 +39,12 @@ bash scripts/setup.sh
    `curl -s -H "xi-api-key: proxy-injected" https://api.elevenlabs.io/v1/user/subscription` (`character_count` /
    `character_limit`; the limit resets monthly). Also read `ops/elevenlabs_usage.json` (local ledger, fallback). Month limit 130,000 chars; 3 scripts × ≤750 chars a day fits easily.
    `voice.py` refuses to go over. Never re-voice a script that already has `narration.mp3` (it is hash-cached anyway).
+1b. **Did the last posts actually go up? (owner, 2026-12-19: "You didn't tell me the videos were not posting").**
+   Call Metricool `getScheduledPosts` for the previous 2 days and read each of our posts' `providers[].status`.
+   Every post that is not `PUBLISHED` (ERROR, still PENDING after its time) goes FIRST in the report, with its
+   `detailedStatus`, and in `ops/history.json`. If the error is the Metricool account limit, say so in the first line:
+   new posts will fail too. After scheduling during a run, check again once each post's time has passed. Never report a
+   video as posted because it was scheduled.
 2. **How many to make.** Today's date is `TZ=America/New_York date +%F`. Call Metricool `getScheduledPosts` for today
    (00:00–23:59 ET). A slot counts as taken only by a **non-draft post of this pipeline** (YouTube title contains
    `#roblox`, category GAMING). The same Metricool brand also holds posts from another, unrelated "In this town" animation

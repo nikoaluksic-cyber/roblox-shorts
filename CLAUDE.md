@@ -2,7 +2,7 @@
 
 > **Open work (2026-12-14):** read `HANDOFF.md` (Roblox Studio move, outrageous scripts, faster voice, test video).
 
-This repo makes **3 new YouTube Shorts every day**, fully automatically, and schedules them through Metricool.
+This repo makes **3 new YouTube Shorts every day**, fully automatically, and posts them to YouTube through vidIQ (Metricool hit its account limit on 2026-12-17).
 The channel owner does not review anything, so every video you post must already be good. **Quality beats quantity**:
 if a video can't reach the bar, post 2. (Owner, 2026-12-14: "switch to 3 a day": fewer, better videos;
 use the extra time per video for better scripts, more shots and a slower review.)
@@ -19,15 +19,38 @@ use the extra time per video for better scripts, more shots and a slower review.
    seeded loop per story. Never turn it off.
 4. **No sound may ever be louder than the narrator.** SFX/music stay ≥ 8 dB under the voice (the mixer enforces it,
    `check` verifies it). Never weaken this.
-5. **Format: 1080×1920 vertical (9:16)**, so the same file works on YouTube Shorts, TikTok and Instagram Reels.
+5. **Format: 1080×1920 vertical (9:16)**. **YouTube only** (owner, 2026-12-22: "this will be a YouTube only
+   channel, not TikTok and Insta"): never post to TikTok, Instagram or anywhere else.
    (The owner said "1920x1080"; they mean full-HD *vertical*. `check` fails anything else.)
 6. Post times: **12:00, 15:00, 18:00 America/New_York** (3 a day since 2026-12-15), public, not made for kids.
 7. **Channel: Brickside (@Bricksidehq, `UClpkofpP9A3EC0yULK35oPg`)** (owner, 2026-12-16: "just keep it only on
-   Brickside from now on"; this replaces the 2026-12-14 Townlore switch). Metricool brand `8786808` is connected to
-   Brickside: that is correct, schedule normally and do NOT flag it in the report. Only if `getBrandSettings` ever shows
-   a different YouTube id, still schedule, but say so first in the report.
-   The other project's Townlore posts share the Metricool brand: never touch them, and if one is scheduled within 1 h
-   of a slot, move ours 30–60 min away from it.
+   Brickside from now on"; this replaces the 2026-12-14 Townlore switch). Post with vidIQ to platformAccountId
+   `UClpkofpP9A3EC0yULK35oPg` (do NOT flag Brickside in the report). Never post to Townlore.
+   Metricool (brand `8786808`) is no longer used for posting: don't create posts there. Its brand also holds another
+   project's Townlore posts: never touch them.
+
+## Growth formula (from the 2026-12-22 analytics, `ops/analytics-2026-12-22.md`; owner: "fix what's not working")
+
+The data: 3 videos took off (Golden Chair → mayor 23k in a day, Bus goes where the LOUDEST kid yells 21k, Clap →
+closest thing doubles 11.6k); ~10 others stalled at ~1.3k (YouTube's test batch); 96% of views come from the Shorts
+feed; about HALF of viewers swipe away in the first second, but those who stay watch ~93% and rewatch; ~0 comments.
+Every new video must follow all of these:
+1. **POWER rules only.** A kid gets control of something BIG with ONE easy action: "In this town, whoever / whenever
+   you <yell, sit in X, clap, point, snap, draw, press X>, <big thing obeys / doubles / becomes yours>". One object,
+   one action, an instant visual result. **Banned: punishment rules** (if you skip school / laugh / your phone dies,
+   something bad happens to you) and "swap lives" rules: they all stalled at ~1.3k. The breaker still breaks or
+   overuses the power, and it still goes huge, gets a clever solution and a punchline.
+2. **Part 2s of the winners.** At least 1 of every day's 3 videos is a sequel of a winner (a video with 10k+ views:
+   check `vidiq_channel_videos` for Brickside every run and keep the list in `ops/winners.json`). Same rule, same hero,
+   a new bigger situation; title "… PART 2 …" and say "Part 2" in the first line after the rule. Never two sequels of
+   the same winner in a row.
+3. **The first second is the craziest moment.** Shot 1 (≤ 1.5 s, under the rule line) shows the biggest image from
+   the climax (the bus flying over the ocean, the baby in the mayor chair), with a camera kick; the story then goes
+   back to the start. No establishing shot of a quiet street first. The rule line itself is ≤ 2 s.
+4. **28–35 s finished length** (script 450–620 chars at speed 1.5). `check` reports the duration: over 36 s, cut lines.
+5. **Comment bait.** The last line after the punchline is a short question to the viewer tied to the power
+   ("What would YOU yell?" / "What would you clap at?"), in the narration and as the first line of the description.
+6. Titles keep the proven shape: "In This Town, <Power Rule With 1–2 CAPS Words> EMOJI #roblox".
 
 ## Daily run (fired at 1:00 a.m. ET by a scheduled task)
 
@@ -40,16 +63,13 @@ bash scripts/setup.sh
    `character_limit`; the limit resets monthly). Also read `ops/elevenlabs_usage.json` (local ledger, fallback). Month limit 130,000 chars; 3 scripts × ≤750 chars a day fits easily.
    `voice.py` refuses to go over. Never re-voice a script that already has `narration.mp3` (it is hash-cached anyway).
 1b. **Did the last posts actually go up? (owner, 2026-12-19: "You didn't tell me the videos were not posting").**
-   Call Metricool `getScheduledPosts` for the previous 2 days and read each of our posts' `providers[].status`.
-   Every post that is not `PUBLISHED` (ERROR, still PENDING after its time) goes FIRST in the report, with its
-   `detailedStatus`, and in `ops/history.json`. If the error is the Metricool account limit, say so in the first line:
-   new posts will fail too. After scheduling during a run, check again once each post's time has passed. Never report a
-   video as posted because it was scheduled.
-2. **How many to make.** Today's date is `TZ=America/New_York date +%F`. Call Metricool `getScheduledPosts` for today
-   (00:00–23:59 ET). A slot counts as taken only by a **non-draft post of this pipeline** (YouTube title contains
-   `#roblox`, category GAMING). The same Metricool brand also holds posts from another, unrelated "In this town" animation
-   project (category FILM_ANIMATION, tags `townlore`): never edit, delete or count those. Make only as many videos as there are free slots, and also finish and schedule any story in
-   `stories/` dated today that `ops/history.json` shows as not yet scheduled.
+   For every post of the previous 2 days in `ops/history.json` with a `vidiq_post_id`, call `vidiq_social_post_status`.
+   Every post that is not `completed` (failed, verification needed, still waiting) goes FIRST in the report, with its
+   failure reason, and in `ops/history.json`. Never report a video as posted because a draft exists.
+2. **How many to make.** Today's date is `TZ=America/New_York date +%F`. A slot counts as taken when
+   `ops/history.json` has a story posted (vidIQ `completed`) for that date and time. Make only as many videos as there
+   are free slots, and also finish and post any story in `stories/` dated today that is not posted yet.
+   **Apply the Growth formula above first; it overrides the families list below where they disagree.**
    **Pick premises.** Read `ops/history.json` and never repeat a premise. **The owner's rule: "In this town, …" then
    something is going on — it does NOT have to be something getting bigger.** Size/growth premises ("X makes your Y
    grow/bigger/shrink") are banned unless none was used in the last 7 days, and the 3 videos of one day must be 3
@@ -77,7 +97,7 @@ bash scripts/setup.sh
    - ESCALATION: every beat is bigger than the last (small → medium → whole town / sky / space / giant).
    - The consequence happens BECAUSE of the rule break, and the solution is clever and uses the rule's own logic.
    - PUNCHLINE: a twist that bites back or a funny last line; the last 2 s must land, never fizzle out.
-   - Short words, quoted one-liners, sound words (BOOM, SPLASH); 25–40 s when voiced (meta speed_factor 1.5); nothing a kid wouldn't get.
+   - Short words, quoted one-liners, sound words (BOOM, SPLASH); 28–35 s when voiced (meta speed_factor 1.5); nothing a kid wouldn't get.
    - Read it aloud: if any line is boring or confusing, cut or replace it. Score each script 1–10 on hook, escalation
      and ending; anything under 9 is rewritten.
    - **SLANG (owner, 2026-12-15: "ur scripts are to boring use slang").** The narrator is a kid telling their friends
@@ -102,10 +122,10 @@ bash scripts/setup.sh
    problem; and a punchline that bites back. Rule → breaker → solution must be clear from the narration alone. Each story needs its OWN map (a plaza, a school, a beach, a
    farm, a race track, a mall…) built with `lib/kit.py`, not the same street every day.
 3. **For each story** make `stories/<YYYY-MM-DD>-<slug>/` (the date is the day it POSTS):
-   - `script.txt`: 450–750 characters, starts "In this town,". Markup `*word*` / `~word~` / `^word^` marks a keyword
+   - `script.txt`: 450–620 characters, starts "In this town,". Markup `*word*` / `~word~` / `^word^` marks a keyword
      (it gets its own caption beat and a camera kick; it is NOT coloured: captions are always white).
      Mark 1–2 words per sentence; write marked words in CAPS (they are spoken in lower case so Adam doesn't shout).
-     Short sentences. A hook in the first 2 seconds. Under 45 s after speed-up (≈ 700 chars ≈ 35 s).
+     Short sentences. A hook in the first 2 seconds. 28–35 s after speed-up (≈ 620 chars ≈ 35 s).
    - `meta.json`: `title`, `youtube_title` (≤ 100 chars, "In This Town, … EMOJI #roblox"), `description`
      (2 lines + `#roblox #robloxstory #inthistown #shorts`), `tags`, `premise`.
    - `python3 lib/build.py voice stories/<id>`, then print the words with their indices:
@@ -123,23 +143,22 @@ bash scripts/setup.sh
 4. **Publish** each passing video as soon as it is ready (don't wait for all 3):
    `python3 lib/publish.py <YYYY-MM-DD> stories/<id1> stories/<id2> …` (list ALL of that day's finished videos every
    time; it rebuilds the `media-<date>` branch). It prints the raw.githubusercontent URL of each video.
-5. **Schedule** with Metricool `createScheduledPost` (blogId `8786808`), one post per video, in slot order:
-   ```json
-   {"autoPublish": true, "draft": false, "descendants": [], "firstCommentText": "", "hasNotReadNotes": false,
-    "shortener": false, "mediaAltText": [], "media": ["<raw URL>"], "providers": [{"network": "youtube"}],
-    "publicationDate": {"dateTime": "<YYYY-MM-DD>T12:00:00", "timezone": "America/New_York"},
-    "text": "<description>",
-    "youtubeData": {"title": "<youtube_title>", "type": "short", "privacy": "public", "tags": [...],
-                    "category": "GAMING", "madeForKids": false}}
-   ```
-   `date` param: same time with the ET offset (`-05:00` in winter, `-04:00` in summer). Before scheduling, call
-   `getScheduledPosts` for the day so you never double-book a slot (a re-run must not post twice).
-   If a slot is less than 15 minutes away, use the next free slot instead.
-6. **Record**: add each story to `ops/history.json` (id, premise, posted slot, metricool post id), commit the story
+5. **Post with vidIQ** (YouTube only), one post per video, in slot order. vidIQ's free plan allows **3 YouTube
+   uploads a day, resetting at midnight Pacific (3:00 a.m. ET)**: never publish before 3:00 a.m. ET.
+   - `vidiq_video_upload(url=<raw URL>)` → uploadId.
+   - `vidiq_social_post_draft_create`: media `[{type: video, id: uploadId}]`, text = description, publishAt
+     `<date>T12:00:00-05:00` (−04:00 in summer), destination `{platform: YOUTUBE, platformAccountId:
+     UClpkofpP9A3EC0yULK35oPg, title: youtube_title, privacyStatus: public, categoryId: 20, tags}`.
+   - **Publishing needs the owner's yes on the drafts** (vidIQ requires it). Show all of the day's drafts in one
+     message (title, time, link to the video) with one button to publish them all, then call
+     `vidiq_social_post_publish(postId, revision)` for each once they say yes, and check `vidiq_social_post_status`.
+     If YouTube asks for verification, give the owner the link and retry after they finish.
+   - If a slot is less than 15 minutes away, use the next free slot instead.
+6. **Record**: add each story to `ops/history.json` (id, premise, posted slot, vidiq_post_id, YouTube link), commit the story
    sources + `ops/` to `main` and push. Rendered files are gitignored (they live on the media branches).
 7. **Finish** with a short report: what was scheduled when, anything skipped and why, ElevenLabs chars left this month.
 
-If something blocks the run (ElevenLabs error, Metricool error, push refused), schedule what you have, and say exactly
+If something blocks the run (ElevenLabs error, vidIQ error, push refused), post what you have, and say exactly
 what failed in the final report. Never post a video that failed `check` or that you haven't looked at.
 
 ## Characters: the reference channels' level of detail (owner's rule)

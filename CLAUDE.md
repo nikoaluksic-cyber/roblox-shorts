@@ -52,6 +52,22 @@ Every new video must follow all of these:
    ("What would YOU yell?" / "What would you clap at?"), in the narration and as the first line of the description.
 6. Titles keep the proven shape: "In This Town, <Power Rule With 1–2 CAPS Words> EMOJI #roblox".
 
+## Story engine (owner, 2026-12-22: "your stories are ass… make a new story that can have multiple parts and way
+better"; research in `ops/research-2026-12-22-viral-stories.md`, the 17M/13M-view hits + the Mr Najo breakdown)
+A rule is not a story. Every script must have all 6, or it is rewritten:
+1. **The rule is the first sentence**, crystal clear, then ONE twist line on it ("and it's exactly like you").
+2. **Someone/something the kid loves is at risk** (their pet dragon, grandma, the house, a best friend), told in
+   first person by the kid. Read the first 15 s aloud: is something at stake, or is it just a magic trick?
+3. **A deadline** ("by Friday's full moon", "before midnight") said in the first 7 s.
+4. **3 escalating tries that fail**, each funnier/riskier than the last ("Try one… SPLAT. Try two… Try three…"),
+   ending in a low point ("Thursday night. One day left.").
+5. **The win uses the rule's exact wording** (a loophole, never luck or a random new power), and the first line comes
+   back with a new meaning ("EXACTLY like you" → Pop can't fly because I'M scared of heights).
+6. **Series cliffhanger**: end on an open image that sets up the next part ("his egg was on MY pillow… and it was
+   cracking. Part two?"), the description asks the viewer what happens next. Title "… PART 1/2/3 …".
+   One series at a time (now: `dragon-day`); never milk a hit into copycats of the same twist.
+Length: 30–40 s (script 600–820 chars) is fine for this structure. Slang: 2–3 hits max, the story comes first.
+
 ## Daily run (fired at 1:00 a.m. ET by a scheduled task)
 
 ```bash

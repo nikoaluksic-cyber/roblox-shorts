@@ -224,6 +224,17 @@
    "vidiq_post_id": "e4c59eff-b4cb-4d84-83d3-a97040ad9007",
    "vidiq_revision": "fdd26285",
    "status": "draft, waiting for owner approval"
+  },
+  {
+   "id": "2026-12-23-snowman-1",
+   "premise": "SERIES 'Snowman' part 1: every snowman you build comes alive, but only while it's touching snow (grandpa's shovels the driveway, the mayor's snowman is the mayor now). Narrator Mia's short hug-loving snowman Chunk. The weatherman: tomorrow sunny, all snow melts. Try 1 freezer: only his head fits; try 2 bathtub of ice: he sank; try 3 igloo: it melted first. Morning, Chunk drips. Loophole: snow cones are made of SNOW - she stuffs every snow cone from the ice cream truck into his boots: touching snow. It's July, he's still here. Cliffhanger: a RED snowman knocks on the door - cherry flavor. Cold open: Chunk standing up in rainbow snow cone boots in the sun.",
+   "series": "snowman",
+   "part": 1,
+   "slot": "2026-12-23T18:00-05:00",
+   "vidiq_upload_id": "eba9edaf-566b-42fb-b0c7-d668023c5f4e",
+   "vidiq_post_id": "f18bdbf1-c9c1-489b-8d46-e5579112a16d",
+   "vidiq_revision": "939b368f",
+   "status": "draft, waiting for owner approval"
   }
  ]
 }

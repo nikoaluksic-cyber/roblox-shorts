@@ -1,7 +1,7 @@
 {
  "title": "In This Town, If Santa Catches You Awake You Turn Into An ELF (Part 1)",
  "youtube_title": "In This Town, If Santa Catches You AWAKE You Become An ELF 🎅 PART 1 #roblox",
- "description": "What will Santa do to him? 👇\n\nIn this town, if Santa catches you awake on Christmas Eve, you turn into an elf forever. My little sister stayed up to see him.\n\nMusic: \"Monkeys Spinning Monkeys\" by Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0 (creativecommons.org/licenses/by/4.0/)\n\n#roblox #robloxstory #inthistown #shorts",
+ "description": "What will Santa do to him? 👇\n\nIn this town, if Santa catches you awake on Christmas Eve, you turn into an elf forever. My little sister stayed up to see him.\n\n#roblox #robloxstory #inthistown #shorts",
  "tags": [
   "roblox",
   "roblox story",
@@ -23,6 +23,7 @@
  "engine": "town-story-engine (Blender)",
  "speed_factor": 1.3,
  "max_pause": 0.16,
- "music": "viral",
- "music_track": "assets/music/monkeys_spinning_monkeys.mp3 (Kevin MacLeod, CC BY 4.0)"
+ "music": "owner",
+ "music_track": "owner's own track (background_music_clean_2.mp3)",
+ "resolution": "2160x3840 (1080x1920 Blender render, lanczos upscale)"
 }

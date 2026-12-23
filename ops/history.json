@@ -212,7 +212,8 @@
    "slot": "2026-12-23T12:00-05:00",
    "vidiq_post_id": "0f11b0d5-0694-4228-8274-29445645fc71",
    "revision": "2f8fe031",
-   "status": "draft, waiting for owner approval"
+   "status": "completed (vidIQ), YouTube scheduled public at slot",
+   "youtube": "https://www.youtube.com/shorts/drudGFmtUwo"
   },
   {
    "id": "2026-12-23-dragon-day-2",
@@ -223,7 +224,8 @@
    "vidiq_upload_id": "19318ee5-927c-4005-8fb3-4632766733d3",
    "vidiq_post_id": "e4c59eff-b4cb-4d84-83d3-a97040ad9007",
    "vidiq_revision": "fdd26285",
-   "status": "draft, waiting for owner approval"
+   "status": "completed (vidIQ), YouTube scheduled public at slot",
+   "youtube": "https://www.youtube.com/shorts/9fkP4dvEOYs"
   },
   {
    "id": "2026-12-23-snowman-1",
@@ -234,7 +236,8 @@
    "vidiq_upload_id": "eba9edaf-566b-42fb-b0c7-d668023c5f4e",
    "vidiq_post_id": "f18bdbf1-c9c1-489b-8d46-e5579112a16d",
    "vidiq_revision": "939b368f",
-   "status": "draft, waiting for owner approval"
+   "status": "completed (vidIQ), YouTube scheduled public at slot",
+   "youtube": "https://www.youtube.com/shorts/aq54ccONgxs"
   }
  ]
 }

@@ -14,7 +14,7 @@ use the extra time per video for better scripts, more shots and a slower review.
    outline: never a coloured word** (`build_captions` enforces it). Use
    `stories/2026-12-13-truth-trees` (the owner approved it: "the quality looks great") and
    `stories/2026-12-14-thank-you-houses` as the quality reference.
-2. **Voice**: always ElevenLabs "Adam – Dominant, Firm" (`ops/config.json`), **sped up to match the owner's reference Short** (2026-12-14): put `"speed_factor": 1.5, "max_pause": 0.16, "music": "trap"` in every `meta.json`. `lib/voice.py` does both (older stories used 1.4x).
+2. **Voice**: always ElevenLabs "Adam – Dominant, Firm" (`ops/config.json`), sped up: **1.3x since 2026-12-23** (owner; was 1.5): put `"speed_factor": 1.3, "max_pause": 0.16, "music": "trap"` in every `meta.json`. `lib/voice.py` does both (older stories used 1.4x).
 3. **Background music under the voice in every video.** The owner specifically loves it. `lib/sound.py` makes a new
    seeded loop per story. Never turn it off.
 4. **No sound may ever be louder than the narrator.** SFX/music stay ≥ 8 dB under the voice (the mixer enforces it,
@@ -67,6 +67,40 @@ A rule is not a story. Every script must have all 6, or it is rewritten:
    cracking. Part two?"), the description asks the viewer what happens next. Title "… PART 1/2/3 …".
    One series at a time (now: `dragon-day`); never milk a hit into copycats of the same twist.
 Length: 30–40 s (script 600–820 chars) is fine for this structure. Slang: 2–3 hits max, the story comes first.
+
+## Blender engine (owner, 2026-12-23: "I want it built on Blender only"; this replaces the three.js renderer)
+
+Every new video is made with the **town-story-engine** the owner uploaded (real Roblox catalogue avatars, Blender
+EEVEE sets, spring animation, one-word captions). It is NOT in this public repo (it bundles Roblox assets): it lives
+at `/home/user/tse/town-story-engine-main`, read its `CLAUDE.md` and `bounce/STORY_PIPELINE.md` before staging.
+Owner rules for it: **Adam at speed_factor 1.3** (only the voice is sped up, never the video), **viral music**
+`assets/music/monkeys_spinning_monkeys.mp3` (Kevin MacLeod, CC BY 4.0: put the credit line from
+`assets/music/CREDITS.md` in every description), best graphics (`--quality final`).
+
+Setup on a fresh container (no GPU; Blender comes from the official `bpy` wheel on PyPI):
+```bash
+mkdir -p /home/user/tse && cd /home/user/tse && unzip -q -o /mnt/user-data/uploads/*/town-story-engine-main.zip
+uv venv -q -p 3.13 venv && VIRTUAL_ENV=venv uv pip install -q bpy numpy scipy pillow opencv-python-headless soundfile edge-tts pocketsphinx
+apt-get install -y -qq libegl1 libegl-mesa0 libgl1 libxkbcommon0 libsm6 libxi6 libxxf86vm1 libxfixes3 libxrender1
+mkdir -p bin && cp /home/user/roblox-shorts/scripts/blender_shim.py bin/blender && chmod +x bin/blender
+```
+`settings.json` in the engine: `"blender": "/home/user/tse/bin/blender"`, `"render_jobs": 2`. Always run the engine
+with `PATH=/home/user/tse/bin:/home/user/tse/venv/bin:$PATH`.
+
+Per video (`<name>` = engine clip, story folder = `stories/<date>-<slug>/` here for script/meta/plan):
+1. Script + meta here (meta `speed_factor` 1.3, `max_pause` 0.16), `python3 lib/build.py voice stories/<id>`.
+2. `python make_video.py new <name> --script <script.txt>`; strip `*` from the clip's script.txt; copy
+   `narration.mp3` to `bounce/clips/<name>/audio/vo_raw.mp3` and the music to `audio/music.mp3`;
+   `python make_video.py voice <name> --target <narration seconds>` (aligns words, speed 1.000).
+3. Write `plan.json` with an explicit `shots` list on EVERY beat (the automatic shots pick tiny wides and push the
+   camera inside a runner): medium/close, az 0, never `follow` on someone running at the lens. `make_video.py check`
+   must say 0 problems.
+4. `python make_video.py preview <name>` (~1.5 h for 30 s) and look at every `sheet_*.jpg`; test single segments in a
+   copy of the clip with `story_render.py <copy> --res 270x480 --samples 4 --segs N`.
+5. Final: `python bounce/tools/story_render.py bounce/clips/<name> --res 1080x1920 --samples 12 --quality final
+   --jobs 2 --music-db 14` (about 8-10 h for 30 s on this 4-core machine; re-render only broken segments with
+   `--segs`, then `--only-post`). Look at frames of `out.mp4`, then copy it to the story folder as `video.mp4` and
+   publish as before.
 
 ## Daily run (fired at 1:00 a.m. ET by a scheduled task)
 

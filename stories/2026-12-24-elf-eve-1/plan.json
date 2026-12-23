@@ -1,0 +1,1131 @@
+{
+ "cast": {
+  "lily": "lily",
+  "holly": "holly",
+  "red": "red",
+  "pip": "pip",
+  "santa": "santa",
+  "mrsclaus": "mrsclaus"
+ },
+ "beats": [
+  {
+   "text": "In this town, if Santa catches you awake on Christmas Eve, you turn into an ELF.",
+   "set": "bedroom",
+   "place": {
+    "lily": [
+     -5,
+     1,
+     -90
+    ],
+    "santa": [
+     5,
+     -3,
+     30
+    ],
+    "holly": [
+     -1,
+     0.5,
+     10
+    ]
+   },
+   "do": [
+    {
+     "who": "holly",
+     "do": "hide",
+     "at": 0
+    },
+    {
+     "who": "lily",
+     "do": "run",
+     "at": 0,
+     "to": [
+      -1,
+      0.5
+     ]
+    },
+    {
+     "who": "santa",
+     "do": "shock",
+     "at": "w7"
+    },
+    {
+     "who": "lily",
+     "do": "face",
+     "at": "w5",
+     "face": "shock"
+    },
+    {
+     "who": "lily",
+     "do": "vanish",
+     "at": "w15"
+    },
+    {
+     "who": "holly",
+     "do": "unturkey",
+     "at": "w15"
+    },
+    {
+     "who": "holly",
+     "do": "face",
+     "at": "w15+0.1",
+     "face": "shock"
+    }
+   ],
+   "look": "hall_night",
+   "life": [
+    0,
+    0
+   ],
+   "sfx": [
+    [
+     "sparkle",
+     "w15",
+     0.7
+    ],
+    [
+     "boing",
+     "w0",
+     0.4
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "lily",
+     "size": "medium",
+     "height": "chest",
+     "az": 20,
+     "follow": true
+    },
+    {
+     "at": "w7",
+     "on": "santa",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w15",
+     "on": "holly",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    }
+   ]
+  },
+  {
+   "text": "Forever.",
+   "set": "north_pole",
+   "place": {
+    "holly": [
+     0,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "holly",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    }
+   ],
+   "life": [
+    3,
+    0
+   ]
+  },
+  {
+   "text": "My little sister Lily stayed up to see him.",
+   "set": "bedroom",
+   "place": {
+    "lily": [
+     -1,
+     -1,
+     15
+    ],
+    "red": [
+     4,
+     1,
+     -40
+    ]
+   },
+   "do": [
+    {
+     "who": "lily",
+     "do": "pose",
+     "at": 0,
+     "pose": "hands_on_face",
+     "face": "grin"
+    },
+    {
+     "who": "red",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    }
+   ],
+   "look": "hall_night",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "POOF.",
+   "set": "bedroom",
+   "place": {
+    "lily": [
+     -1,
+     0.5,
+     20
+    ],
+    "santa": [
+     3,
+     -1,
+     -50
+    ],
+    "holly": [
+     -1,
+     0.5,
+     20
+    ]
+   },
+   "do": [
+    {
+     "who": "holly",
+     "do": "hide",
+     "at": 0
+    },
+    {
+     "who": "lily",
+     "do": "vanish",
+     "at": "w0"
+    },
+    {
+     "who": "holly",
+     "do": "unturkey",
+     "at": "w0"
+    }
+   ],
+   "look": "hall_night",
+   "life": [
+    0,
+    0
+   ],
+   "sfx": [
+    [
+     "sparkle",
+     "w0",
+     0.8
+    ]
+   ]
+  },
+  {
+   "text": "Elf.",
+   "set": "bedroom",
+   "place": {
+    "holly": [
+     -1,
+     0.5,
+     20
+    ]
+   },
+   "do": [
+    {
+     "who": "holly",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    }
+   ],
+   "look": "hall_night",
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "holly",
+     "size": "close",
+     "height": "chest",
+     "az": 10
+    }
+   ]
+  },
+  {
+   "text": "Santa said she could come home, but only if she made the NICE list by sunrise.",
+   "set": "north_pole",
+   "place": {
+    "santa": [
+     2.5,
+     0,
+     -25
+    ],
+    "holly": [
+     -2.5,
+     0.5,
+     25
+    ]
+   },
+   "do": [
+    {
+     "who": "santa",
+     "do": "hold",
+     "at": 0,
+     "item": "homework",
+     "until": "w14"
+    },
+    {
+     "who": "santa",
+     "do": "point",
+     "at": "w8",
+     "xy": [
+      -2.5,
+      0.5
+     ]
+    },
+    {
+     "who": "holly",
+     "do": "face",
+     "at": "w4",
+     "face": "worried"
+    },
+    {
+     "who": "santa",
+     "do": "face",
+     "at": "w9",
+     "face": "smug"
+    }
+   ],
+   "life": [
+    3,
+    0
+   ],
+   "not_shown": {
+    "home": "she can only go home later, if she makes the list"
+   }
+  },
+  {
+   "text": "Try one: she carried his presents.",
+   "set": "north_pole",
+   "place": {
+    "holly": [
+     -8,
+     0.5,
+     -90
+    ]
+   },
+   "do": [
+    {
+     "who": "holly",
+     "do": "carry",
+     "at": 0,
+     "to": [
+      0,
+      0.5
+     ]
+    }
+   ],
+   "life": [
+    3,
+    1
+   ]
+  },
+  {
+   "text": "CRASH.",
+   "set": "north_pole",
+   "place": {
+    "holly": [
+     0,
+     0.5,
+     -90
+    ]
+   },
+   "do": [
+    {
+     "who": "holly",
+     "do": "fall",
+     "at": "w0"
+    }
+   ],
+   "life": [
+    2,
+    1
+   ],
+   "sfx": [
+    [
+     "thud",
+     "w0",
+     0.8
+    ]
+   ],
+   "props": [
+    {
+     "pos": [
+      1.6,
+      1.2,
+      0.6
+     ],
+     "size": [
+      1.2,
+      1.0,
+      1.0
+     ],
+     "color": "#e23b3b"
+    },
+    {
+     "pos": [
+      2.8,
+      -0.4,
+      0.5
+     ],
+     "size": [
+      1.0,
+      1.0,
+      0.9
+     ],
+     "color": "#2fa84f"
+    },
+    {
+     "pos": [
+      3.4,
+      1.6,
+      0.4
+     ],
+     "size": [
+      0.9,
+      0.8,
+      0.8
+     ],
+     "color": "#3b6fe2"
+    }
+   ]
+  },
+  {
+   "text": "Every single one.",
+   "set": "north_pole",
+   "place": {
+    "santa": [
+     2,
+     -1,
+     0
+    ],
+    "holly": [
+     -2,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "santa",
+     "do": "face",
+     "at": 0,
+     "face": "angry"
+    },
+    {
+     "who": "holly",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    }
+   ],
+   "life": [
+    2,
+    1
+   ],
+   "props": [
+    {
+     "pos": [
+      0.2,
+      1.8,
+      0.4
+     ],
+     "size": [
+      1.2,
+      1.0,
+      1.0
+     ],
+     "color": "#e23b3b"
+    },
+    {
+     "pos": [
+      -0.8,
+      2.6,
+      0.5
+     ],
+     "size": [
+      1.0,
+      1.0,
+      0.9
+     ],
+     "color": "#2fa84f"
+    },
+    {
+     "pos": [
+      1.0,
+      2.8,
+      0.4
+     ],
+     "size": [
+      0.9,
+      0.8,
+      0.8
+     ],
+     "color": "#3b6fe2"
+    }
+   ]
+  },
+  {
+   "text": "Try two: she baked him cookies.",
+   "set": "north_pole",
+   "place": {
+    "holly": [
+     -2.5,
+     0.5,
+     25
+    ],
+    "santa": [
+     2.5,
+     0,
+     -25
+    ]
+   },
+   "do": [
+    {
+     "who": "holly",
+     "do": "hold",
+     "at": 0,
+     "item": "cookie",
+     "until": "w5"
+    },
+    {
+     "who": "holly",
+     "do": "face",
+     "at": "w2",
+     "face": "happy"
+    },
+    {
+     "who": "santa",
+     "do": "face",
+     "at": "w4",
+     "face": "happy"
+    }
+   ],
+   "life": [
+    3,
+    1
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "holly",
+      "santa"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": 0
+    }
+   ]
+  },
+  {
+   "text": "He ate one and fell ASLEEP in the snow.",
+   "set": "north_pole",
+   "place": {
+    "santa": [
+     1,
+     0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "santa",
+     "do": "eat",
+     "at": 0,
+     "item": "cookie",
+     "until": "w3"
+    },
+    {
+     "who": "santa",
+     "do": "fall_back",
+     "at": "w4"
+    },
+    {
+     "who": "santa",
+     "do": "face",
+     "at": "w5",
+     "face": "sleep"
+    }
+   ],
+   "life": [
+    2,
+    1
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "santa",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w4",
+     "on": "santa",
+     "size": "wide",
+     "height": "top",
+     "az": 0
+    }
+   ]
+  },
+  {
+   "text": "Try three: she sang for Mrs. Claus.",
+   "set": "north_pole",
+   "place": {
+    "holly": [
+     -2.5,
+     0.5,
+     25
+    ],
+    "mrsclaus": [
+     2.5,
+     0,
+     -25
+    ]
+   },
+   "do": [
+    {
+     "who": "holly",
+     "do": "pose",
+     "at": "w3",
+     "pose": "both_arms_up",
+     "face": "happy"
+    },
+    {
+     "who": "mrsclaus",
+     "do": "face",
+     "at": "w5",
+     "face": "worried"
+    }
+   ],
+   "life": [
+    3,
+    1
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "holly",
+      "mrsclaus"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": 0
+    }
+   ]
+  },
+  {
+   "text": "Mrs. Claus FAINTED.",
+   "set": "north_pole",
+   "place": {
+    "holly": [
+     -3.5,
+     2,
+     40
+    ],
+    "mrsclaus": [
+     3,
+     -1.5,
+     -40
+    ]
+   },
+   "do": [
+    {
+     "who": "mrsclaus",
+     "do": "fall_back",
+     "at": "w2"
+    },
+    {
+     "who": "holly",
+     "do": "shock",
+     "at": "w2"
+    }
+   ],
+   "life": [
+    2,
+    1
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "mrsclaus",
+     "size": "wide",
+     "height": "chest",
+     "az": 0
+    }
+   ]
+  },
+  {
+   "text": "Four in the morning.",
+   "set": "north_pole",
+   "place": {
+    "holly": [
+     0,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "holly",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    }
+   ],
+   "look": "night",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "Still naughty.",
+   "set": "north_pole",
+   "place": {
+    "holly": [
+     0,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "holly",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    }
+   ],
+   "look": "night",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "Then I got it.",
+   "set": "bedroom",
+   "place": {
+    "red": [
+     0,
+     0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "red",
+     "do": "face",
+     "at": "w2",
+     "face": "grin"
+    },
+    {
+     "who": "red",
+     "do": "point",
+     "at": "w2",
+     "xy": [
+      0,
+      6
+     ]
+    }
+   ],
+   "look": "hall_night",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "Caught AWAKE.",
+   "set": "bedroom",
+   "place": {
+    "red": [
+     0,
+     0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "red",
+     "do": "face",
+     "at": 0,
+     "face": "smug"
+    }
+   ],
+   "look": "hall_night",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "So I stayed up too.",
+   "set": "bedroom",
+   "place": {
+    "red": [
+     -1,
+     0.5,
+     30
+    ],
+    "santa": [
+     4,
+     -2,
+     -40
+    ]
+   },
+   "do": [
+    {
+     "who": "red",
+     "do": "face",
+     "at": 0,
+     "face": "grin"
+    },
+    {
+     "who": "santa",
+     "do": "walk",
+     "at": "w2",
+     "to": [
+      2.5,
+      -1
+     ]
+    }
+   ],
+   "look": "hall_night",
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "red",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    }
+   ]
+  },
+  {
+   "text": "POOF.",
+   "set": "bedroom",
+   "place": {
+    "red": [
+     -1.5,
+     0.5,
+     0
+    ],
+    "pip": [
+     -1.5,
+     0.5,
+     0
+    ],
+    "santa": [
+     3,
+     -1,
+     -20
+    ]
+   },
+   "do": [
+    {
+     "who": "pip",
+     "do": "hide",
+     "at": 0
+    },
+    {
+     "who": "red",
+     "do": "vanish",
+     "at": "w0"
+    },
+    {
+     "who": "pip",
+     "do": "unturkey",
+     "at": "w0"
+    },
+    {
+     "who": "santa",
+     "do": "shock",
+     "at": "w0"
+    }
+   ],
+   "look": "hall_night",
+   "life": [
+    0,
+    0
+   ],
+   "sfx": [
+    [
+     "sparkle",
+     "w0",
+     0.8
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "pip",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    }
+   ]
+  },
+  {
+   "text": "Now I'm an elf.",
+   "set": "north_pole",
+   "place": {
+    "pip": [
+     0,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "pip",
+     "do": "face",
+     "at": 0,
+     "face": "grin"
+    }
+   ],
+   "life": [
+    2,
+    0
+   ]
+  },
+  {
+   "text": "And elves write the list.",
+   "set": "north_pole",
+   "place": {
+    "pip": [
+     0,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "pip",
+     "do": "hold",
+     "at": 0,
+     "item": "homework",
+     "until": "w4"
+    },
+    {
+     "who": "pip",
+     "do": "face",
+     "at": "w2",
+     "face": "smug"
+    }
+   ],
+   "life": [
+    3,
+    1
+   ]
+  },
+  {
+   "text": "So I wrote her name.",
+   "set": "north_pole",
+   "place": {
+    "pip": [
+     -1,
+     0.5,
+     20
+    ],
+    "holly": [
+     3,
+     0.5,
+     -40
+    ]
+   },
+   "do": [
+    {
+     "who": "pip",
+     "do": "hold",
+     "at": 0,
+     "item": "marker",
+     "until": "w4"
+    },
+    {
+     "who": "pip",
+     "do": "face",
+     "at": "w1",
+     "face": "smug"
+    },
+    {
+     "who": "holly",
+     "do": "face",
+     "at": "w3",
+     "face": "shock"
+    }
+   ],
+   "life": [
+    2,
+    0
+   ]
+  },
+  {
+   "text": "NICE.",
+   "set": "north_pole",
+   "place": {
+    "holly": [
+     0,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "holly",
+     "do": "pose",
+     "at": 0,
+     "pose": "both_arms_up",
+     "face": "grin"
+    }
+   ],
+   "life": [
+    2,
+    0
+   ],
+   "sfx": [
+    [
+     "ding",
+     "w0",
+     0.7
+    ]
+   ]
+  },
+  {
+   "text": "Lily went home.",
+   "set": "bedroom",
+   "place": {
+    "lily": [
+     0,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "lily",
+     "do": "hide",
+     "at": 0
+    },
+    {
+     "who": "lily",
+     "do": "unturkey",
+     "at": "w0+0.2"
+    },
+    {
+     "who": "lily",
+     "do": "face",
+     "at": "w1",
+     "face": "happy"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sfx": [
+    [
+     "sparkle",
+     "w0",
+     0.6
+    ]
+   ]
+  },
+  {
+   "text": "But Santa saw what I did.",
+   "set": "north_pole",
+   "place": {
+    "santa": [
+     2,
+     0,
+     -40
+    ],
+    "pip": [
+     -2,
+     0.5,
+     40
+    ]
+   },
+   "do": [
+    {
+     "who": "santa",
+     "do": "face",
+     "at": "w1",
+     "face": "angry"
+    },
+    {
+     "who": "pip",
+     "do": "face",
+     "at": "w3",
+     "face": "worried"
+    }
+   ],
+   "life": [
+    2,
+    1
+   ]
+  },
+  {
+   "text": "Part two?",
+   "set": "north_pole",
+   "place": {
+    "santa": [
+     0,
+     0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "santa",
+     "do": "walk",
+     "at": 0,
+     "to": [
+      0,
+      3
+     ]
+    },
+    {
+     "who": "santa",
+     "do": "face",
+     "at": 0,
+     "face": "angry"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "santa",
+     "size": "close",
+     "height": "chest",
+     "az": 0
+    }
+   ]
+  }
+ ]
+}

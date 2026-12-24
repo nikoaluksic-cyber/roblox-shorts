@@ -239,5 +239,22 @@
    "status": "completed (vidIQ), YouTube scheduled public at slot",
    "youtube": "https://www.youtube.com/shorts/aq54ccONgxs"
   }
+ ],
+ "posts": [
+  {
+   "date": "2026-12-23",
+   "slot": "18:00",
+   "story": "owner: dont_lie_in_december",
+   "youtube": "https://youtu.be/89r2l7RXESY",
+   "status": "scheduled by owner (replaced Snowman 1, which is now private/unscheduled)"
+  },
+  {
+   "date": "2026-12-24",
+   "slot": "12:00",
+   "story": "2026-12-24-elf-eve-1",
+   "engine": "blender",
+   "vidiq_post": "a99ed785-f32d-4ba1-84a2-3eb3d4099ce5",
+   "status": "draft, waiting for owner approval"
+  }
  ]
 }

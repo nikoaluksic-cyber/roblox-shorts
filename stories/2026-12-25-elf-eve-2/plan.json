@@ -355,7 +355,7 @@
    "set": "north_pole",
    "place": {
     "pip": [
-     -1.5,
+     -1.6,
      0.5,
      15
     ]
@@ -377,8 +377,11 @@
    "shots": [
     {
      "at": 0,
-     "on": "pip",
-     "size": "wide",
+     "on": [
+      "pip",
+      "prop:box"
+     ],
+     "size": "medium",
      "height": "chest",
      "az": 0
     }
@@ -390,16 +393,17 @@
    "props": [
     {
      "pos": [
-      1.4,
-      0.3,
-      1.0
+      1.0,
+      -0.3,
+      1.1
      ],
      "size": [
-      2.0,
-      2.0,
-      2.0
+      2.2,
+      2.2,
+      2.2
      ],
-     "color": "#e23b3b"
+     "color": "#e23b3b",
+     "name": "box"
     }
    ]
   },
@@ -408,7 +412,7 @@
    "set": "north_pole",
    "place": {
     "pip": [
-     -1.5,
+     -1.6,
      0.5,
      15
     ]
@@ -430,8 +434,11 @@
    "shots": [
     {
      "at": 0,
-     "on": "pip",
-     "size": "wide",
+     "on": [
+      "pip",
+      "prop:box"
+     ],
+     "size": "medium",
      "height": "chest",
      "az": 0
     }
@@ -443,18 +450,22 @@
    "props": [
     {
      "pos": [
-      1.4,
-      0.3,
-      1.0
+      1.0,
+      -0.3,
+      1.1
      ],
      "size": [
-      2.0,
-      2.0,
-      2.0
+      2.2,
+      2.2,
+      2.2
      ],
-     "color": "#e23b3b"
+     "color": "#e23b3b",
+     "name": "box"
     }
-   ]
+   ],
+   "not_shown": {
+    "empty": "he shrugs at the box: nothing came out"
+   }
   },
   {
    "text": "Santa said, NAUGHTY.",

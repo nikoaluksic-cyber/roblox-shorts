@@ -256,6 +256,14 @@
    "vidiq_post": "a99ed785-f32d-4ba1-84a2-3eb3d4099ce5",
    "status": "scheduled 12:00 ET (private until then)",
    "youtube": "https://youtu.be/ssl6s8YH2ak"
+  },
+  {
+   "date": "2026-12-25",
+   "slot": "12:00",
+   "story": "2026-12-25-elf-eve-2",
+   "engine": "blender",
+   "vidiq_post": "e1d47c15-5084-48ed-a6a2-3f262a39cc77",
+   "status": "draft, waiting for owner approval"
   }
  ]
 }

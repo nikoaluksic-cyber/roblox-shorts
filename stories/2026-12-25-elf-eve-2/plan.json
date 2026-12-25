@@ -1,0 +1,1303 @@
+{
+ "cast": {
+  "lily": "lily",
+  "pip": "pip",
+  "santa": "santa",
+  "mrsclaus": "mrsclaus"
+ },
+ "beats": [
+  {
+   "text": "In this town, if an elf lies to Santa, the elf turns into COAL.",
+   "set": "north_pole",
+   "place": {
+    "pip": [
+     -0.5,
+     -6,
+     0
+    ],
+    "santa": [
+     4.5,
+     -1,
+     -30
+    ]
+   },
+   "do": [
+    {
+     "who": "pip",
+     "do": "run",
+     "at": 0,
+     "to": [
+      -0.5,
+      -2
+     ]
+    },
+    {
+     "who": "pip",
+     "do": "face",
+     "at": 0,
+     "face": "grin"
+    },
+    {
+     "who": "santa",
+     "do": "face",
+     "at": 0,
+     "face": "angry"
+    },
+    {
+     "who": "santa",
+     "do": "point",
+     "at": "w6",
+     "xy": [
+      -0.5,
+      -2
+     ]
+    },
+    {
+     "who": "pip",
+     "do": "shock",
+     "at": "w12"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "pip",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w6",
+     "on": "santa",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w12",
+     "on": "pip",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    }
+   ],
+   "life": [
+    2,
+    0
+   ],
+   "props": [
+    {
+     "pos": [
+      1.8,
+      1.0,
+      0.35
+     ],
+     "size": [
+      0.8,
+      0.7,
+      0.7
+     ],
+     "color": "#141414"
+    },
+    {
+     "pos": [
+      2.5,
+      1.6,
+      0.3
+     ],
+     "size": [
+      0.7,
+      0.6,
+      0.6
+     ],
+     "color": "#1c1c1c"
+    },
+    {
+     "pos": [
+      2.2,
+      0.4,
+      0.25
+     ],
+     "size": [
+      0.6,
+      0.5,
+      0.5
+     ],
+     "color": "#0e0e0e"
+    }
+   ],
+   "sfx": [
+    [
+     "thud",
+     "w12",
+     0.7
+    ]
+   ]
+  },
+  {
+   "text": "And I lied.",
+   "set": "north_pole",
+   "place": {
+    "pip": [
+     0,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "pip",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "pip",
+     "size": "close",
+     "height": "chest",
+     "az": 0
+    }
+   ],
+   "life": [
+    2,
+    0
+   ]
+  },
+  {
+   "text": "I wrote my sister on the nice list.",
+   "set": "north_pole",
+   "place": {
+    "pip": [
+     0,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "pip",
+     "do": "hold",
+     "at": 0,
+     "item": "homework",
+     "until": "w8"
+    },
+    {
+     "who": "pip",
+     "do": "face",
+     "at": "w2",
+     "face": "smug"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "pip",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    }
+   ],
+   "life": [
+    3,
+    1
+   ],
+   "not_shown": {
+    "sister": "she is at home; shown in the next scenes"
+   }
+  },
+  {
+   "text": "Santa found out.",
+   "set": "north_pole",
+   "place": {
+    "santa": [
+     0,
+     0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "santa",
+     "do": "hold",
+     "at": 0,
+     "item": "homework",
+     "until": "w3"
+    },
+    {
+     "who": "santa",
+     "do": "face",
+     "at": "w1",
+     "face": "angry"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "santa",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    }
+   ],
+   "life": [
+    2,
+    0
+   ]
+  },
+  {
+   "text": "He said by MIDNIGHT, Lily turns back into an elf,",
+   "set": "bedroom",
+   "place": {
+    "lily": [
+     0,
+     0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "lily",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "lily",
+     "do": "pose",
+     "at": "w5",
+     "pose": "hands_on_face"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "lily",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    }
+   ],
+   "look": "hall_night",
+   "not_shown": {
+    "elf": "a threat that has not happened yet",
+    "he": "Santa said it in the scene before"
+   }
+  },
+  {
+   "text": "unless I bring him one perfect present.",
+   "set": "north_pole",
+   "place": {
+    "santa": [
+     2.5,
+     0,
+     -25
+    ],
+    "pip": [
+     -2.5,
+     0.5,
+     25
+    ]
+   },
+   "do": [
+    {
+     "who": "santa",
+     "do": "point",
+     "at": 0,
+     "xy": [
+      -2.5,
+      0.5
+     ]
+    },
+    {
+     "who": "pip",
+     "do": "face",
+     "at": "w2",
+     "face": "worried"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "santa",
+      "pip"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    }
+   ],
+   "life": [
+    3,
+    0
+   ],
+   "props": [
+    {
+     "pos": [
+      0,
+      -1.5,
+      0.4
+     ],
+     "size": [
+      0.8,
+      0.8,
+      0.8
+     ],
+     "color": "#e23b3b"
+    }
+   ]
+  },
+  {
+   "text": "Try one: I wrapped a giant box.",
+   "set": "north_pole",
+   "place": {
+    "pip": [
+     -1.5,
+     0.5,
+     15
+    ]
+   },
+   "do": [
+    {
+     "who": "pip",
+     "do": "pose",
+     "at": "w3",
+     "pose": "tada"
+    },
+    {
+     "who": "pip",
+     "do": "face",
+     "at": 0,
+     "face": "grin"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "pip",
+     "size": "wide",
+     "height": "chest",
+     "az": 0
+    }
+   ],
+   "life": [
+    2,
+    0
+   ],
+   "props": [
+    {
+     "pos": [
+      1.4,
+      0.3,
+      1.0
+     ],
+     "size": [
+      2.0,
+      2.0,
+      2.0
+     ],
+     "color": "#e23b3b"
+    }
+   ]
+  },
+  {
+   "text": "It was empty.",
+   "set": "north_pole",
+   "place": {
+    "pip": [
+     -1.5,
+     0.5,
+     15
+    ]
+   },
+   "do": [
+    {
+     "who": "pip",
+     "do": "pose",
+     "at": 0,
+     "pose": "shrug"
+    },
+    {
+     "who": "pip",
+     "do": "face",
+     "at": 0,
+     "face": "blank"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "pip",
+     "size": "wide",
+     "height": "chest",
+     "az": 0
+    }
+   ],
+   "life": [
+    2,
+    0
+   ],
+   "props": [
+    {
+     "pos": [
+      1.4,
+      0.3,
+      1.0
+     ],
+     "size": [
+      2.0,
+      2.0,
+      2.0
+     ],
+     "color": "#e23b3b"
+    }
+   ]
+  },
+  {
+   "text": "Santa said, NAUGHTY.",
+   "set": "north_pole",
+   "place": {
+    "santa": [
+     0,
+     0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "santa",
+     "do": "face",
+     "at": 0,
+     "face": "angry"
+    },
+    {
+     "who": "santa",
+     "do": "point",
+     "at": "w2",
+     "xy": [
+      0,
+      -4
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "santa",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w2",
+     "on": "santa",
+     "size": "close",
+     "height": "chest",
+     "az": 0
+    }
+   ],
+   "life": [
+    2,
+    0
+   ],
+   "sfx": [
+    [
+     "boing",
+     "w2",
+     0.6
+    ]
+   ]
+  },
+  {
+   "text": "Try two: I baked him a cake.",
+   "set": "north_pole",
+   "place": {
+    "pip": [
+     -2.5,
+     0.5,
+     25
+    ],
+    "santa": [
+     2.5,
+     0,
+     -25
+    ]
+   },
+   "do": [
+    {
+     "who": "pip",
+     "do": "hold",
+     "at": 0,
+     "item": "tray",
+     "until": "w6"
+    },
+    {
+     "who": "pip",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "santa",
+     "do": "face",
+     "at": "w4",
+     "face": "happy"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "pip",
+      "santa"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    }
+   ],
+   "life": [
+    3,
+    1
+   ],
+   "not_shown": {
+    "cake": "the cake is on the tray"
+   }
+  },
+  {
+   "text": "It EXPLODED.",
+   "set": "north_pole",
+   "place": {
+    "santa": [
+     1,
+     0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "santa",
+     "do": "shock",
+     "at": "w1"
+    },
+    {
+     "who": "santa",
+     "do": "fall_back",
+     "at": "w1+0.2"
+    },
+    {
+     "who": "santa",
+     "do": "face",
+     "at": "w1",
+     "face": "shock"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "santa",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w1+0.3",
+     "on": "santa",
+     "size": "wide",
+     "height": "top",
+     "az": 0
+    }
+   ],
+   "life": [
+    2,
+    1
+   ],
+   "sfx": [
+    [
+     "thud",
+     "w1+0.4",
+     0.8
+    ],
+    [
+     "sparkle",
+     "w1",
+     0.7
+    ]
+   ],
+   "props": [
+    {
+     "prop": "plates_broken",
+     "name": "cake",
+     "pos": [
+      -1.2,
+      -1.0,
+      0.05
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Try three: I gave him my last cookie.",
+   "set": "north_pole",
+   "place": {
+    "pip": [
+     -2.5,
+     0.5,
+     25
+    ],
+    "santa": [
+     2.5,
+     0,
+     -25
+    ]
+   },
+   "do": [
+    {
+     "who": "pip",
+     "do": "hold",
+     "at": 0,
+     "item": "cookie",
+     "until": "w8"
+    },
+    {
+     "who": "pip",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "santa",
+     "do": "face",
+     "at": "w5",
+     "face": "happy"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "pip",
+      "santa"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w4",
+     "on": "pip",
+     "size": "close",
+     "height": "chest",
+     "az": 0
+    }
+   ],
+   "life": [
+    3,
+    0
+   ],
+   "not_shown": {
+    "gave": "he holds the cookie out to Santa; Mrs. Claus eats it next"
+   }
+  },
+  {
+   "text": "Mrs. Claus ATE it.",
+   "set": "north_pole",
+   "place": {
+    "mrsclaus": [
+     0,
+     0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "mrsclaus",
+     "do": "eat",
+     "at": 0,
+     "item": "cookie",
+     "until": "w4"
+    },
+    {
+     "who": "mrsclaus",
+     "do": "face",
+     "at": "w3",
+     "face": "smug"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "mrsclaus",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    }
+   ],
+   "life": [
+    2,
+    0
+   ]
+  },
+  {
+   "text": "Eleven fifty-nine.",
+   "set": "north_pole",
+   "place": {
+    "pip": [
+     0,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "pip",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "pip",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    }
+   ],
+   "look": "night",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "My hands started turning black.",
+   "set": "north_pole",
+   "place": {
+    "pip": [
+     0,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "pip",
+     "do": "pose",
+     "at": 0,
+     "pose": "hands_on_face"
+    },
+    {
+     "who": "pip",
+     "do": "face",
+     "at": "w2",
+     "face": "shock"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "pip",
+     "size": "close",
+     "height": "chest",
+     "az": 0
+    }
+   ],
+   "look": "night",
+   "life": [
+    0,
+    0
+   ],
+   "props": [
+    {
+     "pos": [
+      1.8,
+      1.0,
+      0.35
+     ],
+     "size": [
+      0.8,
+      0.7,
+      0.7
+     ],
+     "color": "#141414"
+    },
+    {
+     "pos": [
+      2.5,
+      1.6,
+      0.3
+     ],
+     "size": [
+      0.7,
+      0.6,
+      0.6
+     ],
+     "color": "#1c1c1c"
+    },
+    {
+     "pos": [
+      2.2,
+      0.4,
+      0.25
+     ],
+     "size": [
+      0.6,
+      0.5,
+      0.5
+     ],
+     "color": "#0e0e0e"
+    }
+   ],
+   "not_shown": {
+    "hands": "the coal pile beside him shows him turning to coal",
+    "black": "the coal pile shows it"
+   }
+  },
+  {
+   "text": "Then I got it.",
+   "set": "north_pole",
+   "place": {
+    "pip": [
+     0,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "pip",
+     "do": "pose",
+     "at": 0,
+     "pose": "think"
+    },
+    {
+     "who": "pip",
+     "do": "face",
+     "at": "w2",
+     "face": "grin"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "pip",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    }
+   ],
+   "look": "night",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "An elf who lies turns into coal.",
+   "set": "north_pole",
+   "place": {
+    "pip": [
+     -1.2,
+     0.5,
+     10
+    ]
+   },
+   "do": [
+    {
+     "who": "pip",
+     "do": "point",
+     "at": "w4",
+     "xy": [
+      0.7,
+      0.2
+     ]
+    },
+    {
+     "who": "pip",
+     "do": "face",
+     "at": 0,
+     "face": "smug"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "pip",
+      "prop:coal"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    }
+   ],
+   "look": "night",
+   "life": [
+    0,
+    0
+   ],
+   "props": [
+    {
+     "pos": [
+      0.7,
+      0.2,
+      0.6
+     ],
+     "size": [
+      1.2,
+      1.2,
+      1.2
+     ],
+     "color": "#141414",
+     "name": "coal"
+    }
+   ]
+  },
+  {
+   "text": "So I stopped lying.",
+   "set": "north_pole",
+   "place": {
+    "pip": [
+     0,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "pip",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "pip",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    }
+   ],
+   "look": "night",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "I told Santa, I'm the naughty one.",
+   "set": "north_pole",
+   "place": {
+    "pip": [
+     -2.5,
+     0.5,
+     25
+    ],
+    "santa": [
+     2.5,
+     0,
+     -25
+    ]
+   },
+   "do": [
+    {
+     "who": "pip",
+     "do": "pose",
+     "at": "w3",
+     "pose": "hips"
+    },
+    {
+     "who": "santa",
+     "do": "face",
+     "at": "w4",
+     "face": "shock"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "pip",
+      "santa"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w4",
+     "on": "santa",
+     "size": "close",
+     "height": "chest",
+     "az": 0
+    }
+   ],
+   "look": "night",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "Give me the COAL.",
+   "set": "north_pole",
+   "place": {
+    "pip": [
+     -1.2,
+     0.5,
+     10
+    ]
+   },
+   "do": [
+    {
+     "who": "pip",
+     "do": "pose",
+     "at": 0,
+     "pose": "both_arms_up"
+    },
+    {
+     "who": "pip",
+     "do": "face",
+     "at": 0,
+     "face": "grin"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "pip",
+      "prop:coal"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    }
+   ],
+   "look": "night",
+   "life": [
+    0,
+    0
+   ],
+   "props": [
+    {
+     "pos": [
+      0.7,
+      0.2,
+      0.6
+     ],
+     "size": [
+      1.2,
+      1.2,
+      1.2
+     ],
+     "color": "#141414",
+     "name": "coal"
+    }
+   ],
+   "sfx": [
+    [
+     "ding",
+     "w3",
+     0.7
+    ]
+   ],
+   "not_shown": {
+    "give": "a demand; Santa gives it in the last scene"
+   }
+  },
+  {
+   "text": "Santa laughed.",
+   "set": "north_pole",
+   "place": {
+    "santa": [
+     0,
+     0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "santa",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "santa",
+     "do": "pose",
+     "at": 0,
+     "pose": "hips"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "santa",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    }
+   ],
+   "look": "night",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "Lily stays home.",
+   "set": "bedroom",
+   "place": {
+    "lily": [
+     0,
+     0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "lily",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "lily",
+     "do": "wave",
+     "at": "w1"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "lily",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    }
+   ],
+   "look": "hall_night"
+  },
+  {
+   "text": "But he said, from now on, you deliver the coal.",
+   "set": "north_pole",
+   "place": {
+    "santa": [
+     2.8,
+     0,
+     -25
+    ],
+    "pip": [
+     -2.8,
+     0.5,
+     25
+    ]
+   },
+   "do": [
+    {
+     "who": "santa",
+     "do": "face",
+     "at": 0,
+     "face": "smug"
+    },
+    {
+     "who": "santa",
+     "do": "point",
+     "at": "w4",
+     "xy": [
+      -2.8,
+      0.5
+     ]
+    },
+    {
+     "who": "pip",
+     "do": "face",
+     "at": "w6",
+     "face": "shock"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "santa",
+      "pip",
+      "prop:coal"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w7",
+     "on": "pip",
+     "size": "close",
+     "height": "chest",
+     "az": 0
+    }
+   ],
+   "look": "night",
+   "life": [
+    0,
+    0
+   ],
+   "props": [
+    {
+     "pos": [
+      0,
+      -0.6,
+      0.7
+     ],
+     "size": [
+      1.4,
+      1.4,
+      1.4
+     ],
+     "color": "#141414",
+     "name": "coal"
+    }
+   ]
+  },
+  {
+   "text": "Part three?",
+   "set": "north_pole",
+   "place": {
+    "pip": [
+     0,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "pip",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "pip",
+     "size": "close",
+     "height": "chest",
+     "az": 0
+    }
+   ],
+   "look": "night",
+   "life": [
+    0,
+    0
+   ]
+  }
+ ]
+}

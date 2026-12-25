@@ -263,7 +263,22 @@
    "story": "2026-12-25-elf-eve-2",
    "engine": "blender",
    "vidiq_post": "e1d47c15-5084-48ed-a6a2-3f262a39cc77",
-   "status": "draft, waiting for owner approval"
+   "status": "scheduled 12:00 ET (verified scheduledPublishAt 17:00Z)",
+   "youtube": "https://youtu.be/BeQ1TqCXDE8"
+  },
+  {
+   "date": "2026-12-24",
+   "slot": "18:00",
+   "story": "owner: If You Brag, You Float Away Forever",
+   "youtube": "https://youtu.be/PCBcbtLXFhI",
+   "status": "posted by owner"
+  },
+  {
+   "date": "2026-12-25",
+   "slot": "15:00",
+   "story": "owner: If You're Late, The Ground Eats You",
+   "youtube": "https://youtu.be/0_20X5QudNc",
+   "status": "scheduled by owner"
   }
  ]
 }
